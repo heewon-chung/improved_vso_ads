@@ -33,8 +33,8 @@ namespace ptt {
  *
  * Total Cost: N + 3m + 2 pairings
  *
- * This is the PTT baseline that VSO will improve to 2m+3 pairings using
- * optimized Bézout batching.
+ * This PTT baseline uses N+3m+2 online pairings; the current Y-direct
+ * VSO union verifier uses 2m+1 online pairings.
  */
 
 struct PTT_ACC_UnionProof {
@@ -63,9 +63,36 @@ struct PTT_ACC_UnionProof {
     core::GroupElement gcd_acc;
 
     /**
-     * Get total pairing count for verification
-     * N + 3m + 2: Condition 1' (N+m) + Condition 2' Part 1 (m+1) + Part 2 (m+1)
+     * Canonical payload bytes for proof witnesses, gcd_acc, and U64 indices.
+     * Membership indices are always eight unsigned big-endian bytes each.
      */
+    size_t proofBytes(size_t zr_bytes) const {
+        (void)zr_bytes;
+        size_t total = 8 * union_set.size();
+        for (const auto& element : membership_witnesses) {
+            total += element.sizeInBytes();
+        }
+        for (const auto& element : omega_dot) {
+            total += element.sizeInBytes();
+        }
+        for (const auto& element : omega_ddot) {
+            total += element.sizeInBytes();
+        }
+        total += gcd_acc.sizeInBytes();
+        return total;
+    }
+
+    /** Canonical answer bytes: a[1..m] once, then fixed-width union values. */
+    size_t answerBytes(size_t zr_bytes) const {
+        size_t total = 0;
+        for (const auto& element : acc_values) {
+            total += element.sizeInBytes();
+        }
+        total += union_set.size() * zr_bytes;
+        return total;
+    }
+
+    /** Expected online pairing terms (formula only; not a measured counter). */
     size_t pairingCount() const {
         return union_set.size() + 3 * m + 2;
     }
@@ -85,6 +112,14 @@ public:
         const PublicParams& params,
         const std::vector<std::vector<int>>& sets,
         const std::vector<int>& union_set
+    );
+
+    /** Reuse AIC-authenticated leaf accumulators during full proving. */
+    static PTT_ACC_UnionProof prove(
+        const PublicParams& params,
+        const std::vector<std::vector<int>>& sets,
+        const std::vector<int>& union_set,
+        const std::vector<core::GroupElement>& acc_values
     );
 
     /**

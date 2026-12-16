@@ -1,6 +1,7 @@
 #include "core/accumulator.h"
 #include <iostream>
 #include <cassert>
+#include <stdexcept>
 
 using namespace ads_vso::core;
 
@@ -14,7 +15,7 @@ using namespace ads_vso::core;
 TEST_CASE(testAccumulatorSetup) {
     std::cout << "Testing accumulator setup..." << std::endl;
 
-    PairingParams params(512, 512);
+    PairingParams params(160, 512);
     PolyAccumulator acc(&params);
 
     ASSERT_FALSE(acc.isSetup());
@@ -34,7 +35,7 @@ TEST_CASE(testAccumulatorSetup) {
 TEST_CASE(testPolynomialAccumulation) {
     std::cout << "Testing polynomial accumulation..." << std::endl;
 
-    PairingParams params(512, 512);
+    PairingParams params(160, 512);
     PolyAccumulator acc(&params);
 
     mpz_class alpha = 7;
@@ -63,7 +64,7 @@ TEST_CASE(testPolynomialAccumulation) {
 TEST_CASE(testSetAccumulation) {
     std::cout << "Testing set accumulation..." << std::endl;
 
-    PairingParams params(512, 512);
+    PairingParams params(160, 512);
     PolyAccumulator acc(&params);
 
     mpz_class alpha = 11;
@@ -92,7 +93,7 @@ TEST_CASE(testSetAccumulation) {
 TEST_CASE(testPublicAccumulation) {
     std::cout << "Testing public accumulation..." << std::endl;
 
-    PairingParams params(512, 512);
+    PairingParams params(160, 512);
     PolyAccumulator acc(&params);
 
     mpz_class alpha = 13;
@@ -118,11 +119,41 @@ TEST_CASE(testPublicAccumulation) {
     std::cout << "  ✓ Public accumulation test passed" << std::endl;
 }
 
+// Protocol commitments must use the scalar group order r, not an unrelated
+// field modulus supplied by a caller.
+TEST_CASE(testScalarModulusEnforced) {
+    std::cout << "Testing scalar modulus enforcement..." << std::endl;
+
+    PairingParams params(160, 512);
+    PolyAccumulator acc(&params);
+    acc.setup(4, mpz_class(13));
+
+    const Polynomial wrong_modulus = Polynomial::constant(1, 17);
+    bool rejected = false;
+    try {
+        (void)acc.accumulate(wrong_modulus);
+    } catch (const std::invalid_argument&) {
+        rejected = true;
+    }
+    ASSERT_TRUE(rejected);
+
+    rejected = false;
+    try {
+        (void)PolyAccumulator::accumulatePublic(
+            wrong_modulus, acc.getPublicParams(), params.getGroupOrder(), &params);
+    } catch (const std::invalid_argument&) {
+        rejected = true;
+    }
+    ASSERT_TRUE(rejected);
+
+    std::cout << "  ✓ Scalar modulus enforcement test passed" << std::endl;
+}
+
 // Test pairing verification
 TEST_CASE(testPairingVerification) {
     std::cout << "Testing pairing verification..." << std::endl;
 
-    PairingParams params(512, 512);
+    PairingParams params(160, 512);
     PolyAccumulator acc(&params);
 
     mpz_class alpha = 17;
@@ -149,7 +180,7 @@ TEST_CASE(testPairingVerification) {
 TEST_CASE(testMultiExponentiation) {
     std::cout << "Testing multi-exponentiation..." << std::endl;
 
-    PairingParams params(512, 512);
+    PairingParams params(160, 512);
     mpz_class group_order = params.getGroupOrder();
 
     GroupElement g = params.getG1Generator();
@@ -183,7 +214,7 @@ TEST_CASE(testMultiExponentiation) {
 TEST_CASE(testZeroPolynomial) {
     std::cout << "Testing zero polynomial accumulation..." << std::endl;
 
-    PairingParams params(512, 512);
+    PairingParams params(160, 512);
     PolyAccumulator acc(&params);
 
     acc.setup(10, mpz_class(7));
@@ -206,7 +237,7 @@ TEST_CASE(testZeroPolynomial) {
 TEST_CASE(testAccumulatorConsistency) {
     std::cout << "Testing accumulator consistency..." << std::endl;
 
-    PairingParams params(512, 512);
+    PairingParams params(160, 512);
     PolyAccumulator acc(&params);
 
     mpz_class alpha = 19;
@@ -241,7 +272,7 @@ TEST_CASE(testAccumulatorConsistency) {
 TEST_CASE(testVSOProtocolSimulation) {
     std::cout << "Testing VSO protocol simulation..." << std::endl;
 
-    PairingParams params(512, 512);
+    PairingParams params(160, 512);
     PolyAccumulator acc(&params);
 
     mpz_class alpha = 23;
@@ -294,6 +325,7 @@ int main() {
         testPolynomialAccumulation();
         testSetAccumulation();
         testPublicAccumulation();
+        testScalarModulusEnforced();
         testPairingVerification();
         testMultiExponentiation();
         testZeroPolynomial();

@@ -1,0 +1,23 @@
+START ctest
+DONE ctest exit=0
+START smoke_gate
+DONE smoke_gate exit=0
+START aic_comparison
+DONE aic_comparison exit=0
+START acc_intersection_comparison
+DONE acc_intersection_comparison exit=0
+START full_intersection_comparison
+DONE full_intersection_comparison exit=0
+START acc_union_comparison
+DONE acc_union_comparison exit=0
+START full_union_comparison
+DONE full_union_comparison exit=0
+START vsi_verify_breakdown
+DONE vsi_verify_breakdown exit=0
+START vsi_verify_breakdown_repeat
+DONE vsi_verify_breakdown_repeat exit=0
+START vsu_verify_breakdown
+DONE vsu_verify_breakdown exit=0
+START proof_sizes_export
+DONE proof_sizes_export exit=0
+ALL DONE

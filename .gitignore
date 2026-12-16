@@ -34,7 +34,8 @@
 # Build Folder
 build/
 
-benchmark_result/
+benchmark_result/*
+!benchmark_result/20260910T082313Z-aws-foldfix/
 
 .DS_Store
 .gemini
@@ -44,3 +45,12 @@ CLAUDE.md
 AGENTS.md
 .claudeignore
 
+
+# Agent tooling artifacts (session-local, not part of the artifact)
+.agent
+.codex
+.omc/
+
+# Internal working notes and project metadata (not published)
+docs/
+PROJECT_CONTEXT_IDENTITY.json

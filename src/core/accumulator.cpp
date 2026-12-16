@@ -72,14 +72,17 @@ GroupElement PolyAccumulator::accumulate(const Polynomial& poly) const {
         throw std::runtime_error("Accumulator not set up");
     }
 
+    const mpz_class group_order = params->getGroupOrder();
+    if (poly.getModulus() != group_order) {
+        throw std::invalid_argument("Polynomial modulus must equal the scalar group order");
+    }
+
     size_t degree = poly.degree();
     if (degree > max_degree) {
         throw std::invalid_argument("Polynomial degree exceeds max_degree");
     }
 
     const auto& coeffs = poly.getCoeffs();
-    mpz_class group_order = params->getGroupOrder();
-
     // Handle zero polynomial
     if (coeffs.empty() || (coeffs.size() == 1 && coeffs[0] == 0)) {
         return GroupElement::identity(params);
@@ -125,6 +128,10 @@ GroupElement PolyAccumulator::accumulatePublic(
 ) {
     if (g_alpha_powers.empty()) {
         throw std::invalid_argument("Empty public parameters");
+    }
+
+    if (poly.getModulus() != group_order) {
+        throw std::invalid_argument("Polynomial modulus must equal the scalar group order");
     }
 
     size_t degree = poly.degree();

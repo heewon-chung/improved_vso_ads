@@ -474,6 +474,123 @@ void Polynomial::multiBezout(const std::vector<Polynomial>& polys,
     bezout_coeffs = current_coeffs;
 }
 
+void Polynomial::multiBezoutBoundedToOne(
+    const std::vector<Polynomial>& polys,
+    Polynomial& gcd,
+    std::vector<Polynomial>& coefficients) {
+    if (polys.empty()) {
+        throw std::invalid_argument(
+            "multiBezoutBoundedToOne requires at least one polynomial");
+    }
+
+    const mpz_class r = polys[0].getModulus();
+    const Polynomial zero = Polynomial::zero(r);
+    const Polynomial one = Polynomial::constant(1, r);
+    const size_t m = polys.size();
+
+    size_t max_degree = 0;
+    for (const Polynomial& poly : polys) {
+        if (poly.getModulus() != r) {
+            throw std::invalid_argument(
+                "multiBezoutBoundedToOne requires one polynomial modulus");
+        }
+        if (poly.isZero()) {
+            throw std::invalid_argument(
+                "multiBezoutBoundedToOne rejects zero polynomials");
+        }
+        if (!poly.isMonic()) {
+            throw std::invalid_argument(
+                "multiBezoutBoundedToOne requires monic polynomials");
+        }
+        max_degree = std::max(max_degree, poly.degree());
+    }
+
+    std::vector<Polynomial> tuple(m, zero);
+    Polynomial result_gcd = zero;
+
+    if (polys[0] == one) {
+        tuple[0] = one;
+        result_gcd = one;
+    } else {
+        if (m == 1) {
+            throw std::invalid_argument(
+                "A nonconstant singleton cannot have unit polynomial gcd");
+        }
+
+        const size_t first_degree = polys[0].degree();
+        std::vector<Polynomial> u(m, zero);
+        std::vector<Polynomial> v(m, zero);
+        Polynomial current_gcd = polys[0];
+
+        for (size_t k = 1; k < m; ++k) {
+            Polynomial next_gcd = zero;
+            Polynomial uk = zero;
+            Polynomial vk = zero;
+            Polynomial::extendedGcd(current_gcd, polys[k], next_gcd, uk, vk);
+#ifndef NDEBUG
+            if (uk * current_gcd + vk * polys[k] != next_gcd) {
+                throw std::runtime_error(
+                    "Extended GCD failed its Bézout identity during bounded reconstruction");
+            }
+#endif
+            current_gcd = next_gcd;
+            u[k] = uk % polys[0];
+            v[k] = vk % polys[0];
+        }
+
+        if (current_gcd != one) {
+            throw std::invalid_argument(
+                "multiBezoutBoundedToOne requires joint gcd equal to one");
+        }
+
+        Polynomial suffix_product = one;
+        for (size_t k = m - 1; k > 0; --k) {
+            tuple[k] = (v[k] * suffix_product) % polys[0];
+            suffix_product = (suffix_product * u[k]) % polys[0];
+        }
+
+        Polynomial numerator = one;
+        for (size_t k = 1; k < m; ++k) {
+            numerator -= polys[k] * tuple[k];
+        }
+        Polynomial quotient = zero;
+        Polynomial remainder = zero;
+        Polynomial::divide(numerator, polys[0], quotient, remainder);
+        if (!remainder.isZero()) {
+            throw std::runtime_error(
+                "Bounded Bézout reconstruction was not exactly divisible");
+        }
+        tuple[0] = quotient;
+        result_gcd = current_gcd;
+
+        for (size_t k = 1; k < m; ++k) {
+            if (!tuple[k].isZero() && tuple[k].degree() >= first_degree) {
+                throw std::runtime_error(
+                    "Bounded Bézout later coefficient exceeds first-polynomial degree");
+            }
+        }
+    }
+
+    const size_t degree_bound = max_degree == 0 ? 0 : max_degree - 1;
+    for (size_t k = 0; k < m; ++k) {
+        if (!tuple[k].isZero() && tuple[k].degree() > degree_bound) {
+            throw std::runtime_error("Bounded Bézout coefficient exceeds degree bound");
+        }
+    }
+#ifndef NDEBUG
+    Polynomial identity_sum = zero;
+    for (size_t k = 0; k < m; ++k) {
+        identity_sum += polys[k] * tuple[k];
+    }
+    if (identity_sum != one) {
+        throw std::runtime_error("Bounded Bézout tuple failed its final identity");
+    }
+#endif
+
+    gcd = result_gcd;
+    coefficients = std::move(tuple);
+}
+
 // ========== Polynomial Division ==========
 
 void Polynomial::divide(const Polynomial& dividend, const Polynomial& divisor,

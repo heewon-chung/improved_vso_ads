@@ -1,328 +1,128 @@
+#include "test_support.h"
 #include "ptt/ptt_acc_intersection.h"
-#include <iostream>
+#include "ptt/ptt_intersection.h"
+
 #include <cassert>
-
-using namespace ads_vso::core;
-using namespace ads_vso::ptt;
-
-// Simple test framework
-#define TEST_CASE(name) void name()
-#define ASSERT_EQ(a, b) assert((a) == (b))
-#define ASSERT_TRUE(x) assert(x)
-#define ASSERT_FALSE(x) assert(!(x))
-#define ASSERT_THROW(expr, exception_type) \
-    do { \
-        bool caught = false; \
-        try { expr; } \
-        catch (const exception_type&) { caught = true; } \
-        assert(caught); \
-    } while(0)
-
-// Test basic correctness
-TEST_CASE(testBasicCorrectness) {
-    std::cout << "Testing PTT ACC Intersection - basic correctness..." << std::endl;
-
-    // Setup pairing and accumulator
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(50, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    // Three sets with intersection {1, 2}
-    std::vector<std::vector<int>> sets = {
-        {1, 2, 3, 4},
-        {1, 2, 5, 6},
-        {1, 2, 7, 8}
-    };
-    std::vector<int> intersection = {1, 2};
-
-    // Prove
-    PTT_ACC_IntersectionProof proof = PTT_ACC_Intersection::prove(params, sets, intersection);
-
-    // Verify proof structure
-    ASSERT_EQ(proof.m, 3);
-    ASSERT_EQ(proof.omega_dot.size(), 3);
-    ASSERT_EQ(proof.omega_ddot.size(), 3);
-    ASSERT_EQ(proof.acc_values.size(), 3);
-
-    // Verify correctness
-    ASSERT_TRUE(PTT_ACC_Intersection::verify(params, proof));
-
-    std::cout << "  ✓ Basic correctness test passed" << std::endl;
-}
-
-// Test pairing count
-TEST_CASE(testPairingCount) {
-    std::cout << "Testing PTT ACC Intersection - pairing count..." << std::endl;
-
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(50, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    // Test pairing count scaling with m
-    std::vector<std::vector<int>> sets = {
-        {1, 2, 3},
-        {1, 2, 4},
-        {1, 2, 5},
-        {1, 2, 6}
-    };
-    std::vector<int> intersection = {1, 2};
-
-    PTT_ACC_IntersectionProof proof = PTT_ACC_Intersection::prove(params, sets, intersection);
-
-    size_t m = sets.size();
-
-    /**
-     * Actual pairing count in implementation (from PTT paper):
-     * - Condition #1: 2m pairings (verify Sᵢ = G·Fᵢ for each i)
-     * - Condition #2: m+1 pairings (compute ∏ᵢ e(ω̈ᵢ, ω̇ᵢ) = e(g,g))
-     * - Total: 2m + (m+1) = 3m+1
-     *
-     * For m=4: 3*4 + 1 = 13 pairings
-     */
-    size_t expected_pairings = 3 * m + 1;
-
-    std::cout << "  PTT Intersection ACC pairing count:" << std::endl;
-    std::cout << "    m = " << m << std::endl;
-    std::cout << "    Actual pairings: " << expected_pairings << std::endl;
-    std::cout << "    Formula: 3m + 1" << std::endl;
-
-    // Verify
-    ASSERT_TRUE(PTT_ACC_Intersection::verify(params, proof));
-
-    std::cout << "  ✓ Pairing count test passed" << std::endl;
-}
-
-// Test empty intersection rejection
-TEST_CASE(testEmptyIntersectionFails) {
-    std::cout << "Testing PTT ACC Intersection - empty intersection rejection..." << std::endl;
-
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(50, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    std::vector<std::vector<int>> sets = {
-        {1, 2, 3},
-        {4, 5, 6}
-    };
-    std::vector<int> intersection = {};  // Empty intersection
-
-    // Should throw - empty intersection not allowed
-    ASSERT_THROW(
-        PTT_ACC_Intersection::prove(params, sets, intersection),
-        std::invalid_argument
-    );
-
-    std::cout << "  ✓ Empty intersection rejection test passed" << std::endl;
-}
-
-// Test wrong intersection (too large)
-TEST_CASE(testWrongIntersectionTooLarge) {
-    std::cout << "Testing PTT ACC Intersection - wrong intersection (too large)..." << std::endl;
-
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(50, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    // Actual intersection is {1}, but claim {1, 2}
-    std::vector<std::vector<int>> sets = {
-        {1, 3, 4},
-        {1, 5, 6}
-    };
-    std::vector<int> claimed_intersection = {1, 2};  // 2 is not in both sets
-
-    // Should fail during prove - 2 is not in both sets
-    ASSERT_THROW(
-        PTT_ACC_Intersection::prove(params, sets, claimed_intersection),
-        std::runtime_error
-    );
-
-    std::cout << "  ✓ Wrong intersection (too large) test passed" << std::endl;
-}
-
-// Test wrong intersection (too small)
-TEST_CASE(testWrongIntersectionTooSmall) {
-    std::cout << "Testing PTT ACC Intersection - wrong intersection (too small)..." << std::endl;
-
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(50, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    // Actual intersection is {1, 2}, but claim {1}
-    std::vector<std::vector<int>> sets = {
-        {1, 2, 3},
-        {1, 2, 4}
-    };
-    std::vector<int> claimed_intersection = {1};  // Missing 2
-
-    // Condition #2 should fail: gcd(Q₁, Q₂) = gcd((x-2)(x-3), (x-2)(x-4))
-    // = (x-2) ≠ 1, so quotients are not coprime
-    ASSERT_THROW(
-        PTT_ACC_Intersection::prove(params, sets, claimed_intersection),
-        std::runtime_error
-    );
-
-    std::cout << "  ✓ Wrong intersection (too small) test passed" << std::endl;
-}
-
-// Test tampered omega_dot commitment
-TEST_CASE(testTamperedOmegaDot) {
-    std::cout << "Testing PTT ACC Intersection - tampered omega_dot commitment..." << std::endl;
-
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(50, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    // Valid proof
-    std::vector<std::vector<int>> sets = {
-        {1, 2, 3},
-        {1, 2, 4}
-    };
-    std::vector<int> intersection = {1, 2};
-
-    PTT_ACC_IntersectionProof proof = PTT_ACC_Intersection::prove(params, sets, intersection);
-
-    // Tamper with first omega_dot commitment
-    GroupElement g = pairing_params.getG1Generator();
-    mpz_class random_exp("999999");
-    proof.omega_dot[0] = g.pow(random_exp);
-
-    // Verification should fail (Condition #1 fails)
-    ASSERT_FALSE(PTT_ACC_Intersection::verify(params, proof));
-
-    std::cout << "  ✓ Tampered omega_dot commitment test passed" << std::endl;
-}
-
-// Test tampered omega_ddot commitment
-TEST_CASE(testTamperedOmegaDdot) {
-    std::cout << "Testing PTT ACC Intersection - tampered omega_ddot commitment..." << std::endl;
-
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(50, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    // Valid proof
-    std::vector<std::vector<int>> sets = {
-        {1, 2, 3},
-        {1, 2, 4}
-    };
-    std::vector<int> intersection = {1, 2};
-
-    PTT_ACC_IntersectionProof proof = PTT_ACC_Intersection::prove(params, sets, intersection);
-
-    // Tamper with omega_ddot commitment
-    GroupElement g = pairing_params.getG1Generator();
-    mpz_class random_exp("999999");
-    proof.omega_ddot[0] = g.pow(random_exp);
-
-    // Verification should fail (Condition #2 fails)
-    ASSERT_FALSE(PTT_ACC_Intersection::verify(params, proof));
-
-    std::cout << "  ✓ Tampered omega_ddot commitment test passed" << std::endl;
-}
-
-// Test scalability
-TEST_CASE(testScalability) {
-    std::cout << "Testing PTT ACC Intersection - scalability..." << std::endl;
-
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(50, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    // Test with larger number of sets
-    size_t num_sets = 8;
-    std::vector<std::vector<int>> sets;
-
-    // All sets contain {1, 2, 3}, plus unique elements
-    for (size_t i = 0; i < num_sets; ++i) {
-        std::vector<int> set = {1, 2, 3};
-        set.push_back(10 + i);  // Add unique element
-        sets.push_back(set);
+#include <functional>
+#include <iostream>
+#include <stdexcept>
+
+using namespace ads_vso;
+
+namespace {
+
+void expectInvalid(const std::function<void()>& action) {
+    bool rejected = false;
+    try {
+        action();
+    } catch (const std::invalid_argument&) {
+        rejected = true;
     }
-
-    std::vector<int> intersection = {1, 2, 3};
-
-    // Prove
-    PTT_ACC_IntersectionProof proof = PTT_ACC_Intersection::prove(params, sets, intersection);
-
-    // Verify
-    ASSERT_TRUE(PTT_ACC_Intersection::verify(params, proof));
-
-    // Check pairing count
-    size_t m = sets.size();
-    size_t expected_pairings = 3 * m + 1;
-
-    std::cout << "  Scalability test (m=" << m << "):" << std::endl;
-    std::cout << "    Expected pairings: " << expected_pairings << std::endl;
-    std::cout << "    PTT baseline: 3m + 1 = " << expected_pairings << std::endl;
-    std::cout << "    VSO improved: 2 pairings (constant!)" << std::endl;
-    std::cout << "    Improvement: " << (float)expected_pairings / 2.0f << "x reduction" << std::endl;
-
-    std::cout << "  ✓ Scalability test passed" << std::endl;
+    assert(rejected);
 }
 
-// Main function to run all tests
+void assertCounter(size_t m) {
+    const core::PairingCounters counters = core::getPairingCounters();
+    assert(counters.pairing_terms == 3 * m + 1);
+    assert(counters.pairing_apply_calls == 3 * m + 1);
+    assert(counters.product_pairing_calls == 0);
+}
+
+void assertValid(const ptt::PublicParams& params,
+                 const ptt::PTT_ACC_IntersectionProof& proof) {
+    core::resetPairingCounters();
+    assert(ptt::PTT_ACC_Intersection::verify(params, proof));
+    assertCounter(proof.m);
+}
+
+std::vector<std::vector<int>> complementSets() {
+    std::vector<std::vector<int>> sets;
+    sets.reserve(5);
+    for (int omitted = 1; omitted <= 5; ++omitted) {
+        std::vector<int> set;
+        for (int value = 1; value <= 5; ++value) {
+            if (value != omitted) {
+                set.push_back(value);
+            }
+        }
+        sets.push_back(std::move(set));
+    }
+    return sets;
+}
+
+void testHonestAndEmptyCases() {
+    ads_vso_test::Fixture fixture(16);
+    const ptt::PublicParams params = fixture.accParams(2);
+    for (const auto& test : std::vector<std::pair<std::vector<std::vector<int>>, std::vector<int>>>{
+             {{{1, 2}, {2, 3}}, {2}},
+             {{{1}, {2}}, {}},
+             {{{1, 2}, {1, 2}}, {1, 2}},
+             {{{}, {}}, {}}}) {
+        assertValid(params, ptt::PTT_ACC_Intersection::prove(params, test.first, test.second));
+    }
+    expectInvalid([&] {
+        (void)ptt::PTT_ACC_Intersection::prove(params, {{1, 2}, {2, 3}}, {});
+    });
+}
+
+void testBoundedComplementRegressionAndFullWrapper() {
+    ads_vso_test::Fixture fixture(5);
+    const std::vector<std::vector<int>> sets = complementSets();
+    const ptt::PublicParams acc_params = fixture.accParams(5);
+    const mpz_class r = fixture.pairing.getGroupOrder();
+    const auto proof = ptt::PTT_ACC_Intersection::prove(acc_params, sets, {});
+
+    std::vector<core::Polynomial> differences;
+    differences.reserve(sets.size());
+    for (const auto& set : sets) {
+        std::vector<mpz_class> values;
+        values.reserve(set.size());
+        for (int value : set) values.emplace_back(value);
+        differences.push_back(core::Polynomial::fromSet(values, r));
+    }
+    core::Polynomial gcd;
+    std::vector<core::Polynomial> bounded;
+    core::Polynomial::multiBezoutBoundedToOne(differences, gcd, bounded);
+    assert(gcd == core::Polynomial::constant(1, r));
+    for (size_t i = 0; i < bounded.size(); ++i) {
+        assert(differences[i].degree() <= acc_params.accumulator->getMaxDegree());
+        assert(bounded[i].isZero() ||
+               bounded[i].degree() <= acc_params.accumulator->getMaxDegree());
+        assert(proof.omega_dot[i] == acc_params.accumulator->accumulate(differences[i]));
+        assert(proof.omega_ddot[i] == acc_params.accumulator->accumulate(bounded[i]));
+    }
+    assertValid(acc_params, proof);
+    assertCounter(5);
+
+    ads::MerkleTree tree = fixture.makeTree(sets);
+    assert(tree.getTopology().num_leaves == 8);
+    const ptt::PublicParams full_params = fixture.fullParams(tree);
+    const auto full_proof = ptt::PTT_Intersection::prove(tree, {}, full_params);
+    core::resetPairingCounters();
+    assert(ptt::PTT_Intersection::verify(full_proof, full_params));
+    const core::PairingCounters counters = core::getPairingCounters();
+    assert(counters.pairing_terms == 56);
+    assert(counters.pairing_apply_calls == 56);
+    assert(counters.product_pairing_calls == 0);
+}
+
+void testPreflightDoesNotDispatchPairings() {
+    ads_vso_test::Fixture fixture;
+    const ptt::PublicParams params = fixture.accParams(2);
+    auto proof = ptt::PTT_ACC_Intersection::prove(params, {{1, 2}, {2, 3}}, {2});
+    proof.omega_dot.pop_back();
+    core::resetPairingCounters();
+    assert(!ptt::PTT_ACC_Intersection::verify(params, proof));
+    const core::PairingCounters counters = core::getPairingCounters();
+    assert(counters.pairing_terms == 0 && counters.pairing_apply_calls == 0);
+}
+
+} // namespace
+
 int main() {
-    std::cout << "=== PTT ACC Intersection Tests ===" << std::endl;
-    std::cout << std::endl;
-
-    testBasicCorrectness();
-    testPairingCount();
-    testEmptyIntersectionFails();
-    testWrongIntersectionTooLarge();
-    testWrongIntersectionTooSmall();
-    testTamperedOmegaDot();
-    testTamperedOmegaDdot();
-    testScalability();
-
-    std::cout << std::endl;
-    std::cout << "=== All PTT ACC Intersection Tests Passed ===" << std::endl;
+    testHonestAndEmptyCases();
+    testBoundedComplementRegressionAndFullWrapper();
+    testPreflightDoesNotDispatchPairings();
+    std::cout << "PTT intersection ACC bounded-Bézout tests passed\n";
     return 0;
 }

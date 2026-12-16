@@ -1,0 +1,6 @@
+gate=G1,m=64,vso_acc_verify_avg_ms=29.2505,threshold_ms=80,pass=1
+gate=G1,m=1024,vso_acc_verify_avg_ms=118.503,threshold_ms=300,pass=1
+gate=G2,m=64,ptt_acc_verify_avg_ms=64.0243,speedup=2.18883,threshold=1.5,pass=1
+gate=G2,m=1024,ptt_acc_verify_avg_ms=802.833,speedup=6.77481,threshold=1.5,pass=1
+gate=G3,check=vsi_pairings_2,pass=1
+gate=G3,check=vsu_pairings_2m_plus_1,m=8,pass=1

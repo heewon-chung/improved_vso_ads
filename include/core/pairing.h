@@ -4,6 +4,7 @@
 #include <gmpxx.h>
 #include <pbc/pbc.h>
 #include <memory>
+#include <cstddef>
 #include <string>
 #include <vector>
 #include <iostream>
@@ -16,6 +17,20 @@ class PairingParams;
 class GroupElement;
 
 /**
+ * Counts actual pairing-library dispatches in the current thread.
+ * `pairing_terms` is the mathematical number of pairing terms; a multi-term
+ * product pairing has one product dispatch but contributes all of its terms.
+ */
+struct PairingCounters {
+    size_t pairing_terms = 0;
+    size_t pairing_apply_calls = 0;
+    size_t product_pairing_calls = 0;
+};
+
+void resetPairingCounters();
+PairingCounters getPairingCounters();
+
+/**
  * @class PairingParams
  * @brief RAII wrapper for PBC pairing parameters
  *
@@ -23,7 +38,7 @@ class GroupElement;
  * Non-copyable to prevent double-free issues.
  *
  * Typical usage:
- *   PairingParams params(512);  // Type A curve, 512-bit
+ *   PairingParams params(160, 512);  // Type A curve, rbits=160, qbits=512
  *   GroupElement g1 = params.getG1Generator();
  *   GroupElement g2 = params.getG2Generator();
  */
@@ -33,22 +48,30 @@ private:
     element_t g1_gen;  // Generator for G1
     element_t g2_gen;  // Generator for G2 (same as G1 in Type A)
     bool initialized;
+    // Canonical PBC text emitted from the parsed/generate pbc_param_t.
+    // This is captured while that short-lived object is still available.
+    std::string parameter_encoding;
 
 public:
     /**
      * @brief Initialize pairing with Type A curve
      *
-     * Type A pairings are symmetric (G1 = G2) and efficient for testing.
-     * Security parameter (rbits) determines field size.
+     * Type A pairings are symmetric (G1 = G2). The security level is set by
+     * qbits (base field) together with the embedding degree k = 2: the
+     * discrete log in G_T lives in F_{q^2}, so qbits = 512 gives ~80-bit
+     * security. rbits only fixes the order of G1; raising it above the
+     * ~160 bits needed to resist Pollard rho on G1 buys no extra security,
+     * it only widens every Z_r scalar (and hence the serialized proof).
      *
      * IMPORTANT: These are RESEARCH parameters, NOT production-ready!
-     * - 512 bits: ~80-bit security (fast, for testing)
-     * - 1024 bits: ~128-bit security (slower)
+     * - qbits =  512: ~80-bit security (fast, used by the benchmarks)
+     * - qbits = 1024: ~128-bit security (slower)
      *
-     * @param rbits Bit length of group order (default: 512 for testing)
+     * @param rbits Bit length of group order (default: 160, the PBC Type A
+     *              standard; zrBytes(r) = 20)
      * @param qbits Bit length of base field (default: 512)
      */
-    explicit PairingParams(int rbits = 512, int qbits = 512);
+    explicit PairingParams(int rbits = 160, int qbits = 512);
 
     /**
      * @brief Initialize from PBC parameter string
@@ -95,7 +118,8 @@ public:
     mpz_class getGroupOrder() const;
 
     /**
-     * @brief Get field order (characteristic of base field)
+     * @brief Legacy scalar-order alias; returns the same Z_r order as
+     * getGroupOrder(), not the Type-A base-field characteristic.
      */
     mpz_class getFieldOrder() const;
 
@@ -151,6 +175,14 @@ private:
     GroupElement(PairingParams* p, GroupType type, bool skip_init);
 
 public:
+    /**
+     * @brief Create an uninitialized element placeholder
+     *
+     * The placeholder is safe to destroy and can be replaced by a later
+     * initialized value. Operations still require isInitialized() first.
+     */
+    GroupElement();
+
     /**
      * @brief Constructor: creates identity element in G1
      * @param p Pairing parameters (must outlive this element)

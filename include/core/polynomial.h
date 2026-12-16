@@ -19,13 +19,14 @@ namespace core {
  * Storage: coeffs[i] holds the coefficient of x^i
  * Example: P(x) = 3 + 2x + 5x² → coeffs = {3, 2, 5}
  *
- * CRITICAL: All arithmetic operations reduce coefficients mod p (field modulus)
- * NOT mod r (group order) - that reduction happens in accumulator layer.
+ * CRITICAL: All arithmetic operations reduce coefficients modulo `modulus`.
+ * Protocol polynomials use the scalar group order r as that modulus; the
+ * class remains generic for algebra unit tests.
  */
 class Polynomial {
 private:
     std::vector<mpz_class> coeffs;  // Coefficients (index i = x^i term)
-    mpz_class modulus;               // Field prime p
+    mpz_class modulus;               // Field modulus (r for protocol polynomials)
 
     /**
      * @brief Remove leading zero coefficients
@@ -265,6 +266,27 @@ public:
     static void multiBezout(const std::vector<Polynomial>& polys,
                            Polynomial& g,
                            std::vector<Polynomial>& bezout_coeffs);
+
+    /**
+     * @brief Compute the deterministic bounded Bézout tuple for a monic,
+     * jointly coprime polynomial list.
+     *
+     * The input must be nonempty and contain only nonzero monic polynomials
+     * over one modulus.  On success this returns gcd = 1 and coefficients T
+     * satisfying sum_i polys[i] * T[i] = 1.  The later coefficients are
+     * reduced modulo polys[0], then T[0] is reconstructed by exact division;
+     * this bounds every nonzero coefficient by max_degree(polys) - 1 when
+     * the inputs are nonconstant.  The original multiBezout contract remains
+     * unchanged for callers that require its general output.
+     *
+     * @throws std::invalid_argument for an invalid input list or non-unit gcd
+     * @throws std::runtime_error if an internal EEA/reconstruction invariant
+     *         cannot be established
+     */
+    static void multiBezoutBoundedToOne(
+        const std::vector<Polynomial>& polys,
+        Polynomial& gcd,
+        std::vector<Polynomial>& coefficients);
 
     // ========== Polynomial Division (Internal) ==========
 

@@ -1,95 +1,89 @@
 #include "ptt/ptt_union.h"
+
+#include "vso/vso_aic.h"
+
+#include <set>
 #include <stdexcept>
 
 namespace ads_vso {
 namespace ptt {
 
-// ============================================================================
-// Helper Functions
-// ============================================================================
+namespace {
 
-std::vector<std::vector<int>> PTT_Union::extractQueriedSets(
-    const ads::MerkleTree& tree,
-    const std::vector<size_t>& queried_indices
-) {
-    std::vector<std::vector<int>> queried_sets;
-    queried_sets.reserve(queried_indices.size());
+mpz_class normalize(const mpz_class& value, const mpz_class& r) {
+    mpz_class result = value % r;
+    if (result < 0) {
+        result += r;
+    }
+    return result;
+}
 
-    for (size_t idx : queried_indices) {
-        // Get the leaf from the tree
-        auto leaf = tree.getLeaf(idx);
+bool validElement(const core::GroupElement& element, const PublicParams& params) {
+    return element.isInitialized() && element.getParams() == params.pairing_params;
+}
 
-        // Convert mpz_class to int
-        std::vector<int> set;
-        for (const auto& elem : leaf->set_elements) {
-            set.push_back(mpz_get_si(elem.get_mpz_t()));
+bool preflightUnion(const PublicParams& params, const PTT_ACC_UnionProof& proof) {
+    if (params.pairing_params == nullptr || !params.pairing_params->isInitialized() ||
+        params.accumulator == nullptr || !params.accumulator->isSetup() ||
+        params.accumulator->getParams() != params.pairing_params ||
+        params.modulus != params.pairing_params->getGroupOrder() || params.num_sets < 2 ||
+        !validElement(params.root_digest, params) || proof.m != params.num_sets ||
+        proof.omega_dot.size() != proof.m || proof.omega_ddot.size() != proof.m ||
+        proof.acc_values.size() != proof.m ||
+        proof.union_set.size() > params.accumulator->getMaxDegree() ||
+        proof.element_set_indices.size() != proof.union_set.size() ||
+        proof.membership_witnesses.size() != proof.union_set.size() ||
+        !validElement(proof.gcd_acc, params)) {
+        return false;
+    }
+
+    std::set<mpz_class> seen;
+    for (size_t i = 0; i < proof.union_set.size(); ++i) {
+        if (!seen.insert(normalize(proof.union_set[i], params.modulus)).second ||
+            proof.element_set_indices[i] >= proof.m ||
+            !validElement(proof.membership_witnesses[i], params)) {
+            return false;
         }
-
-        queried_sets.push_back(set);
     }
-
-    return queried_sets;
+    for (size_t i = 0; i < proof.m; ++i) {
+        if (!validElement(proof.omega_dot[i], params) ||
+            !validElement(proof.omega_ddot[i], params) ||
+            !validElement(proof.acc_values[i], params)) {
+            return false;
+        }
+    }
+    return true;
 }
 
-// ============================================================================
-// Prove
-// ============================================================================
+} // namespace
 
-PTT_UnionProof PTT_Union::prove(
-    const ads::MerkleTree& tree,
-    const std::vector<size_t>& queried_indices,
-    const std::vector<int>& union_result,
-    const PublicParams& params
-) {
-    // Step 1: Generate AIC proof (authenticate queried sets)
-    PTT_AICProof aic_proof = PTT_AIC::prove(tree, queried_indices);
-
-    // Step 2: Extract queried sets
-    std::vector<std::vector<int>> queried_sets = extractQueriedSets(tree, queried_indices);
-
-    // Step 3: Generate ACC union proof
+PTT_UnionProof PTT_Union::prove(const ads::MerkleTree& tree,
+                                const std::vector<int>& answer,
+                                const PublicParams& params) {
+    if (!tree.isBuilt() || params.num_sets < 2 || tree.getNumSets() != params.num_sets ||
+        tree.getRootDigest() != params.root_digest) {
+        throw std::invalid_argument("Full PTT union requires a matching m>=2 tree and PublicParams");
+    }
+    PTT_AICProof aic_proof = PTT_AIC::prove(tree, params);
+    const std::vector<std::vector<int>> sets = ads::extractAllSets(tree);
     PTT_ACC_UnionProof acc_proof = PTT_ACC_Union::prove(
-        params,
-        queried_sets,
-        union_result
-    );
-
-    // Construct and return proof
-    return PTT_UnionProof{
-        std::move(aic_proof),
-        std::move(acc_proof)
-    };
+        params, sets, answer, aic_proof.accumulators);
+    return PTT_UnionProof{std::move(aic_proof), std::move(acc_proof)};
 }
 
-// ============================================================================
-// Verify
-// ============================================================================
-
-bool PTT_Union::verify(
-    const PTT_UnionProof& proof,
-    const ads::MerkleTree& tree,
-    const PublicParams& params
-) {
-    // Step 1: Verify AIC proof (authenticate queried sets)
-    bool aic_valid = PTT_AIC::verify(proof.aic_proof, tree, params);
-    if (!aic_valid) {
-        #ifdef DEBUG_PTT_UNION
-        std::cerr << "PTT Union verification failed: AIC proof invalid" << std::endl;
-        #endif
+bool PTT_Union::verify(const PTT_UnionProof& proof,
+                       const PublicParams& params) {
+    if (!preflightUnion(params, proof.acc_proof)) {
         return false;
     }
-
-    // Step 2: Verify ACC proof
-    bool acc_valid = PTT_ACC_Union::verify(params, proof.acc_proof);
-    if (!acc_valid) {
-        #ifdef DEBUG_PTT_UNION
-        std::cerr << "PTT Union verification failed: ACC proof invalid" << std::endl;
-        #endif
+    if (!PTT_AIC::verify(proof.aic_proof, params)) {
         return false;
     }
-
-    // Both AIC and ACC must pass
-    return aic_valid && acc_valid;
+    if (!vso::VSO_AIC::matchesAccumulators(
+            proof.aic_proof.accumulators, proof.acc_proof.acc_values, params.num_sets)) {
+        return false;
+    }
+    return PTT_ACC_Union::verify(params, proof.acc_proof);
 }
 
 } // namespace ptt

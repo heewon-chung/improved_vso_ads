@@ -1,0 +1,42 @@
+Internal ctest changing into directory: /home/ubuntu/vso/build
+Test project /home/ubuntu/vso/build
+      Start  1: test_polynomial
+ 1/18 Test  #1: test_polynomial ...................   Passed    0.00 sec
+      Start  2: test_pairing
+ 2/18 Test  #2: test_pairing ......................   Passed    0.02 sec
+      Start  3: test_accumulator
+ 3/18 Test  #3: test_accumulator ..................   Passed    0.08 sec
+      Start  4: test_benchmark_profile
+ 4/18 Test  #4: test_benchmark_profile ............   Passed    0.01 sec
+      Start  5: test_merkle_tree
+ 5/18 Test  #5: test_merkle_tree ..................   Passed    0.03 sec
+      Start  6: test_ptt_aic
+ 6/18 Test  #6: test_ptt_aic ......................   Passed    0.40 sec
+      Start  7: test_ptt_acc_intersection
+ 7/18 Test  #7: test_ptt_acc_intersection .........   Passed    0.19 sec
+      Start  8: test_ptt_acc_union
+ 8/18 Test  #8: test_ptt_acc_union ................   Passed    0.12 sec
+      Start  9: test_pairing_count_verification
+ 9/18 Test  #9: test_pairing_count_verification ...   Passed    1.41 sec
+      Start 10: test_ptt_union
+10/18 Test #10: test_ptt_union ....................   Passed    0.19 sec
+      Start 11: test_vso_aic
+11/18 Test #11: test_vso_aic ......................   Passed    0.36 sec
+      Start 12: test_vso_acc_intersection
+12/18 Test #12: test_vso_acc_intersection .........   Passed    0.25 sec
+      Start 13: test_vso_acc_union
+13/18 Test #13: test_vso_acc_union ................   Passed    0.12 sec
+      Start 14: test_vso_verify_timing
+14/18 Test #14: test_vso_verify_timing ............   Passed    0.02 sec
+      Start 15: test_vso_randomized_intverify
+15/18 Test #15: test_vso_randomized_intverify .....   Passed    0.21 sec
+      Start 16: test_vso_intverify_fold
+16/18 Test #16: test_vso_intverify_fold ...........   Passed    0.31 sec
+      Start 17: test_full_intersection
+17/18 Test #17: test_full_intersection ............   Passed    0.27 sec
+      Start 18: test_vso_union
+18/18 Test #18: test_vso_union ....................   Passed    0.17 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Total Test time (real) =   4.18 sec

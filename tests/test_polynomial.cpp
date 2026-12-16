@@ -1,6 +1,9 @@
 #include "core/polynomial.h"
+#include <algorithm>
 #include <iostream>
 #include <cassert>
+#include <functional>
+#include <stdexcept>
 #include <vector>
 
 using namespace ads_vso::core;
@@ -329,6 +332,209 @@ TEST_CASE(testMonic) {
     std::cout << "  ✓ Monic polynomial tests passed" << std::endl;
 }
 
+namespace {
+
+void expectInvalid(const std::function<void()>& action) {
+    bool rejected = false;
+    try {
+        action();
+    } catch (const std::invalid_argument&) {
+        rejected = true;
+    }
+    assert(rejected);
+}
+
+std::vector<Polynomial> normalizedRawReference(const std::vector<Polynomial>& polys) {
+    const mpz_class r = polys.front().getModulus();
+    const Polynomial one = Polynomial::constant(1, r);
+    const Polynomial zero = Polynomial::zero(r);
+    if (polys.front() == one) {
+        std::vector<Polynomial> result(polys.size(), zero);
+        result[0] = one;
+        return result;
+    }
+
+    Polynomial raw_gcd = zero;
+    std::vector<Polynomial> raw;
+    Polynomial::multiBezout(polys, raw_gcd, raw);
+    assert(raw_gcd == one);
+    for (size_t i = 1; i < raw.size(); ++i) {
+        raw[i] = raw[i] % polys[0];
+    }
+    Polynomial numerator = one;
+    for (size_t i = 1; i < raw.size(); ++i) {
+        numerator -= polys[i] * raw[i];
+    }
+    Polynomial quotient = zero;
+    Polynomial remainder = zero;
+    Polynomial::divide(numerator, polys[0], quotient, remainder);
+    assert(remainder.isZero());
+    raw[0] = quotient;
+    return raw;
+}
+
+void assertBoundedIdentity(const std::vector<Polynomial>& polys,
+                           const Polynomial& gcd,
+                           const std::vector<Polynomial>& coefficients) {
+    const mpz_class r = polys.front().getModulus();
+    const Polynomial one = Polynomial::constant(1, r);
+    const Polynomial zero = Polynomial::zero(r);
+    assert(gcd == one);
+    assert(gcd.getModulus() == r);
+    assert(coefficients.size() == polys.size());
+
+    size_t max_degree = 0;
+    for (const Polynomial& poly : polys) {
+        max_degree = std::max(max_degree, poly.degree());
+    }
+    const size_t degree_bound = max_degree == 0 ? 0 : max_degree - 1;
+    Polynomial sum = zero;
+    for (size_t i = 0; i < coefficients.size(); ++i) {
+        assert(coefficients[i].getModulus() == r);
+        if (!coefficients[i].isZero()) {
+            assert(coefficients[i].degree() <= degree_bound);
+            if (polys.front() != one && i > 0) {
+                assert(coefficients[i].degree() < polys.front().degree());
+            }
+        }
+        sum += polys[i] * coefficients[i];
+    }
+    assert(sum == one);
+}
+
+} // namespace
+
+TEST_CASE(testMultiBezoutBoundedToOne) {
+    std::cout << "Testing bounded multi-polynomial Bézout..." << std::endl;
+
+    const mpz_class r = 101;
+    const Polynomial one = Polynomial::constant(1, r);
+    const Polynomial zero = Polynomial::zero(r);
+
+    std::vector<Polynomial> five_complements;
+    five_complements.reserve(5);
+    for (int omitted = 1; omitted <= 5; ++omitted) {
+        std::vector<mpz_class> roots;
+        for (int root = 1; root <= 5; ++root) {
+            if (root != omitted) {
+                roots.emplace_back(root);
+            }
+        }
+        five_complements.push_back(Polynomial::fromSet(roots, r));
+    }
+
+    Polynomial raw_gcd = zero;
+    std::vector<Polynomial> raw;
+    Polynomial::multiBezout(five_complements, raw_gcd, raw);
+    assert(raw_gcd == one);
+    const std::vector<size_t> expected_raw_degrees = {6, 6, 5, 3, 0};
+    for (size_t i = 0; i < raw.size(); ++i) {
+        assert(raw[i].degree() == expected_raw_degrees[i]);
+    }
+
+    const std::vector<Polynomial> reference = normalizedRawReference(five_complements);
+    Polynomial bounded_gcd;
+    std::vector<Polynomial> bounded;
+    Polynomial::multiBezoutBoundedToOne(five_complements, bounded_gcd, bounded);
+    assertBoundedIdentity(five_complements, bounded_gcd, bounded);
+    const std::vector<size_t> expected_bounded_degrees = {3, 3, 3, 3, 0};
+    for (size_t i = 0; i < bounded.size(); ++i) {
+        assert(bounded[i] == reference[i]);
+        assert(bounded[i].degree() == expected_bounded_degrees[i]);
+    }
+
+    {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne({one}, gcd, coefficients);
+        assertBoundedIdentity({one}, gcd, coefficients);
+        assert(coefficients.size() == 1 && coefficients[0] == one);
+    }
+    expectInvalid([&] {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne(
+            {Polynomial::fromSet({mpz_class(1)}, r)}, gcd, coefficients);
+    });
+    {
+        const Polynomial later = Polynomial::fromSet({mpz_class(2)}, r);
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne({one, later}, gcd, coefficients);
+        assertBoundedIdentity({one, later}, gcd, coefficients);
+        assert(coefficients[0] == one && coefficients[1] == zero);
+    }
+    {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne({one, one, one}, gcd, coefficients);
+        assertBoundedIdentity({one, one, one}, gcd, coefficients);
+        assert(coefficients[0] == one && coefficients[1] == zero && coefficients[2] == zero);
+    }
+    {
+        const Polynomial first = Polynomial::fromSet({mpz_class(1)}, r);
+        const Polynomial later_one = one;
+        const Polynomial third = Polynomial::fromSet({mpz_class(3)}, r);
+        const std::vector<Polynomial> polys = {first, later_one, third};
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne(polys, gcd, coefficients);
+        assertBoundedIdentity(polys, gcd, coefficients);
+        const std::vector<Polynomial> reference_later_one = normalizedRawReference(polys);
+        for (size_t i = 0; i < coefficients.size(); ++i) {
+            assert(coefficients[i] == reference_later_one[i]);
+        }
+    }
+
+    expectInvalid([&] {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne({}, gcd, coefficients);
+    });
+    expectInvalid([&] {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne({zero}, gcd, coefficients);
+    });
+    expectInvalid([&] {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne({Polynomial({1, 2}, r)}, gcd, coefficients);
+    });
+    expectInvalid([&] {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne(
+            {Polynomial::fromSet({mpz_class(1)}, r),
+             Polynomial::fromSet({mpz_class(2)}, mpz_class(103))},
+            gcd, coefficients);
+    });
+    expectInvalid([&] {
+        const Polynomial repeated = Polynomial::fromSet({mpz_class(1)}, r);
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne({repeated, repeated}, gcd, coefficients);
+    });
+    expectInvalid([&] {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne({one, zero}, gcd, coefficients);
+    });
+    expectInvalid([&] {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne({one, Polynomial({1, 2}, r)}, gcd, coefficients);
+    });
+    expectInvalid([&] {
+        Polynomial gcd;
+        std::vector<Polynomial> coefficients;
+        Polynomial::multiBezoutBoundedToOne(
+            {one, Polynomial::fromSet({mpz_class(2)}, mpz_class(103))}, gcd, coefficients);
+    });
+
+    std::cout << "  ✓ Bounded multi-Bézout tests passed" << std::endl;
+}
+
 // Run all tests
 int main() {
     std::cout << "\n========================================" << std::endl;
@@ -347,6 +553,7 @@ int main() {
         testVietasFormulas();
         testModularArithmetic();
         testMonic();
+        testMultiBezoutBoundedToOne();
 
         std::cout << "\n========================================" << std::endl;
         std::cout << "✓ All Polynomial tests PASSED!" << std::endl;

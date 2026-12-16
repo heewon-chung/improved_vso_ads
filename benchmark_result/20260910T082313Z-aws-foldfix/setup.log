@@ -1,0 +1,1723 @@
+Hit:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 Packages [15.0 MB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe Translation-en [5982 kB]
+Get:6 http://security.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 Components [3871 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 c-n-f Metadata [301 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/multiverse amd64 Packages [269 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/multiverse Translation-en [118 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/multiverse amd64 Components [35.0 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/multiverse amd64 c-n-f Metadata [8328 B]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1262 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [292 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Components [180 kB]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1690 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [339 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Components [388 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 c-n-f Metadata [34.9 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [1540 kB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [353 kB]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [45.4 kB]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [12.8 kB]
+Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Components [940 B]
+Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 c-n-f Metadata [656 B]
+Get:26 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 Packages [40.6 kB]
+Get:27 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main Translation-en [9172 B]
+Get:28 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 Components [5784 B]
+Get:29 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/main amd64 c-n-f Metadata [368 B]
+Get:30 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.0 kB]
+Get:31 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe Translation-en [18.6 kB]
+Get:32 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Components [12.6 kB]
+Get:33 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 c-n-f Metadata [1588 B]
+Get:34 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 Components [212 B]
+Get:35 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 c-n-f Metadata [116 B]
+Get:36 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [748 B]
+Get:37 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/multiverse Translation-en [340 B]
+Get:38 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+Get:39 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 c-n-f Metadata [116 B]
+Get:40 http://security.ubuntu.com/ubuntu noble-security/main amd64 Packages [1005 kB]
+Get:41 http://security.ubuntu.com/ubuntu noble-security/main Translation-en [213 kB]
+Get:42 http://security.ubuntu.com/ubuntu noble-security/main amd64 Components [46.4 kB]
+Get:43 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1206 kB]
+Get:44 http://security.ubuntu.com/ubuntu noble-security/universe Translation-en [241 kB]
+Get:45 http://security.ubuntu.com/ubuntu noble-security/universe amd64 Components [76.2 kB]
+Get:46 http://security.ubuntu.com/ubuntu noble-security/universe amd64 c-n-f Metadata [24.2 kB]
+Get:47 http://security.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1441 kB]
+Get:48 http://security.ubuntu.com/ubuntu noble-security/restricted Translation-en [334 kB]
+Get:49 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [40.3 kB]
+Get:50 http://security.ubuntu.com/ubuntu noble-security/multiverse Translation-en [11.1 kB]
+Get:51 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 Components [208 B]
+Get:52 http://security.ubuntu.com/ubuntu noble-security/multiverse amd64 c-n-f Metadata [468 B]
+Fetched 36.9 MB in 3s (13.9 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+wget is already the newest version (1.21.4-1ubuntu4.5).
+wget set to manually installed.
+util-linux is already the newest version (2.39.3-9ubuntu6.6).
+tmux is already the newest version (3.4-1ubuntu0.1).
+tmux set to manually installed.
+The following additional packages will be installed:
+  binutils binutils-common binutils-x86-64-linux-gnu bzip2 cmake-data cpp
+  cpp-13 cpp-13-x86-64-linux-gnu cpp-x86-64-linux-gnu dpkg-dev fakeroot
+  fontconfig-config fonts-dejavu-core fonts-dejavu-mono g++ g++-13
+  g++-13-x86-64-linux-gnu g++-x86-64-linux-gnu gcc gcc-13 gcc-13-base
+  gcc-13-x86-64-linux-gnu gcc-x86-64-linux-gnu googletest
+  libalgorithm-diff-perl libalgorithm-diff-xs-perl libalgorithm-merge-perl
+  libaom3 libasan8 libatomic1 libbinutils libc-dev-bin libc-devtools libc6-dev
+  libcc1-0 libcrypt-dev libctf-nobfd0 libctf0 libdeflate0 libdpkg-perl
+  libfakeroot libfile-fcntllock-perl libfl-dev libfl2 libfontconfig1
+  libgcc-13-dev libgd3 libgmpxx4ldbl libgomp1 libgprofng0
+  libheif-plugin-aomdec libheif-plugin-aomenc libheif1 libhwasan0 libisl23
+  libitm1 libjbig0 libjpeg-turbo8 libjpeg8 libjsoncpp25 liblerc4 liblsan0
+  libmpc3 libpkgconf3 libquadmath0 librhash0 libsframe1 libsharpyuv0
+  libstdc++-13-dev libtiff6 libtsan2 libubsan1 libwebp7 libxpm4 linux-libc-dev
+  lto-disabled-list m4 make manpages-dev pkgconf pkgconf-bin rpcsvc-proto
+Suggested packages:
+  binutils-doc gprofng-gui bison-doc bzip2-doc cmake-doc cmake-format
+  elpa-cmake-mode ninja-build cpp-doc gcc-13-locales cpp-13-doc debian-keyring
+  flex-doc g++-multilib g++-13-multilib gcc-13-doc gcc-multilib autoconf
+  automake libtool gdb gcc-doc gcc-13-multilib gdb-x86-64-linux-gnu glibc-doc
+  bzr libgd-tools gmp-doc libgmp10-doc libmpfr-dev libheif-plugin-libde265
+  libheif-plugin-x265 libheif-plugin-ffmpegdec libheif-plugin-jpegdec
+  libheif-plugin-jpegenc libheif-plugin-j2kdec libheif-plugin-j2kenc
+  libheif-plugin-rav1e libheif-plugin-svtenc libssl-doc libstdc++-13-doc
+  m4-doc make-doc
+The following NEW packages will be installed:
+  binutils binutils-common binutils-x86-64-linux-gnu bison build-essential
+  bzip2 cmake cmake-data cpp cpp-13 cpp-13-x86-64-linux-gnu
+  cpp-x86-64-linux-gnu dpkg-dev fakeroot flex fontconfig-config
+  fonts-dejavu-core fonts-dejavu-mono g++ g++-13 g++-13-x86-64-linux-gnu
+  g++-x86-64-linux-gnu gcc gcc-13 gcc-13-base gcc-13-x86-64-linux-gnu
+  gcc-x86-64-linux-gnu googletest libalgorithm-diff-perl
+  libalgorithm-diff-xs-perl libalgorithm-merge-perl libaom3 libasan8
+  libatomic1 libbinutils libc-dev-bin libc-devtools libc6-dev libcc1-0
+  libcrypt-dev libctf-nobfd0 libctf0 libdeflate0 libdpkg-perl libfakeroot
+  libfile-fcntllock-perl libfl-dev libfl2 libfontconfig1 libgcc-13-dev libgd3
+  libgmp-dev libgmpxx4ldbl libgomp1 libgprofng0 libgtest-dev
+  libheif-plugin-aomdec libheif-plugin-aomenc libheif1 libhwasan0 libisl23
+  libitm1 libjbig0 libjpeg-turbo8 libjpeg8 libjsoncpp25 liblerc4 liblsan0
+  libmpc3 libpkgconf3 libquadmath0 librhash0 libsframe1 libsharpyuv0
+  libssl-dev libstdc++-13-dev libtiff6 libtsan2 libubsan1 libwebp7 libxpm4
+  linux-libc-dev lto-disabled-list m4 make manpages-dev pkg-config pkgconf
+  pkgconf-bin rpcsvc-proto
+0 upgraded, 90 newly installed, 0 to remove and 6 not upgraded.
+Need to get 96.0 MB of archives.
+After this operation, 342 MB of additional disk space will be used.
+Get:1 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 m4 amd64 1.4.19-4build1 [244 kB]
+Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 flex amd64 2.6.4-8.2build1 [301 kB]
+Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-common amd64 2.42-4ubuntu2.10 [240 kB]
+Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libsframe1 amd64 2.42-4ubuntu2.10 [15.7 kB]
+Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libbinutils amd64 2.42-4ubuntu2.10 [577 kB]
+Get:6 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf-nobfd0 amd64 2.42-4ubuntu2.10 [98.0 kB]
+Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libctf0 amd64 2.42-4ubuntu2.10 [94.5 kB]
+Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgprofng0 amd64 2.42-4ubuntu2.10 [849 kB]
+Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils-x86-64-linux-gnu amd64 2.42-4ubuntu2.10 [2463 kB]
+Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 binutils amd64 2.42-4ubuntu2.10 [18.2 kB]
+Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 bison amd64 2:3.8.2+dfsg-1build2 [749 kB]
+Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libc-dev-bin amd64 2.39-0ubuntu8.8 [20.4 kB]
+Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 linux-libc-dev amd64 6.8.0-139.139 [1527 kB]
+Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libcrypt-dev amd64 1:4.4.36-4build1 [112 kB]
+Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 rpcsvc-proto amd64 1.4.2-0ubuntu7 [67.4 kB]
+Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libc6-dev amd64 2.39-0ubuntu8.8 [2125 kB]
+Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-base amd64 13.3.0-6ubuntu2~24.04.1 [51.6 kB]
+Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libisl23 amd64 0.26-3build1.1 [680 kB]
+Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libmpc3 amd64 1.3.1-1build1.1 [54.6 kB]
+Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [10.7 MB]
+Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 cpp-13 amd64 13.3.0-6ubuntu2~24.04.1 [1042 B]
+Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 cpp-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [5326 B]
+Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 cpp amd64 4:13.2.0-7ubuntu1 [22.4 kB]
+Get:24 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libcc1-0 amd64 14.2.0-4ubuntu2~24.04.1 [48.0 kB]
+Get:25 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgomp1 amd64 14.2.0-4ubuntu2~24.04.1 [148 kB]
+Get:26 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libitm1 amd64 14.2.0-4ubuntu2~24.04.1 [29.7 kB]
+Get:27 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libatomic1 amd64 14.2.0-4ubuntu2~24.04.1 [10.5 kB]
+Get:28 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasan8 amd64 14.2.0-4ubuntu2~24.04.1 [3027 kB]
+Get:29 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 liblsan0 amd64 14.2.0-4ubuntu2~24.04.1 [1322 kB]
+Get:30 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libtsan2 amd64 14.2.0-4ubuntu2~24.04.1 [2772 kB]
+Get:31 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libubsan1 amd64 14.2.0-4ubuntu2~24.04.1 [1184 kB]
+Get:32 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libhwasan0 amd64 14.2.0-4ubuntu2~24.04.1 [1641 kB]
+Get:33 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libquadmath0 amd64 14.2.0-4ubuntu2~24.04.1 [153 kB]
+Get:34 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgcc-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [2681 kB]
+Get:35 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [21.1 MB]
+Get:36 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 gcc-13 amd64 13.3.0-6ubuntu2~24.04.1 [494 kB]
+Get:37 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 gcc-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [1212 B]
+Get:38 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 gcc amd64 4:13.2.0-7ubuntu1 [5018 B]
+Get:39 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libstdc++-13-dev amd64 13.3.0-6ubuntu2~24.04.1 [2420 kB]
+Get:40 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13-x86-64-linux-gnu amd64 13.3.0-6ubuntu2~24.04.1 [12.2 MB]
+Get:41 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 g++-13 amd64 13.3.0-6ubuntu2~24.04.1 [16.0 kB]
+Get:42 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 g++-x86-64-linux-gnu amd64 4:13.2.0-7ubuntu1 [964 B]
+Get:43 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 g++ amd64 4:13.2.0-7ubuntu1 [1100 B]
+Get:44 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 make amd64 4.3-4.1build2 [180 kB]
+Get:45 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdpkg-perl all 1.22.6ubuntu6.6 [268 kB]
+Get:46 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 bzip2 amd64 1.0.8-5.1ubuntu0.1 [34.6 kB]
+Get:47 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 lto-disabled-list all 47 [12.4 kB]
+Get:48 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 dpkg-dev all 1.22.6ubuntu6.6 [1074 kB]
+Get:49 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1 [4928 B]
+Get:50 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjsoncpp25 amd64 1.9.5-6build1 [82.8 kB]
+Get:51 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 librhash0 amd64 1.4.3-3build1 [129 kB]
+Get:52 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 cmake-data all 3.28.3-1build7 [2155 kB]
+Get:53 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 cmake amd64 3.28.3-1build7 [11.2 MB]
+Get:54 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libfakeroot amd64 1.33-1 [32.4 kB]
+Get:55 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fakeroot amd64 1.33-1 [67.2 kB]
+Get:56 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-dejavu-mono all 2.37-8 [502 kB]
+Get:57 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-dejavu-core all 2.37-8 [835 kB]
+Get:58 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fontconfig-config amd64 2.15.0-1.1ubuntu2 [37.3 kB]
+Get:59 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 googletest all 1.14.0-1 [521 kB]
+Get:60 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-perl all 1.201-1 [41.8 kB]
+Get:61 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-diff-xs-perl amd64 0.04-8build3 [11.2 kB]
+Get:62 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libalgorithm-merge-perl all 0.08-5 [11.4 kB]
+Get:63 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libaom3 amd64 3.8.2-2ubuntu0.1 [1941 kB]
+Get:64 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libfontconfig1 amd64 2.15.0-1.1ubuntu2 [139 kB]
+Get:65 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libsharpyuv0 amd64 1.3.2-0.4build3 [15.8 kB]
+Get:66 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libheif-plugin-aomdec amd64 1.17.6-1ubuntu4.8 [11.6 kB]
+Get:67 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libheif1 amd64 1.17.6-1ubuntu4.8 [277 kB]
+Get:68 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjpeg-turbo8 amd64 2.1.5-2ubuntu2 [150 kB]
+Get:69 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjpeg8 amd64 8c-2ubuntu11 [2148 B]
+Get:70 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdeflate0 amd64 1.19-1build1.1 [43.9 kB]
+Get:71 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjbig0 amd64 2.1-6.1ubuntu2 [29.7 kB]
+Get:72 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 liblerc4 amd64 4.0.0+ds-4ubuntu2 [179 kB]
+Get:73 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libwebp7 amd64 1.3.2-0.4build3 [230 kB]
+Get:74 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libtiff6 amd64 4.5.1+git230720-4ubuntu2.5 [200 kB]
+Get:75 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libxpm4 amd64 1:3.5.17-1ubuntu0.24.04.1 [36.7 kB]
+Get:76 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libgd3 amd64 2.3.3-9ubuntu5 [128 kB]
+Get:77 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libc-devtools amd64 2.39-0ubuntu8.8 [29.3 kB]
+Get:78 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libfile-fcntllock-perl amd64 0.22-4ubuntu5 [30.7 kB]
+Get:79 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libfl2 amd64 2.6.4-8.2build1 [9768 B]
+Get:80 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libfl-dev amd64 2.6.4-8.2build1 [6250 B]
+Get:81 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgmpxx4ldbl amd64 2:6.3.0+dfsg-2ubuntu6.1 [9888 B]
+Get:82 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libgmp-dev amd64 2:6.3.0+dfsg-2ubuntu6.1 [340 kB]
+Get:83 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 libgtest-dev amd64 1.14.0-1 [268 kB]
+Get:84 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libheif-plugin-aomenc amd64 1.17.6-1ubuntu4.8 [14.7 kB]
+Get:85 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libpkgconf3 amd64 1.8.1-2build1 [30.7 kB]
+Get:86 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 libssl-dev amd64 3.0.13-0ubuntu3.15 [2408 kB]
+Get:87 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 manpages-dev all 6.7-2 [2013 kB]
+Get:88 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 pkgconf-bin amd64 1.8.1-2build1 [20.7 kB]
+Get:89 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 pkgconf amd64 1.8.1-2build1 [16.8 kB]
+Get:90 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 pkg-config amd64 1.8.1-2build1 [7264 B]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Fetched 96.0 MB in 1s (106 MB/s)
+Selecting previously unselected package m4.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 79226 files and directories currently installed.)
+Preparing to unpack .../00-m4_1.4.19-4build1_amd64.deb ...
+Unpacking m4 (1.4.19-4build1) ...
+Selecting previously unselected package flex.
+Preparing to unpack .../01-flex_2.6.4-8.2build1_amd64.deb ...
+Unpacking flex (2.6.4-8.2build1) ...
+Selecting previously unselected package binutils-common:amd64.
+Preparing to unpack .../02-binutils-common_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking binutils-common:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libsframe1:amd64.
+Preparing to unpack .../03-libsframe1_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libsframe1:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libbinutils:amd64.
+Preparing to unpack .../04-libbinutils_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libbinutils:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libctf-nobfd0:amd64.
+Preparing to unpack .../05-libctf-nobfd0_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libctf-nobfd0:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libctf0:amd64.
+Preparing to unpack .../06-libctf0_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libctf0:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package libgprofng0:amd64.
+Preparing to unpack .../07-libgprofng0_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking libgprofng0:amd64 (2.42-4ubuntu2.10) ...
+Selecting previously unselected package binutils-x86-64-linux-gnu.
+Preparing to unpack .../08-binutils-x86-64-linux-gnu_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking binutils-x86-64-linux-gnu (2.42-4ubuntu2.10) ...
+Selecting previously unselected package binutils.
+Preparing to unpack .../09-binutils_2.42-4ubuntu2.10_amd64.deb ...
+Unpacking binutils (2.42-4ubuntu2.10) ...
+Selecting previously unselected package bison.
+Preparing to unpack .../10-bison_2%3a3.8.2+dfsg-1build2_amd64.deb ...
+Unpacking bison (2:3.8.2+dfsg-1build2) ...
+Selecting previously unselected package libc-dev-bin.
+Preparing to unpack .../11-libc-dev-bin_2.39-0ubuntu8.8_amd64.deb ...
+Unpacking libc-dev-bin (2.39-0ubuntu8.8) ...
+Selecting previously unselected package linux-libc-dev:amd64.
+Preparing to unpack .../12-linux-libc-dev_6.8.0-139.139_amd64.deb ...
+Unpacking linux-libc-dev:amd64 (6.8.0-139.139) ...
+Selecting previously unselected package libcrypt-dev:amd64.
+Preparing to unpack .../13-libcrypt-dev_1%3a4.4.36-4build1_amd64.deb ...
+Unpacking libcrypt-dev:amd64 (1:4.4.36-4build1) ...
+Selecting previously unselected package rpcsvc-proto.
+Preparing to unpack .../14-rpcsvc-proto_1.4.2-0ubuntu7_amd64.deb ...
+Unpacking rpcsvc-proto (1.4.2-0ubuntu7) ...
+Selecting previously unselected package libc6-dev:amd64.
+Preparing to unpack .../15-libc6-dev_2.39-0ubuntu8.8_amd64.deb ...
+Unpacking libc6-dev:amd64 (2.39-0ubuntu8.8) ...
+Selecting previously unselected package gcc-13-base:amd64.
+Preparing to unpack .../16-gcc-13-base_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package libisl23:amd64.
+Preparing to unpack .../17-libisl23_0.26-3build1.1_amd64.deb ...
+Unpacking libisl23:amd64 (0.26-3build1.1) ...
+Selecting previously unselected package libmpc3:amd64.
+Preparing to unpack .../18-libmpc3_1.3.1-1build1.1_amd64.deb ...
+Unpacking libmpc3:amd64 (1.3.1-1build1.1) ...
+Selecting previously unselected package cpp-13-x86-64-linux-gnu.
+Preparing to unpack .../19-cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package cpp-13.
+Preparing to unpack .../20-cpp-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package cpp-x86-64-linux-gnu.
+Preparing to unpack .../21-cpp-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking cpp-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package cpp.
+Preparing to unpack .../22-cpp_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking cpp (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package libcc1-0:amd64.
+Preparing to unpack .../23-libcc1-0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libgomp1:amd64.
+Preparing to unpack .../24-libgomp1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libgomp1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libitm1:amd64.
+Preparing to unpack .../25-libitm1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../26-libatomic1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libasan8:amd64.
+Preparing to unpack .../27-libasan8_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package liblsan0:amd64.
+Preparing to unpack .../28-liblsan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libtsan2:amd64.
+Preparing to unpack .../29-libtsan2_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libubsan1:amd64.
+Preparing to unpack .../30-libubsan1_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libhwasan0:amd64.
+Preparing to unpack .../31-libhwasan0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libquadmath0:amd64.
+Preparing to unpack .../32-libquadmath0_14.2.0-4ubuntu2~24.04.1_amd64.deb ...
+Unpacking libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Selecting previously unselected package libgcc-13-dev:amd64.
+Preparing to unpack .../33-libgcc-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-13-x86-64-linux-gnu.
+Preparing to unpack .../34-gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-13.
+Preparing to unpack .../35-gcc-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package gcc-x86-64-linux-gnu.
+Preparing to unpack .../36-gcc-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package gcc.
+Preparing to unpack .../37-gcc_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking gcc (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package libstdc++-13-dev:amd64.
+Preparing to unpack .../38-libstdc++-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package g++-13-x86-64-linux-gnu.
+Preparing to unpack .../39-g++-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package g++-13.
+Preparing to unpack .../40-g++-13_13.3.0-6ubuntu2~24.04.1_amd64.deb ...
+Unpacking g++-13 (13.3.0-6ubuntu2~24.04.1) ...
+Selecting previously unselected package g++-x86-64-linux-gnu.
+Preparing to unpack .../41-g++-x86-64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking g++-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package g++.
+Preparing to unpack .../42-g++_4%3a13.2.0-7ubuntu1_amd64.deb ...
+Unpacking g++ (4:13.2.0-7ubuntu1) ...
+Selecting previously unselected package make.
+Preparing to unpack .../43-make_4.3-4.1build2_amd64.deb ...
+Unpacking make (4.3-4.1build2) ...
+Selecting previously unselected package libdpkg-perl.
+Preparing to unpack .../44-libdpkg-perl_1.22.6ubuntu6.6_all.deb ...
+Unpacking libdpkg-perl (1.22.6ubuntu6.6) ...
+Selecting previously unselected package bzip2.
+Preparing to unpack .../45-bzip2_1.0.8-5.1ubuntu0.1_amd64.deb ...
+Unpacking bzip2 (1.0.8-5.1ubuntu0.1) ...
+Selecting previously unselected package lto-disabled-list.
+Preparing to unpack .../46-lto-disabled-list_47_all.deb ...
+Unpacking lto-disabled-list (47) ...
+Selecting previously unselected package dpkg-dev.
+Preparing to unpack .../47-dpkg-dev_1.22.6ubuntu6.6_all.deb ...
+Unpacking dpkg-dev (1.22.6ubuntu6.6) ...
+Selecting previously unselected package build-essential.
+Preparing to unpack .../48-build-essential_12.10ubuntu1_amd64.deb ...
+Unpacking build-essential (12.10ubuntu1) ...
+Selecting previously unselected package libjsoncpp25:amd64.
+Preparing to unpack .../49-libjsoncpp25_1.9.5-6build1_amd64.deb ...
+Unpacking libjsoncpp25:amd64 (1.9.5-6build1) ...
+Selecting previously unselected package librhash0:amd64.
+Preparing to unpack .../50-librhash0_1.4.3-3build1_amd64.deb ...
+Unpacking librhash0:amd64 (1.4.3-3build1) ...
+Selecting previously unselected package cmake-data.
+Preparing to unpack .../51-cmake-data_3.28.3-1build7_all.deb ...
+Unpacking cmake-data (3.28.3-1build7) ...
+Selecting previously unselected package cmake.
+Preparing to unpack .../52-cmake_3.28.3-1build7_amd64.deb ...
+Unpacking cmake (3.28.3-1build7) ...
+Selecting previously unselected package libfakeroot:amd64.
+Preparing to unpack .../53-libfakeroot_1.33-1_amd64.deb ...
+Unpacking libfakeroot:amd64 (1.33-1) ...
+Selecting previously unselected package fakeroot.
+Preparing to unpack .../54-fakeroot_1.33-1_amd64.deb ...
+Unpacking fakeroot (1.33-1) ...
+Selecting previously unselected package fonts-dejavu-mono.
+Preparing to unpack .../55-fonts-dejavu-mono_2.37-8_all.deb ...
+Unpacking fonts-dejavu-mono (2.37-8) ...
+Selecting previously unselected package fonts-dejavu-core.
+Preparing to unpack .../56-fonts-dejavu-core_2.37-8_all.deb ...
+Unpacking fonts-dejavu-core (2.37-8) ...
+Selecting previously unselected package fontconfig-config.
+Preparing to unpack .../57-fontconfig-config_2.15.0-1.1ubuntu2_amd64.deb ...
+Unpacking fontconfig-config (2.15.0-1.1ubuntu2) ...
+Selecting previously unselected package googletest.
+Preparing to unpack .../58-googletest_1.14.0-1_all.deb ...
+Unpacking googletest (1.14.0-1) ...
+Selecting previously unselected package libalgorithm-diff-perl.
+Preparing to unpack .../59-libalgorithm-diff-perl_1.201-1_all.deb ...
+Unpacking libalgorithm-diff-perl (1.201-1) ...
+Selecting previously unselected package libalgorithm-diff-xs-perl:amd64.
+Preparing to unpack .../60-libalgorithm-diff-xs-perl_0.04-8build3_amd64.deb ...
+Unpacking libalgorithm-diff-xs-perl:amd64 (0.04-8build3) ...
+Selecting previously unselected package libalgorithm-merge-perl.
+Preparing to unpack .../61-libalgorithm-merge-perl_0.08-5_all.deb ...
+Unpacking libalgorithm-merge-perl (0.08-5) ...
+Selecting previously unselected package libaom3:amd64.
+Preparing to unpack .../62-libaom3_3.8.2-2ubuntu0.1_amd64.deb ...
+Unpacking libaom3:amd64 (3.8.2-2ubuntu0.1) ...
+Selecting previously unselected package libfontconfig1:amd64.
+Preparing to unpack .../63-libfontconfig1_2.15.0-1.1ubuntu2_amd64.deb ...
+Unpacking libfontconfig1:amd64 (2.15.0-1.1ubuntu2) ...
+Selecting previously unselected package libsharpyuv0:amd64.
+Preparing to unpack .../64-libsharpyuv0_1.3.2-0.4build3_amd64.deb ...
+Unpacking libsharpyuv0:amd64 (1.3.2-0.4build3) ...
+Selecting previously unselected package libheif-plugin-aomdec:amd64.
+Preparing to unpack .../65-libheif-plugin-aomdec_1.17.6-1ubuntu4.8_amd64.deb ...
+Unpacking libheif-plugin-aomdec:amd64 (1.17.6-1ubuntu4.8) ...
+Selecting previously unselected package libheif1:amd64.
+Preparing to unpack .../66-libheif1_1.17.6-1ubuntu4.8_amd64.deb ...
+Unpacking libheif1:amd64 (1.17.6-1ubuntu4.8) ...
+Selecting previously unselected package libjpeg-turbo8:amd64.
+Preparing to unpack .../67-libjpeg-turbo8_2.1.5-2ubuntu2_amd64.deb ...
+Unpacking libjpeg-turbo8:amd64 (2.1.5-2ubuntu2) ...
+Selecting previously unselected package libjpeg8:amd64.
+Preparing to unpack .../68-libjpeg8_8c-2ubuntu11_amd64.deb ...
+Unpacking libjpeg8:amd64 (8c-2ubuntu11) ...
+Selecting previously unselected package libdeflate0:amd64.
+Preparing to unpack .../69-libdeflate0_1.19-1build1.1_amd64.deb ...
+Unpacking libdeflate0:amd64 (1.19-1build1.1) ...
+Selecting previously unselected package libjbig0:amd64.
+Preparing to unpack .../70-libjbig0_2.1-6.1ubuntu2_amd64.deb ...
+Unpacking libjbig0:amd64 (2.1-6.1ubuntu2) ...
+Selecting previously unselected package liblerc4:amd64.
+Preparing to unpack .../71-liblerc4_4.0.0+ds-4ubuntu2_amd64.deb ...
+Unpacking liblerc4:amd64 (4.0.0+ds-4ubuntu2) ...
+Selecting previously unselected package libwebp7:amd64.
+Preparing to unpack .../72-libwebp7_1.3.2-0.4build3_amd64.deb ...
+Unpacking libwebp7:amd64 (1.3.2-0.4build3) ...
+Selecting previously unselected package libtiff6:amd64.
+Preparing to unpack .../73-libtiff6_4.5.1+git230720-4ubuntu2.5_amd64.deb ...
+Unpacking libtiff6:amd64 (4.5.1+git230720-4ubuntu2.5) ...
+Selecting previously unselected package libxpm4:amd64.
+Preparing to unpack .../74-libxpm4_1%3a3.5.17-1ubuntu0.24.04.1_amd64.deb ...
+Unpacking libxpm4:amd64 (1:3.5.17-1ubuntu0.24.04.1) ...
+Selecting previously unselected package libgd3:amd64.
+Preparing to unpack .../75-libgd3_2.3.3-9ubuntu5_amd64.deb ...
+Unpacking libgd3:amd64 (2.3.3-9ubuntu5) ...
+Selecting previously unselected package libc-devtools.
+Preparing to unpack .../76-libc-devtools_2.39-0ubuntu8.8_amd64.deb ...
+Unpacking libc-devtools (2.39-0ubuntu8.8) ...
+Selecting previously unselected package libfile-fcntllock-perl.
+Preparing to unpack .../77-libfile-fcntllock-perl_0.22-4ubuntu5_amd64.deb ...
+Unpacking libfile-fcntllock-perl (0.22-4ubuntu5) ...
+Selecting previously unselected package libfl2:amd64.
+Preparing to unpack .../78-libfl2_2.6.4-8.2build1_amd64.deb ...
+Unpacking libfl2:amd64 (2.6.4-8.2build1) ...
+Selecting previously unselected package libfl-dev:amd64.
+Preparing to unpack .../79-libfl-dev_2.6.4-8.2build1_amd64.deb ...
+Unpacking libfl-dev:amd64 (2.6.4-8.2build1) ...
+Selecting previously unselected package libgmpxx4ldbl:amd64.
+Preparing to unpack .../80-libgmpxx4ldbl_2%3a6.3.0+dfsg-2ubuntu6.1_amd64.deb ...
+Unpacking libgmpxx4ldbl:amd64 (2:6.3.0+dfsg-2ubuntu6.1) ...
+Selecting previously unselected package libgmp-dev:amd64.
+Preparing to unpack .../81-libgmp-dev_2%3a6.3.0+dfsg-2ubuntu6.1_amd64.deb ...
+Unpacking libgmp-dev:amd64 (2:6.3.0+dfsg-2ubuntu6.1) ...
+Selecting previously unselected package libgtest-dev:amd64.
+Preparing to unpack .../82-libgtest-dev_1.14.0-1_amd64.deb ...
+Unpacking libgtest-dev:amd64 (1.14.0-1) ...
+Selecting previously unselected package libheif-plugin-aomenc:amd64.
+Preparing to unpack .../83-libheif-plugin-aomenc_1.17.6-1ubuntu4.8_amd64.deb ...
+Unpacking libheif-plugin-aomenc:amd64 (1.17.6-1ubuntu4.8) ...
+Selecting previously unselected package libpkgconf3:amd64.
+Preparing to unpack .../84-libpkgconf3_1.8.1-2build1_amd64.deb ...
+Unpacking libpkgconf3:amd64 (1.8.1-2build1) ...
+Selecting previously unselected package libssl-dev:amd64.
+Preparing to unpack .../85-libssl-dev_3.0.13-0ubuntu3.15_amd64.deb ...
+Unpacking libssl-dev:amd64 (3.0.13-0ubuntu3.15) ...
+Selecting previously unselected package manpages-dev.
+Preparing to unpack .../86-manpages-dev_6.7-2_all.deb ...
+Unpacking manpages-dev (6.7-2) ...
+Selecting previously unselected package pkgconf-bin.
+Preparing to unpack .../87-pkgconf-bin_1.8.1-2build1_amd64.deb ...
+Unpacking pkgconf-bin (1.8.1-2build1) ...
+Selecting previously unselected package pkgconf:amd64.
+Preparing to unpack .../88-pkgconf_1.8.1-2build1_amd64.deb ...
+Unpacking pkgconf:amd64 (1.8.1-2build1) ...
+Selecting previously unselected package pkg-config:amd64.
+Preparing to unpack .../89-pkg-config_1.8.1-2build1_amd64.deb ...
+Unpacking pkg-config:amd64 (1.8.1-2build1) ...
+Setting up libsharpyuv0:amd64 (1.3.2-0.4build3) ...
+Setting up libaom3:amd64 (3.8.2-2ubuntu0.1) ...
+Setting up manpages-dev (6.7-2) ...
+Setting up lto-disabled-list (47) ...
+Setting up liblerc4:amd64 (4.0.0+ds-4ubuntu2) ...
+Setting up libxpm4:amd64 (1:3.5.17-1ubuntu0.24.04.1) ...
+Setting up libfile-fcntllock-perl (0.22-4ubuntu5) ...
+Setting up libalgorithm-diff-perl (1.201-1) ...
+Setting up binutils-common:amd64 (2.42-4ubuntu2.10) ...
+Setting up libdeflate0:amd64 (1.19-1build1.1) ...
+Setting up linux-libc-dev:amd64 (6.8.0-139.139) ...
+Setting up libctf-nobfd0:amd64 (2.42-4ubuntu2.10) ...
+Setting up m4 (1.4.19-4build1) ...
+Setting up libgomp1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up bzip2 (1.0.8-5.1ubuntu0.1) ...
+Setting up googletest (1.14.0-1) ...
+Setting up libjbig0:amd64 (2.1-6.1ubuntu2) ...
+Setting up libsframe1:amd64 (2.42-4ubuntu2.10) ...
+Setting up libfakeroot:amd64 (1.33-1) ...
+Setting up fakeroot (1.33-1) ...
+update-alternatives: using /usr/bin/fakeroot-sysv to provide /usr/bin/fakeroot (fakeroot) in auto mode
+Setting up libpkgconf3:amd64 (1.8.1-2build1) ...
+Setting up libgmpxx4ldbl:amd64 (2:6.3.0+dfsg-2ubuntu6.1) ...
+Setting up rpcsvc-proto (1.4.2-0ubuntu7) ...
+Setting up gcc-13-base:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up make (4.3-4.1build2) ...
+Setting up libquadmath0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up fonts-dejavu-mono (2.37-8) ...
+Setting up libssl-dev:amd64 (3.0.13-0ubuntu3.15) ...
+Setting up libmpc3:amd64 (1.3.1-1build1.1) ...
+Setting up libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libjsoncpp25:amd64 (1.9.5-6build1) ...
+Setting up fonts-dejavu-core (2.37-8) ...
+Setting up libfl2:amd64 (2.6.4-8.2build1) ...
+Setting up pkgconf-bin (1.8.1-2build1) ...
+Setting up libjpeg-turbo8:amd64 (2.1.5-2ubuntu2) ...
+Setting up libdpkg-perl (1.22.6ubuntu6.6) ...
+Setting up libwebp7:amd64 (1.3.2-0.4build3) ...
+Setting up libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up librhash0:amd64 (1.4.3-3build1) ...
+Setting up libcrypt-dev:amd64 (1:4.4.36-4build1) ...
+Setting up libasan8:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up bison (2:3.8.2+dfsg-1build2) ...
+update-alternatives: using /usr/bin/bison.yacc to provide /usr/bin/yacc (yacc) in auto mode
+Setting up cmake-data (3.28.3-1build7) ...
+Setting up libtsan2:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libbinutils:amd64 (2.42-4ubuntu2.10) ...
+Setting up libisl23:amd64 (0.26-3build1.1) ...
+Setting up libc-dev-bin (2.39-0ubuntu8.8) ...
+Setting up libalgorithm-diff-xs-perl:amd64 (0.04-8build3) ...
+Setting up libcc1-0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up liblsan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libitm1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
+Setting up libalgorithm-merge-perl (0.08-5) ...
+Setting up libctf0:amd64 (2.42-4ubuntu2.10) ...
+Setting up libjpeg8:amd64 (8c-2ubuntu11) ...
+Setting up flex (2.6.4-8.2build1) ...
+Setting up libgmp-dev:amd64 (2:6.3.0+dfsg-2ubuntu6.1) ...
+Setting up libgtest-dev:amd64 (1.14.0-1) ...
+Setting up cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up fontconfig-config (2.15.0-1.1ubuntu2) ...
+Setting up libfl-dev:amd64 (2.6.4-8.2build1) ...
+Setting up pkgconf:amd64 (1.8.1-2build1) ...
+Setting up libgprofng0:amd64 (2.42-4ubuntu2.10) ...
+Setting up pkg-config:amd64 (1.8.1-2build1) ...
+Setting up libgcc-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up libtiff6:amd64 (4.5.1+git230720-4ubuntu2.5) ...
+Setting up cmake (3.28.3-1build7) ...
+Setting up libc6-dev:amd64 (2.39-0ubuntu8.8) ...
+Setting up libstdc++-13-dev:amd64 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up binutils-x86-64-linux-gnu (2.42-4ubuntu2.10) ...
+Setting up cpp-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up cpp-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up gcc-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up binutils (2.42-4ubuntu2.10) ...
+Setting up dpkg-dev (1.22.6ubuntu6.6) ...
+Setting up gcc-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up cpp (4:13.2.0-7ubuntu1) ...
+Setting up g++-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
+Setting up gcc-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up gcc (4:13.2.0-7ubuntu1) ...
+Setting up g++-x86-64-linux-gnu (4:13.2.0-7ubuntu1) ...
+Setting up g++-13 (13.3.0-6ubuntu2~24.04.1) ...
+Setting up g++ (4:13.2.0-7ubuntu1) ...
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+Setting up build-essential (12.10ubuntu1) ...
+Setting up libheif-plugin-aomdec:amd64 (1.17.6-1ubuntu4.8) ...
+Setting up libheif1:amd64 (1.17.6-1ubuntu4.8) ...
+Setting up libheif-plugin-aomenc:amd64 (1.17.6-1ubuntu4.8) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.8) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for sgml-base (1.31) ...
+Setting up libfontconfig1:amd64 (2.15.0-1.1ubuntu2) ...
+Processing triggers for install-info (7.1-3build2) ...
+Setting up libgd3:amd64 (2.3.3-9ubuntu5) ...
+Setting up libc-devtools (2.39-0ubuntu8.8) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.8) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+--2026-09-10 07:59:52--  https://crypto.stanford.edu/pbc/files/pbc-0.5.14.tar.gz
+Resolving crypto.stanford.edu (crypto.stanford.edu)... 171.64.78.27
+Connecting to crypto.stanford.edu (crypto.stanford.edu)|171.64.78.27|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 654515 (639K) [application/x-gzip]
+Saving to: ‘/tmp/vso-pbc.nIHdt0/pbc-0.5.14.tar.gz’
+
+     0K .......... .......... .......... .......... ..........  7%  278K 2s
+    50K .......... .......... .......... .......... .......... 15%  420K 2s
+   100K .......... .......... .......... .......... .......... 23%  827K 1s
+   150K .......... .......... .......... .......... .......... 31%  833K 1s
+   200K .......... .......... .......... .......... .......... 39%  852K 1s
+   250K .......... .......... .......... .......... .......... 46% 1.19M 1s
+   300K .......... .......... .......... .......... .......... 54% 2.46M 0s
+   350K .......... .......... .......... .......... .......... 62% 1.21M 0s
+   400K .......... .......... .......... .......... .......... 70% 2.49M 0s
+   450K .......... .......... .......... .......... .......... 78% 1.21M 0s
+   500K .......... .......... .......... .......... .......... 86% 2.54M 0s
+   550K .......... .......... .......... .......... .......... 93% 1.23M 0s
+   600K .......... .......... .......... .........            100% 75.3M=0.7s
+
+2026-09-10 07:59:53 (916 KB/s) - ‘/tmp/vso-pbc.nIHdt0/pbc-0.5.14.tar.gz’ saved [654515/654515]
+
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking build system type... x86_64-unknown-linux-gnu
+checking host system type... x86_64-unknown-linux-gnu
+checking how to print strings... printf
+checking for style of include used by make... GNU
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ISO C89... none needed
+checking dependency style of gcc... gcc3
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking whether the shell understands some XSI constructs... yes
+checking whether the shell understands "+="... yes
+checking how to convert x86_64-unknown-linux-gnu file names to x86_64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-unknown-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking how to run the C preprocessor... gcc -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... yes
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for gcc... (cached) gcc
+checking whether we are using the GNU C compiler... (cached) yes
+checking whether gcc accepts -g... (cached) yes
+checking for gcc option to accept ISO C89... (cached) none needed
+checking dependency style of gcc... (cached) gcc3
+checking whether gcc and cc understand -c and -o together... yes
+checking how to run the C preprocessor... gcc -E
+checking whether ln -s works... yes
+checking whether make sets $(MAKE)... (cached) yes
+checking for flex... flex
+checking lex output file root... lex.yy
+checking lex library... -lfl
+checking whether yytext is a pointer... yes
+checking for bison... bison -y
+checking for pow in -lm... yes
+checking for __gmpz_init in -lgmp... yes
+checking for size_t... yes
+checking for working alloca.h... yes
+checking for alloca... yes
+checking for ANSI C header files... (cached) yes
+checking for stdlib.h... (cached) yes
+checking for string.h... (cached) yes
+checking sys/time.h usability... yes
+checking sys/time.h presence... yes
+checking for sys/time.h... yes
+checking for an ANSI C-conforming const... yes
+checking for inline... inline
+checking for size_t... (cached) yes
+checking whether time.h and sys/time.h may both be included... yes
+checking for stdlib.h... (cached) yes
+checking for GNU libc compatible malloc... yes
+checking for stdlib.h... (cached) yes
+checking for GNU libc compatible realloc... yes
+checking for floor... no
+checking for gettimeofday... yes
+checking for memmove... yes
+checking for memset... yes
+checking for pow... no
+checking for sqrt... no
+checking for strchr... yes
+checking for strdup... yes
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating example/Makefile
+config.status: creating gen/Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+global build variables
+-----------------------------------------
+Thu Sep 10 07:59:55 UTC 2026
+host info:        x86_64-unknown-linux-gnu
+optimized build:  no
+compiler (CC):    gcc
+LDFLAGS:          
+CPPFLAGS:         
+CFLAGS:            -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3
+LEX:              flex
+AM_LFLAGS:        
+LFLAGS:           
+YACC:             bison -y
+AM_YFLAGS:        
+YFLAGS:           
+-----------------------------------------
+
+make  all-recursive
+make[1]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14'
+Making all in .
+make[2]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14'
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-field.lo -MD -MP -MF .deps/libpbc_la-field.Tpo -c -o libpbc_la-field.lo `test -f 'arith/field.c' || echo './'`arith/field.c
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-z.lo -MD -MP -MF .deps/libpbc_la-z.Tpo -c -o libpbc_la-z.lo `test -f 'arith/z.c' || echo './'`arith/z.c
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-naivefp.lo -MD -MP -MF .deps/libpbc_la-naivefp.Tpo -c -o libpbc_la-naivefp.lo `test -f 'arith/naivefp.c' || echo './'`arith/naivefp.c
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fastfp.lo -MD -MP -MF .deps/libpbc_la-fastfp.Tpo -c -o libpbc_la-fastfp.lo `test -f 'arith/fastfp.c' || echo './'`arith/fastfp.c
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fp.lo -MD -MP -MF .deps/libpbc_la-fp.Tpo -c -o libpbc_la-fp.lo `test -f 'arith/fp.c' || echo './'`arith/fp.c
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fasterfp.lo -MD -MP -MF .deps/libpbc_la-fasterfp.Tpo -c -o libpbc_la-fasterfp.lo `test -f 'arith/fasterfp.c' || echo './'`arith/fasterfp.c
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-montfp.lo -MD -MP -MF .deps/libpbc_la-montfp.Tpo -c -o libpbc_la-montfp.lo `test -f 'arith/montfp.c' || echo './'`arith/montfp.c
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-ternary_extension_field.lo -MD -MP -MF .deps/libpbc_la-ternary_extension_field.Tpo -c -o libpbc_la-ternary_extension_field.lo `test -f 'arith/ternary_extension_field.c' || echo './'`arith/ternary_extension_field.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fasterfp.lo -MD -MP -MF .deps/libpbc_la-fasterfp.Tpo -c arith/fasterfp.c  -fPIC -DPIC -o .libs/libpbc_la-fasterfp.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-z.lo -MD -MP -MF .deps/libpbc_la-z.Tpo -c arith/z.c  -fPIC -DPIC -o .libs/libpbc_la-z.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fastfp.lo -MD -MP -MF .deps/libpbc_la-fastfp.Tpo -c arith/fastfp.c  -fPIC -DPIC -o .libs/libpbc_la-fastfp.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-montfp.lo -MD -MP -MF .deps/libpbc_la-montfp.Tpo -c arith/montfp.c  -fPIC -DPIC -o .libs/libpbc_la-montfp.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-naivefp.lo -MD -MP -MF .deps/libpbc_la-naivefp.Tpo -c arith/naivefp.c  -fPIC -DPIC -o .libs/libpbc_la-naivefp.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fp.lo -MD -MP -MF .deps/libpbc_la-fp.Tpo -c arith/fp.c  -fPIC -DPIC -o .libs/libpbc_la-fp.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-field.lo -MD -MP -MF .deps/libpbc_la-field.Tpo -c arith/field.c  -fPIC -DPIC -o .libs/libpbc_la-field.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-ternary_extension_field.lo -MD -MP -MF .deps/libpbc_la-ternary_extension_field.Tpo -c arith/ternary_extension_field.c  -fPIC -DPIC -o .libs/libpbc_la-ternary_extension_field.o
+arith/field.c:153:35: warning: argument 1 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  153 | void element_pow2_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                       ~~~~~~~~~~~~^
+In file included from arith/field.c:9:
+include/pbc_field.h:490:33: note: previously declared as an array 'struct element_s[1]'
+  490 | void element_pow2_mpz(element_t x, element_t a1, mpz_t n1, element_t a2,
+      |                       ~~~~~~~~~~^
+arith/field.c:153:50: warning: argument 2 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  153 | void element_pow2_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                                      ~~~~~~~~~~~~^~
+include/pbc_field.h:490:46: note: previously declared as an array 'struct element_s[1]'
+  490 | void element_pow2_mpz(element_t x, element_t a1, mpz_t n1, element_t a2,
+      |                                    ~~~~~~~~~~^~
+arith/field.c:153:62: warning: argument 3 of type 'mpz_ptr' {aka '__mpz_struct *'} declared as a pointer [-Warray-parameter=]
+  153 | void element_pow2_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                                                      ~~~~~~~~^~
+include/pbc_field.h:490:56: note: previously declared as an array '__mpz_struct[1]'
+  490 | void element_pow2_mpz(element_t x, element_t a1, mpz_t n1, element_t a2,
+      |                                                  ~~~~~~^~
+arith/field.c:154:35: warning: argument 4 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  154 |                       element_ptr a2, mpz_ptr n2) {
+      |                       ~~~~~~~~~~~~^~
+include/pbc_field.h:490:70: note: previously declared as an array 'struct element_s[1]'
+  490 | void element_pow2_mpz(element_t x, element_t a1, mpz_t n1, element_t a2,
+      |                                                            ~~~~~~~~~~^~
+arith/field.c:154:47: warning: argument 5 of type 'mpz_ptr' {aka '__mpz_struct *'} declared as a pointer [-Warray-parameter=]
+  154 |                       element_ptr a2, mpz_ptr n2) {
+      |                                       ~~~~~~~~^~
+include/pbc_field.h:491:29: note: previously declared as an array '__mpz_struct[1]'
+  491 |                       mpz_t n2);
+      |                       ~~~~~~^~
+arith/field.c:191:35: warning: argument 1 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  191 | void element_pow3_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                       ~~~~~~~~~~~~^
+include/pbc_field.h:512:33: note: previously declared as an array 'struct element_s[1]'
+  512 | void element_pow3_mpz(element_t x, element_t a1, mpz_t n1,
+      |                       ~~~~~~~~~~^
+arith/field.c:191:50: warning: argument 2 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  191 | void element_pow3_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                                      ~~~~~~~~~~~~^~
+include/pbc_field.h:512:46: note: previously declared as an array 'struct element_s[1]'
+  512 | void element_pow3_mpz(element_t x, element_t a1, mpz_t n1,
+      |                                    ~~~~~~~~~~^~
+arith/field.c:191:62: warning: argument 3 of type 'mpz_ptr' {aka '__mpz_struct *'} declared as a pointer [-Warray-parameter=]
+  191 | void element_pow3_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                                                      ~~~~~~~~^~
+include/pbc_field.h:512:56: note: previously declared as an array '__mpz_struct[1]'
+  512 | void element_pow3_mpz(element_t x, element_t a1, mpz_t n1,
+      |                                                  ~~~~~~^~
+arith/field.c:192:35: warning: argument 4 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  192 |                       element_ptr a2, mpz_ptr n2,
+      |                       ~~~~~~~~~~~~^~
+include/pbc_field.h:513:33: note: previously declared as an array 'struct element_s[1]'
+  513 |                       element_t a2, mpz_t n2, element_t a3, mpz_t n3);
+      |                       ~~~~~~~~~~^~
+arith/field.c:192:47: warning: argument 5 of type 'mpz_ptr' {aka '__mpz_struct *'} declared as a pointer [-Warray-parameter=]
+  192 |                       element_ptr a2, mpz_ptr n2,
+      |                                       ~~~~~~~~^~
+include/pbc_field.h:513:43: note: previously declared as an array '__mpz_struct[1]'
+  513 |                       element_t a2, mpz_t n2, element_t a3, mpz_t n3);
+      |                                     ~~~~~~^~
+arith/field.c:193:35: warning: argument 6 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  193 |                       element_ptr a3, mpz_ptr n3) {
+      |                       ~~~~~~~~~~~~^~
+include/pbc_field.h:513:57: note: previously declared as an array 'struct element_s[1]'
+  513 |                       element_t a2, mpz_t n2, element_t a3, mpz_t n3);
+      |                                               ~~~~~~~~~~^~
+arith/field.c:193:47: warning: argument 7 of type 'mpz_ptr' {aka '__mpz_struct *'} declared as a pointer [-Warray-parameter=]
+  193 |                       element_ptr a3, mpz_ptr n3) {
+      |                                       ~~~~~~~~^~
+include/pbc_field.h:513:67: note: previously declared as an array '__mpz_struct[1]'
+  513 |                       element_t a2, mpz_t n2, element_t a3, mpz_t n3);
+      |                                                             ~~~~~~^~
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fp.lo -MD -MP -MF .deps/libpbc_la-fp.Tpo -c arith/fp.c -o libpbc_la-fp.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-fp.Tpo .deps/libpbc_la-fp.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-multiz.lo -MD -MP -MF .deps/libpbc_la-multiz.Tpo -c -o libpbc_la-multiz.lo `test -f 'arith/multiz.c' || echo './'`arith/multiz.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-multiz.lo -MD -MP -MF .deps/libpbc_la-multiz.Tpo -c arith/multiz.c  -fPIC -DPIC -o .libs/libpbc_la-multiz.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-naivefp.lo -MD -MP -MF .deps/libpbc_la-naivefp.Tpo -c arith/naivefp.c -o libpbc_la-naivefp.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-z.lo -MD -MP -MF .deps/libpbc_la-z.Tpo -c arith/z.c -o libpbc_la-z.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-z.Tpo .deps/libpbc_la-z.Plo
+mv -f .deps/libpbc_la-naivefp.Tpo .deps/libpbc_la-naivefp.Plo
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fastfp.lo -MD -MP -MF .deps/libpbc_la-fastfp.Tpo -c arith/fastfp.c -o libpbc_la-fastfp.o >/dev/null 2>&1
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-dlog.lo -MD -MP -MF .deps/libpbc_la-dlog.Tpo -c -o libpbc_la-dlog.lo `test -f 'arith/dlog.c' || echo './'`arith/dlog.c
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fieldquadratic.lo -MD -MP -MF .deps/libpbc_la-fieldquadratic.Tpo -c -o libpbc_la-fieldquadratic.lo `test -f 'arith/fieldquadratic.c' || echo './'`arith/fieldquadratic.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-dlog.lo -MD -MP -MF .deps/libpbc_la-dlog.Tpo -c arith/dlog.c  -fPIC -DPIC -o .libs/libpbc_la-dlog.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fieldquadratic.lo -MD -MP -MF .deps/libpbc_la-fieldquadratic.Tpo -c arith/fieldquadratic.c  -fPIC -DPIC -o .libs/libpbc_la-fieldquadratic.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fasterfp.lo -MD -MP -MF .deps/libpbc_la-fasterfp.Tpo -c arith/fasterfp.c -o libpbc_la-fasterfp.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-montfp.lo -MD -MP -MF .deps/libpbc_la-montfp.Tpo -c arith/montfp.c -o libpbc_la-montfp.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-field.lo -MD -MP -MF .deps/libpbc_la-field.Tpo -c arith/field.c -o libpbc_la-field.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-dlog.lo -MD -MP -MF .deps/libpbc_la-dlog.Tpo -c arith/dlog.c -o libpbc_la-dlog.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-multiz.lo -MD -MP -MF .deps/libpbc_la-multiz.Tpo -c arith/multiz.c -o libpbc_la-multiz.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-fastfp.Tpo .deps/libpbc_la-fastfp.Plo
+mv -f .deps/libpbc_la-dlog.Tpo .deps/libpbc_la-dlog.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-poly.lo -MD -MP -MF .deps/libpbc_la-poly.Tpo -c -o libpbc_la-poly.lo `test -f 'arith/poly.c' || echo './'`arith/poly.c
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-random.lo -MD -MP -MF .deps/libpbc_la-random.Tpo -c -o libpbc_la-random.lo `test -f 'arith/random.c' || echo './'`arith/random.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-poly.lo -MD -MP -MF .deps/libpbc_la-poly.Tpo -c arith/poly.c  -fPIC -DPIC -o .libs/libpbc_la-poly.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-random.lo -MD -MP -MF .deps/libpbc_la-random.Tpo -c arith/random.c  -fPIC -DPIC -o .libs/libpbc_la-random.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-fieldquadratic.lo -MD -MP -MF .deps/libpbc_la-fieldquadratic.Tpo -c arith/fieldquadratic.c -o libpbc_la-fieldquadratic.o >/dev/null 2>&1
+arith/poly.c:1628:40: warning: argument 1 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+ 1628 | void element_field_to_poly(element_ptr f, element_ptr g) {
+      |                            ~~~~~~~~~~~~^
+mv -f .deps/libpbc_la-fasterfp.Tpo .deps/libpbc_la-fasterfp.Plo
+In file included from arith/poly.c:10:
+include/pbc_poly.h:49:38: note: previously declared as an array 'struct element_s[1]'
+   49 | void element_field_to_poly(element_t poly, element_t constant);
+      |                            ~~~~~~~~~~^~~~
+arith/poly.c:1628:55: warning: argument 2 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+ 1628 | void element_field_to_poly(element_ptr f, element_ptr g) {
+      |                                           ~~~~~~~~~~~~^
+include/pbc_poly.h:49:54: note: previously declared as an array 'struct element_s[1]'
+   49 | void element_field_to_poly(element_t poly, element_t constant);
+      |                                            ~~~~~~~~~~^~~~~~~~
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-init_random.lo -MD -MP -MF .deps/libpbc_la-init_random.Tpo -c -o libpbc_la-init_random.lo `test -f 'arith/init_random.c' || echo './'`arith/init_random.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-init_random.lo -MD -MP -MF .deps/libpbc_la-init_random.Tpo -c arith/init_random.c  -fPIC -DPIC -o .libs/libpbc_la-init_random.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-random.lo -MD -MP -MF .deps/libpbc_la-random.Tpo -c arith/random.c -o libpbc_la-random.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-init_random.lo -MD -MP -MF .deps/libpbc_la-init_random.Tpo -c arith/init_random.c -o libpbc_la-init_random.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-montfp.Tpo .deps/libpbc_la-montfp.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-darray.lo -MD -MP -MF .deps/libpbc_la-darray.Tpo -c -o libpbc_la-darray.lo `test -f 'misc/darray.c' || echo './'`misc/darray.c
+mv -f .deps/libpbc_la-init_random.Tpo .deps/libpbc_la-init_random.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-symtab.lo -MD -MP -MF .deps/libpbc_la-symtab.Tpo -c -o libpbc_la-symtab.lo `test -f 'misc/symtab.c' || echo './'`misc/symtab.c
+mv -f .deps/libpbc_la-random.Tpo .deps/libpbc_la-random.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-get_time.lo -MD -MP -MF .deps/libpbc_la-get_time.Tpo -c -o libpbc_la-get_time.lo `test -f 'misc/get_time.c' || echo './'`misc/get_time.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-darray.lo -MD -MP -MF .deps/libpbc_la-darray.Tpo -c misc/darray.c  -fPIC -DPIC -o .libs/libpbc_la-darray.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-symtab.lo -MD -MP -MF .deps/libpbc_la-symtab.Tpo -c misc/symtab.c  -fPIC -DPIC -o .libs/libpbc_la-symtab.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-get_time.lo -MD -MP -MF .deps/libpbc_la-get_time.Tpo -c misc/get_time.c  -fPIC -DPIC -o .libs/libpbc_la-get_time.o
+misc/darray.c:14:29: warning: argument 1 of type 'darray_ptr' {aka 'struct darray_s *'} declared as a pointer [-Warray-parameter=]
+   14 | void darray_init(darray_ptr a)
+      |                  ~~~~~~~~~~~^
+In file included from misc/darray.c:5:
+misc/darray.h:21:27: note: previously declared as an array 'struct darray_s[1]'
+   21 | void darray_init(darray_t a);
+      |                  ~~~~~~~~~^
+misc/darray.c:48:31: warning: argument 1 of type 'darray_ptr' {aka 'struct darray_s *'} declared as a pointer [-Warray-parameter=]
+   48 | void darray_append(darray_ptr a, void *p)
+      |                    ~~~~~~~~~~~^
+misc/darray.h:34:29: note: previously declared as an array 'struct darray_s[1]'
+   34 | void darray_append(darray_t a, void *p);
+      |                    ~~~~~~~~~^
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-get_time.lo -MD -MP -MF .deps/libpbc_la-get_time.Tpo -c misc/get_time.c -o libpbc_la-get_time.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-symtab.lo -MD -MP -MF .deps/libpbc_la-symtab.Tpo -c misc/symtab.c -o libpbc_la-symtab.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-get_time.Tpo .deps/libpbc_la-get_time.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-utils.lo -MD -MP -MF .deps/libpbc_la-utils.Tpo -c -o libpbc_la-utils.lo `test -f 'misc/utils.c' || echo './'`misc/utils.c
+mv -f .deps/libpbc_la-field.Tpo .deps/libpbc_la-field.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-memory.lo -MD -MP -MF .deps/libpbc_la-memory.Tpo -c -o libpbc_la-memory.lo `test -f 'misc/memory.c' || echo './'`misc/memory.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-utils.lo -MD -MP -MF .deps/libpbc_la-utils.Tpo -c misc/utils.c  -fPIC -DPIC -o .libs/libpbc_la-utils.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-memory.lo -MD -MP -MF .deps/libpbc_la-memory.Tpo -c misc/memory.c  -fPIC -DPIC -o .libs/libpbc_la-memory.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-ternary_extension_field.lo -MD -MP -MF .deps/libpbc_la-ternary_extension_field.Tpo -c arith/ternary_extension_field.c -o libpbc_la-ternary_extension_field.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-darray.lo -MD -MP -MF .deps/libpbc_la-darray.Tpo -c misc/darray.c -o libpbc_la-darray.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-multiz.Tpo .deps/libpbc_la-multiz.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-extend_printf.lo -MD -MP -MF .deps/libpbc_la-extend_printf.Tpo -c -o libpbc_la-extend_printf.lo `test -f 'misc/extend_printf.c' || echo './'`misc/extend_printf.c
+mv -f .deps/libpbc_la-symtab.Tpo .deps/libpbc_la-symtab.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-mpc.lo -MD -MP -MF .deps/libpbc_la-mpc.Tpo -c -o libpbc_la-mpc.lo `test -f 'ecc/mpc.c' || echo './'`ecc/mpc.c
+mv -f .deps/libpbc_la-fieldquadratic.Tpo .deps/libpbc_la-fieldquadratic.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-mnt.lo -MD -MP -MF .deps/libpbc_la-mnt.Tpo -c -o libpbc_la-mnt.lo `test -f 'ecc/mnt.c' || echo './'`ecc/mnt.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-extend_printf.lo -MD -MP -MF .deps/libpbc_la-extend_printf.Tpo -c misc/extend_printf.c  -fPIC -DPIC -o .libs/libpbc_la-extend_printf.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-memory.lo -MD -MP -MF .deps/libpbc_la-memory.Tpo -c misc/memory.c -o libpbc_la-memory.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-mpc.lo -MD -MP -MF .deps/libpbc_la-mpc.Tpo -c ecc/mpc.c  -fPIC -DPIC -o .libs/libpbc_la-mpc.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-mnt.lo -MD -MP -MF .deps/libpbc_la-mnt.Tpo -c ecc/mnt.c  -fPIC -DPIC -o .libs/libpbc_la-mnt.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-utils.lo -MD -MP -MF .deps/libpbc_la-utils.Tpo -c misc/utils.c -o libpbc_la-utils.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-memory.Tpo .deps/libpbc_la-memory.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-hilbert.lo -MD -MP -MF .deps/libpbc_la-hilbert.Tpo -c -o libpbc_la-hilbert.lo `test -f 'ecc/hilbert.c' || echo './'`ecc/hilbert.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-hilbert.lo -MD -MP -MF .deps/libpbc_la-hilbert.Tpo -c ecc/hilbert.c  -fPIC -DPIC -o .libs/libpbc_la-hilbert.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-mpc.lo -MD -MP -MF .deps/libpbc_la-mpc.Tpo -c ecc/mpc.c -o libpbc_la-mpc.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-darray.Tpo .deps/libpbc_la-darray.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-curve.lo -MD -MP -MF .deps/libpbc_la-curve.Tpo -c -o libpbc_la-curve.lo `test -f 'ecc/curve.c' || echo './'`ecc/curve.c
+mv -f .deps/libpbc_la-utils.Tpo .deps/libpbc_la-utils.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-pairing.lo -MD -MP -MF .deps/libpbc_la-pairing.Tpo -c -o libpbc_la-pairing.lo `test -f 'ecc/pairing.c' || echo './'`ecc/pairing.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-extend_printf.lo -MD -MP -MF .deps/libpbc_la-extend_printf.Tpo -c misc/extend_printf.c -o libpbc_la-extend_printf.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-curve.lo -MD -MP -MF .deps/libpbc_la-curve.Tpo -c ecc/curve.c  -fPIC -DPIC -o .libs/libpbc_la-curve.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-pairing.lo -MD -MP -MF .deps/libpbc_la-pairing.Tpo -c ecc/pairing.c  -fPIC -DPIC -o .libs/libpbc_la-pairing.o
+ecc/curve.c:762:66: warning: argument 2 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  762 | int element_to_bytes_compressed(unsigned char *data, element_ptr e) {
+      |                                                      ~~~~~~~~~~~~^
+In file included from ecc/curve.c:9:
+include/pbc_field.h:572:64: note: previously declared as an array 'struct element_s[1]'
+  572 | int element_to_bytes_compressed(unsigned char *data, element_t e);
+      |                                                      ~~~~~~~~~~^
+ecc/curve.c:799:47: warning: argument 1 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  799 | int element_from_bytes_compressed(element_ptr e, unsigned char *data) {
+      |                                   ~~~~~~~~~~~~^
+include/pbc_field.h:579:45: note: previously declared as an array 'struct element_s[1]'
+  579 | int element_from_bytes_compressed(element_t e, unsigned char *data);
+      |                                   ~~~~~~~~~~^
+ecc/curve.c:815:52: warning: argument 1 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  815 | int element_length_in_bytes_compressed(element_ptr e) {
+      |                                        ~~~~~~~~~~~~^
+include/pbc_field.h:585:50: note: previously declared as an array 'struct element_s[1]'
+  585 | int element_length_in_bytes_compressed(element_t e);
+      |                                        ~~~~~~~~~~^
+ecc/curve.c:821:62: warning: argument 2 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  821 | int element_to_bytes_x_only(unsigned char *data, element_ptr e) {
+      |                                                  ~~~~~~~~~~~~^
+include/pbc_field.h:552:60: note: previously declared as an array 'struct element_s[1]'
+  552 | int element_to_bytes_x_only(unsigned char *data, element_t e);
+      |                                                  ~~~~~~~~~~^
+ecc/curve.c:829:43: warning: argument 1 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  829 | int element_from_bytes_x_only(element_ptr e, unsigned char *data) {
+      |                               ~~~~~~~~~~~~^
+include/pbc_field.h:560:41: note: previously declared as an array 'struct element_s[1]'
+  560 | int element_from_bytes_x_only(element_t e, unsigned char *data);
+      |                               ~~~~~~~~~~^
+ecc/curve.c:838:48: warning: argument 1 of type 'element_ptr' {aka 'struct element_s *'} declared as a pointer [-Warray-parameter=]
+  838 | int element_length_in_bytes_x_only(element_ptr e) {
+      |                                    ~~~~~~~~~~~~^
+include/pbc_field.h:565:46: note: previously declared as an array 'struct element_s[1]'
+  565 | int element_length_in_bytes_x_only(element_t e);
+      |                                    ~~~~~~~~~~^
+ecc/curve.c:885:41: warning: argument 1 of type 'field_ptr' {aka 'struct field_s *'} declared as a pointer [-Warray-parameter=]
+  885 | void field_reinit_curve_twist(field_ptr c) {
+      |                               ~~~~~~~~~~^
+In file included from ecc/curve.c:12:
+include/pbc_curve.h:44:39: note: previously declared as an array 'struct field_s[1]'
+   44 | void field_reinit_curve_twist(field_t f);
+      |                               ~~~~~~~~^
+ecc/curve.c:912:35: warning: argument 1 of type 'field_ptr' {aka 'struct field_s *'} declared as a pointer [-Warray-parameter=]
+  912 | void field_init_curve_j(field_ptr f, element_ptr j, mpz_t order, mpz_t cofac) {
+      |                         ~~~~~~~~~~^
+include/pbc_curve.h:35:33: note: previously declared as an array 'struct field_s[1]'
+   35 | void field_init_curve_j(field_t f, element_ptr j, mpz_t order, mpz_t cofac);
+      |                         ~~~~~~~~^
+ecc/pairing.c:74:39: warning: argument 1 of type 'struct pairing_s[1]' with mismatched bound [-Warray-parameter=]
+   74 | void pairing_init_pbc_param(pairing_t pairing, pbc_param_ptr p) {
+      |                             ~~~~~~~~~~^~~~~~~
+In file included from ecc/pairing.c:12:
+include/pbc_pairing.h:107:47: note: previously declared as 'struct pairing_s *'
+  107 | void pairing_init_pbc_param(struct pairing_s *pairing, pbc_param_ptr p);
+      |                             ~~~~~~~~~~~~~~~~~~^~~~~~~
+mv -f .deps/libpbc_la-mpc.Tpo .deps/libpbc_la-mpc.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-singular.lo -MD -MP -MF .deps/libpbc_la-singular.Tpo -c -o libpbc_la-singular.lo `test -f 'ecc/singular.c' || echo './'`ecc/singular.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-singular.lo -MD -MP -MF .deps/libpbc_la-singular.Tpo -c ecc/singular.c  -fPIC -DPIC -o .libs/libpbc_la-singular.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-mnt.lo -MD -MP -MF .deps/libpbc_la-mnt.Tpo -c ecc/mnt.c -o libpbc_la-mnt.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-extend_printf.Tpo .deps/libpbc_la-extend_printf.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-eta_T_3.lo -MD -MP -MF .deps/libpbc_la-eta_T_3.Tpo -c -o libpbc_la-eta_T_3.lo `test -f 'ecc/eta_T_3.c' || echo './'`ecc/eta_T_3.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-eta_T_3.lo -MD -MP -MF .deps/libpbc_la-eta_T_3.Tpo -c ecc/eta_T_3.c  -fPIC -DPIC -o .libs/libpbc_la-eta_T_3.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-pairing.lo -MD -MP -MF .deps/libpbc_la-pairing.Tpo -c ecc/pairing.c -o libpbc_la-pairing.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-hilbert.lo -MD -MP -MF .deps/libpbc_la-hilbert.Tpo -c ecc/hilbert.c -o libpbc_la-hilbert.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-singular.lo -MD -MP -MF .deps/libpbc_la-singular.Tpo -c ecc/singular.c -o libpbc_la-singular.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-mnt.Tpo .deps/libpbc_la-mnt.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-param.lo -MD -MP -MF .deps/libpbc_la-param.Tpo -c -o libpbc_la-param.lo `test -f 'ecc/param.c' || echo './'`ecc/param.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-param.lo -MD -MP -MF .deps/libpbc_la-param.Tpo -c ecc/param.c  -fPIC -DPIC -o .libs/libpbc_la-param.o
+ecc/param.c:142:34: warning: argument 2 of type 'struct symtab_s[1]' with mismatched bound [-Warray-parameter=]
+  142 | int lookup_mpz(mpz_t z, symtab_t tab, const char *key) {
+      |                         ~~~~~~~~~^~~
+In file included from ecc/param.c:19:
+./ecc/param.h:19:42: note: previously declared as 'struct symtab_s *'
+   19 | int lookup_mpz(mpz_t z, struct symtab_s *tab, const char *key);
+      |                         ~~~~~~~~~~~~~~~~~^~~
+ecc/param.c:152:33: warning: argument 2 of type 'struct symtab_s[1]' with mismatched bound [-Warray-parameter=]
+  152 | int lookup_int(int *n, symtab_t tab, const char *key) {
+      |                        ~~~~~~~~~^~~
+./ecc/param.h:18:41: note: previously declared as 'struct symtab_s *'
+   18 | int lookup_int(int *n, struct symtab_s *tab, const char *key);
+      |                        ~~~~~~~~~~~~~~~~~^~~
+mv -f .deps/libpbc_la-pairing.Tpo .deps/libpbc_la-pairing.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-a_param.lo -MD -MP -MF .deps/libpbc_la-a_param.Tpo -c -o libpbc_la-a_param.lo `test -f 'ecc/a_param.c' || echo './'`ecc/a_param.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-a_param.lo -MD -MP -MF .deps/libpbc_la-a_param.Tpo -c ecc/a_param.c  -fPIC -DPIC -o .libs/libpbc_la-a_param.o
+ecc/a_param.c:2294:42: warning: argument 1 of type 'pbc_param_ptr' {aka 'struct pbc_param_s *'} declared as a pointer [-Warray-parameter=]
+ 2294 | void pbc_param_init_a1_gen(pbc_param_ptr par, mpz_t order) {
+      |                            ~~~~~~~~~~~~~~^~~
+In file included from ecc/a_param.c:18:
+include/pbc_a1_param.h:23:40: note: previously declared as an array 'struct pbc_param_s[1]'
+   23 | void pbc_param_init_a1_gen(pbc_param_t param, mpz_t n);
+      |                            ~~~~~~~~~~~~^~~~~
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-param.lo -MD -MP -MF .deps/libpbc_la-param.Tpo -c ecc/param.c -o libpbc_la-param.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-singular.Tpo .deps/libpbc_la-singular.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-d_param.lo -MD -MP -MF .deps/libpbc_la-d_param.Tpo -c -o libpbc_la-d_param.lo `test -f 'ecc/d_param.c' || echo './'`ecc/d_param.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-d_param.lo -MD -MP -MF .deps/libpbc_la-d_param.Tpo -c ecc/d_param.c  -fPIC -DPIC -o .libs/libpbc_la-d_param.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-curve.lo -MD -MP -MF .deps/libpbc_la-curve.Tpo -c ecc/curve.c -o libpbc_la-curve.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-hilbert.Tpo .deps/libpbc_la-hilbert.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-e_param.lo -MD -MP -MF .deps/libpbc_la-e_param.Tpo -c -o libpbc_la-e_param.lo `test -f 'ecc/e_param.c' || echo './'`ecc/e_param.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-e_param.lo -MD -MP -MF .deps/libpbc_la-e_param.Tpo -c ecc/e_param.c  -fPIC -DPIC -o .libs/libpbc_la-e_param.o
+mv -f .deps/libpbc_la-param.Tpo .deps/libpbc_la-param.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-f_param.lo -MD -MP -MF .deps/libpbc_la-f_param.Tpo -c -o libpbc_la-f_param.lo `test -f 'ecc/f_param.c' || echo './'`ecc/f_param.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-f_param.lo -MD -MP -MF .deps/libpbc_la-f_param.Tpo -c ecc/f_param.c  -fPIC -DPIC -o .libs/libpbc_la-f_param.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-eta_T_3.lo -MD -MP -MF .deps/libpbc_la-eta_T_3.Tpo -c ecc/eta_T_3.c -o libpbc_la-eta_T_3.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-poly.lo -MD -MP -MF .deps/libpbc_la-poly.Tpo -c arith/poly.c -o libpbc_la-poly.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-ternary_extension_field.Tpo .deps/libpbc_la-ternary_extension_field.Plo
+/bin/bash ./libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I.  -Iinclude   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-g_param.lo -MD -MP -MF .deps/libpbc_la-g_param.Tpo -c -o libpbc_la-g_param.lo `test -f 'ecc/g_param.c' || echo './'`ecc/g_param.c
+ecc/d_param.c: In function 'd_out_str':
+ecc/d_param.c:89:22: warning: '%d' directive writing between 1 and 10 bytes into a region of size 3 [-Wformat-overflow=]
+   89 |     sprintf(s, "coeff%d", i);
+      |                      ^~
+ecc/d_param.c:89:16: note: directive argument in the range [0, 1073741822]
+   89 |     sprintf(s, "coeff%d", i);
+      |                ^~~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from ecc/d_param.c:4:
+In function 'sprintf',
+    inlined from 'd_out_str' at ecc/d_param.c:89:5:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:30:10: note: '__builtin___sprintf_chk' output between 7 and 16 bytes into a destination of size 8
+   30 |   return __builtin___sprintf_chk (__s, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   31 |                                   __glibc_objsize (__s), __fmt,
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   32 |                                   __va_arg_pack ());
+      |                                   ~~~~~~~~~~~~~~~~~
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-g_param.lo -MD -MP -MF .deps/libpbc_la-g_param.Tpo -c ecc/g_param.c  -fPIC -DPIC -o .libs/libpbc_la-g_param.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-e_param.lo -MD -MP -MF .deps/libpbc_la-e_param.Tpo -c ecc/e_param.c -o libpbc_la-e_param.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-f_param.lo -MD -MP -MF .deps/libpbc_la-f_param.Tpo -c ecc/f_param.c -o libpbc_la-f_param.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-curve.Tpo .deps/libpbc_la-curve.Plo
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT pbc_pbc-parser.tab.o -MD -MP -MF .deps/pbc_pbc-parser.tab.Tpo -c -o pbc_pbc-parser.tab.o `test -f 'pbc/parser.tab.c' || echo './'`pbc/parser.tab.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-d_param.lo -MD -MP -MF .deps/libpbc_la-d_param.Tpo -c ecc/d_param.c -o libpbc_la-d_param.o >/dev/null 2>&1
+mv -f .deps/libpbc_la-eta_T_3.Tpo .deps/libpbc_la-eta_T_3.Plo
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT pbc_pbc-lex.yy.o -MD -MP -MF .deps/pbc_pbc-lex.yy.Tpo -c -o pbc_pbc-lex.yy.o `test -f 'pbc/lex.yy.c' || echo './'`pbc/lex.yy.c
+pbc/lex.yy.c:1473:12: warning: redundant redeclaration of ‘isatty’ [-Wredundant-decls]
+ 1473 | extern int isatty (int );
+      |            ^~~~~~
+In file included from pbc/lex.yy.c:517:
+/usr/include/unistd.h:809:12: note: previous declaration of ‘isatty’ with type ‘int(int)’
+  809 | extern int isatty (int __fd) __THROW;
+      |            ^~~~~~
+mv -f .deps/pbc_pbc-parser.tab.Tpo .deps/pbc_pbc-parser.tab.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT pbc_pbc-pbc.o -MD -MP -MF .deps/pbc_pbc-pbc.Tpo -c -o pbc_pbc-pbc.o `test -f 'pbc/pbc.c' || echo './'`pbc/pbc.c
+mv -f .deps/libpbc_la-f_param.Tpo .deps/libpbc_la-f_param.Plo
+mv -f .deps/libpbc_la-e_param.Tpo .deps/libpbc_la-e_param.Plo
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT pbc_pbc-pbc_getline.o -MD -MP -MF .deps/pbc_pbc-pbc_getline.Tpo -c -o pbc_pbc-pbc_getline.o `test -f 'pbc/pbc_getline.c' || echo './'`pbc/pbc_getline.c
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT pbc_pbc-darray.o -MD -MP -MF .deps/pbc_pbc-darray.Tpo -c -o pbc_pbc-darray.o `test -f 'misc/darray.c' || echo './'`misc/darray.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-g_param.lo -MD -MP -MF .deps/libpbc_la-g_param.Tpo -c ecc/g_param.c -o libpbc_la-g_param.o >/dev/null 2>&1
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -Iinclude -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT libpbc_la-a_param.lo -MD -MP -MF .deps/libpbc_la-a_param.Tpo -c ecc/a_param.c -o libpbc_la-a_param.o >/dev/null 2>&1
+misc/darray.c:14:29: warning: argument 1 of type ‘darray_ptr’ {aka ‘struct darray_s *’} declared as a pointer [-Warray-parameter=]
+   14 | void darray_init(darray_ptr a)
+      |                  ~~~~~~~~~~~^
+In file included from misc/darray.c:5:
+misc/darray.h:21:27: note: previously declared as an array ‘struct darray_s[1]’
+   21 | void darray_init(darray_t a);
+      |                  ~~~~~~~~~^
+misc/darray.c:48:31: warning: argument 1 of type ‘darray_ptr’ {aka ‘struct darray_s *’} declared as a pointer [-Warray-parameter=]
+   48 | void darray_append(darray_ptr a, void *p)
+      |                    ~~~~~~~~~~~^
+misc/darray.h:34:29: note: previously declared as an array ‘struct darray_s[1]’
+   34 | void darray_append(darray_t a, void *p);
+      |                    ~~~~~~~~~^
+mv -f .deps/pbc_pbc-pbc_getline.Tpo .deps/pbc_pbc-pbc_getline.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT pbc_pbc-symtab.o -MD -MP -MF .deps/pbc_pbc-symtab.Tpo -c -o pbc_pbc-symtab.o `test -f 'misc/symtab.c' || echo './'`misc/symtab.c
+mv -f .deps/pbc_pbc-lex.yy.Tpo .deps/pbc_pbc-lex.yy.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT benchmark_benchmark-benchmark.o -MD -MP -MF .deps/benchmark_benchmark-benchmark.Tpo -c -o benchmark_benchmark-benchmark.o `test -f 'benchmark/benchmark.c' || echo './'`benchmark/benchmark.c
+mv -f .deps/pbc_pbc-symtab.Tpo .deps/pbc_pbc-symtab.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT benchmark_timersa-timersa.o -MD -MP -MF .deps/benchmark_timersa-timersa.Tpo -c -o benchmark_timersa-timersa.o `test -f 'benchmark/timersa.c' || echo './'`benchmark/timersa.c
+mv -f .deps/pbc_pbc-darray.Tpo .deps/pbc_pbc-darray.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT benchmark_ellnet-ellnet.o -MD -MP -MF .deps/benchmark_ellnet-ellnet.Tpo -c -o benchmark_ellnet-ellnet.o `test -f 'benchmark/ellnet.c' || echo './'`benchmark/ellnet.c
+mv -f .deps/benchmark_timersa-timersa.Tpo .deps/benchmark_timersa-timersa.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_fp_test-fp_test.o -MD -MP -MF .deps/guru_fp_test-fp_test.Tpo -c -o guru_fp_test-fp_test.o `test -f 'guru/fp_test.c' || echo './'`guru/fp_test.c
+mv -f .deps/benchmark_benchmark-benchmark.Tpo .deps/benchmark_benchmark-benchmark.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_quadratic_test-quadratic_test.o -MD -MP -MF .deps/guru_quadratic_test-quadratic_test.Tpo -c -o guru_quadratic_test-quadratic_test.o `test -f 'guru/quadratic_test.c' || echo './'`guru/quadratic_test.c
+mv -f .deps/libpbc_la-d_param.Tpo .deps/libpbc_la-d_param.Plo
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-field.o -MD -MP -MF .deps/guru_poly_test-field.Tpo -c -o guru_poly_test-field.o `test -f 'arith/field.c' || echo './'`arith/field.c
+mv -f .deps/benchmark_ellnet-ellnet.Tpo .deps/benchmark_ellnet-ellnet.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-z.o -MD -MP -MF .deps/guru_poly_test-z.Tpo -c -o guru_poly_test-z.o `test -f 'arith/z.c' || echo './'`arith/z.c
+arith/field.c:153:35: warning: argument 1 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  153 | void element_pow2_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                       ~~~~~~~~~~~~^
+In file included from arith/field.c:9:
+include/pbc_field.h:490:33: note: previously declared as an array ‘struct element_s[1]’
+  490 | void element_pow2_mpz(element_t x, element_t a1, mpz_t n1, element_t a2,
+      |                       ~~~~~~~~~~^
+arith/field.c:153:50: warning: argument 2 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  153 | void element_pow2_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                                      ~~~~~~~~~~~~^~
+include/pbc_field.h:490:46: note: previously declared as an array ‘struct element_s[1]’
+  490 | void element_pow2_mpz(element_t x, element_t a1, mpz_t n1, element_t a2,
+      |                                    ~~~~~~~~~~^~
+arith/field.c:153:62: warning: argument 3 of type ‘mpz_ptr’ {aka ‘__mpz_struct *’} declared as a pointer [-Warray-parameter=]
+  153 | void element_pow2_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                                                      ~~~~~~~~^~
+include/pbc_field.h:490:56: note: previously declared as an array ‘__mpz_struct[1]’
+  490 | void element_pow2_mpz(element_t x, element_t a1, mpz_t n1, element_t a2,
+      |                                                  ~~~~~~^~
+arith/field.c:154:35: warning: argument 4 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  154 |                       element_ptr a2, mpz_ptr n2) {
+      |                       ~~~~~~~~~~~~^~
+include/pbc_field.h:490:70: note: previously declared as an array ‘struct element_s[1]’
+  490 | void element_pow2_mpz(element_t x, element_t a1, mpz_t n1, element_t a2,
+      |                                                            ~~~~~~~~~~^~
+arith/field.c:154:47: warning: argument 5 of type ‘mpz_ptr’ {aka ‘__mpz_struct *’} declared as a pointer [-Warray-parameter=]
+  154 |                       element_ptr a2, mpz_ptr n2) {
+      |                                       ~~~~~~~~^~
+include/pbc_field.h:491:29: note: previously declared as an array ‘__mpz_struct[1]’
+  491 |                       mpz_t n2);
+      |                       ~~~~~~^~
+arith/field.c:191:35: warning: argument 1 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  191 | void element_pow3_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                       ~~~~~~~~~~~~^
+include/pbc_field.h:512:33: note: previously declared as an array ‘struct element_s[1]’
+  512 | void element_pow3_mpz(element_t x, element_t a1, mpz_t n1,
+      |                       ~~~~~~~~~~^
+arith/field.c:191:50: warning: argument 2 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  191 | void element_pow3_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                                      ~~~~~~~~~~~~^~
+include/pbc_field.h:512:46: note: previously declared as an array ‘struct element_s[1]’
+  512 | void element_pow3_mpz(element_t x, element_t a1, mpz_t n1,
+      |                                    ~~~~~~~~~~^~
+arith/field.c:191:62: warning: argument 3 of type ‘mpz_ptr’ {aka ‘__mpz_struct *’} declared as a pointer [-Warray-parameter=]
+  191 | void element_pow3_mpz(element_ptr x, element_ptr a1, mpz_ptr n1,
+      |                                                      ~~~~~~~~^~
+include/pbc_field.h:512:56: note: previously declared as an array ‘__mpz_struct[1]’
+  512 | void element_pow3_mpz(element_t x, element_t a1, mpz_t n1,
+      |                                                  ~~~~~~^~
+arith/field.c:192:35: warning: argument 4 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  192 |                       element_ptr a2, mpz_ptr n2,
+      |                       ~~~~~~~~~~~~^~
+include/pbc_field.h:513:33: note: previously declared as an array ‘struct element_s[1]’
+  513 |                       element_t a2, mpz_t n2, element_t a3, mpz_t n3);
+      |                       ~~~~~~~~~~^~
+arith/field.c:192:47: warning: argument 5 of type ‘mpz_ptr’ {aka ‘__mpz_struct *’} declared as a pointer [-Warray-parameter=]
+  192 |                       element_ptr a2, mpz_ptr n2,
+      |                                       ~~~~~~~~^~
+include/pbc_field.h:513:43: note: previously declared as an array ‘__mpz_struct[1]’
+  513 |                       element_t a2, mpz_t n2, element_t a3, mpz_t n3);
+      |                                     ~~~~~~^~
+arith/field.c:193:35: warning: argument 6 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  193 |                       element_ptr a3, mpz_ptr n3) {
+      |                       ~~~~~~~~~~~~^~
+include/pbc_field.h:513:57: note: previously declared as an array ‘struct element_s[1]’
+  513 |                       element_t a2, mpz_t n2, element_t a3, mpz_t n3);
+      |                                               ~~~~~~~~~~^~
+arith/field.c:193:47: warning: argument 7 of type ‘mpz_ptr’ {aka ‘__mpz_struct *’} declared as a pointer [-Warray-parameter=]
+  193 |                       element_ptr a3, mpz_ptr n3) {
+      |                                       ~~~~~~~~^~
+include/pbc_field.h:513:67: note: previously declared as an array ‘__mpz_struct[1]’
+  513 |                       element_t a2, mpz_t n2, element_t a3, mpz_t n3);
+      |                                                             ~~~~~~^~
+mv -f .deps/guru_quadratic_test-quadratic_test.Tpo .deps/guru_quadratic_test-quadratic_test.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-naivefp.o -MD -MP -MF .deps/guru_poly_test-naivefp.Tpo -c -o guru_poly_test-naivefp.o `test -f 'arith/naivefp.c' || echo './'`arith/naivefp.c
+mv -f .deps/pbc_pbc-pbc.Tpo .deps/pbc_pbc-pbc.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-fastfp.o -MD -MP -MF .deps/guru_poly_test-fastfp.Tpo -c -o guru_poly_test-fastfp.o `test -f 'arith/fastfp.c' || echo './'`arith/fastfp.c
+mv -f .deps/guru_fp_test-fp_test.Tpo .deps/guru_fp_test-fp_test.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-fp.o -MD -MP -MF .deps/guru_poly_test-fp.Tpo -c -o guru_poly_test-fp.o `test -f 'arith/fp.c' || echo './'`arith/fp.c
+mv -f .deps/libpbc_la-poly.Tpo .deps/libpbc_la-poly.Plo
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-fasterfp.o -MD -MP -MF .deps/guru_poly_test-fasterfp.Tpo -c -o guru_poly_test-fasterfp.o `test -f 'arith/fasterfp.c' || echo './'`arith/fasterfp.c
+mv -f .deps/guru_poly_test-fp.Tpo .deps/guru_poly_test-fp.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-montfp.o -MD -MP -MF .deps/guru_poly_test-montfp.Tpo -c -o guru_poly_test-montfp.o `test -f 'arith/montfp.c' || echo './'`arith/montfp.c
+mv -f .deps/guru_poly_test-z.Tpo .deps/guru_poly_test-z.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-ternary_extension_field.o -MD -MP -MF .deps/guru_poly_test-ternary_extension_field.Tpo -c -o guru_poly_test-ternary_extension_field.o `test -f 'arith/ternary_extension_field.c' || echo './'`arith/ternary_extension_field.c
+mv -f .deps/guru_poly_test-naivefp.Tpo .deps/guru_poly_test-naivefp.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-multiz.o -MD -MP -MF .deps/guru_poly_test-multiz.Tpo -c -o guru_poly_test-multiz.o `test -f 'arith/multiz.c' || echo './'`arith/multiz.c
+mv -f .deps/guru_poly_test-fastfp.Tpo .deps/guru_poly_test-fastfp.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-dlog.o -MD -MP -MF .deps/guru_poly_test-dlog.Tpo -c -o guru_poly_test-dlog.o `test -f 'arith/dlog.c' || echo './'`arith/dlog.c
+mv -f .deps/libpbc_la-g_param.Tpo .deps/libpbc_la-g_param.Plo
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-fieldquadratic.o -MD -MP -MF .deps/guru_poly_test-fieldquadratic.Tpo -c -o guru_poly_test-fieldquadratic.o `test -f 'arith/fieldquadratic.c' || echo './'`arith/fieldquadratic.c
+mv -f .deps/guru_poly_test-field.Tpo .deps/guru_poly_test-field.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-poly.o -MD -MP -MF .deps/guru_poly_test-poly.Tpo -c -o guru_poly_test-poly.o `test -f 'arith/poly.c' || echo './'`arith/poly.c
+mv -f .deps/guru_poly_test-fasterfp.Tpo .deps/guru_poly_test-fasterfp.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-random.o -MD -MP -MF .deps/guru_poly_test-random.Tpo -c -o guru_poly_test-random.o `test -f 'arith/random.c' || echo './'`arith/random.c
+arith/poly.c:1628:40: warning: argument 1 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+ 1628 | void element_field_to_poly(element_ptr f, element_ptr g) {
+      |                            ~~~~~~~~~~~~^
+In file included from arith/poly.c:10:
+include/pbc_poly.h:49:38: note: previously declared as an array ‘struct element_s[1]’
+   49 | void element_field_to_poly(element_t poly, element_t constant);
+      |                            ~~~~~~~~~~^~~~
+arith/poly.c:1628:55: warning: argument 2 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+ 1628 | void element_field_to_poly(element_ptr f, element_ptr g) {
+      |                                           ~~~~~~~~~~~~^
+include/pbc_poly.h:49:54: note: previously declared as an array ‘struct element_s[1]’
+   49 | void element_field_to_poly(element_t poly, element_t constant);
+      |                                            ~~~~~~~~~~^~~~~~~~
+mv -f .deps/guru_poly_test-montfp.Tpo .deps/guru_poly_test-montfp.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-init_random.o -MD -MP -MF .deps/guru_poly_test-init_random.Tpo -c -o guru_poly_test-init_random.o `test -f 'arith/init_random.c' || echo './'`arith/init_random.c
+mv -f .deps/guru_poly_test-dlog.Tpo .deps/guru_poly_test-dlog.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-darray.o -MD -MP -MF .deps/guru_poly_test-darray.Tpo -c -o guru_poly_test-darray.o `test -f 'misc/darray.c' || echo './'`misc/darray.c
+mv -f .deps/guru_poly_test-random.Tpo .deps/guru_poly_test-random.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-symtab.o -MD -MP -MF .deps/guru_poly_test-symtab.Tpo -c -o guru_poly_test-symtab.o `test -f 'misc/symtab.c' || echo './'`misc/symtab.c
+misc/darray.c:14:29: warning: argument 1 of type ‘darray_ptr’ {aka ‘struct darray_s *’} declared as a pointer [-Warray-parameter=]
+   14 | void darray_init(darray_ptr a)
+      |                  ~~~~~~~~~~~^
+In file included from misc/darray.c:5:
+misc/darray.h:21:27: note: previously declared as an array ‘struct darray_s[1]’
+   21 | void darray_init(darray_t a);
+      |                  ~~~~~~~~~^
+misc/darray.c:48:31: warning: argument 1 of type ‘darray_ptr’ {aka ‘struct darray_s *’} declared as a pointer [-Warray-parameter=]
+   48 | void darray_append(darray_ptr a, void *p)
+      |                    ~~~~~~~~~~~^
+misc/darray.h:34:29: note: previously declared as an array ‘struct darray_s[1]’
+   34 | void darray_append(darray_t a, void *p);
+      |                    ~~~~~~~~~^
+mv -f .deps/guru_poly_test-init_random.Tpo .deps/guru_poly_test-init_random.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-get_time.o -MD -MP -MF .deps/guru_poly_test-get_time.Tpo -c -o guru_poly_test-get_time.o `test -f 'misc/get_time.c' || echo './'`misc/get_time.c
+mv -f .deps/guru_poly_test-multiz.Tpo .deps/guru_poly_test-multiz.Po
+mv -f .deps/guru_poly_test-get_time.Tpo .deps/guru_poly_test-get_time.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-utils.o -MD -MP -MF .deps/guru_poly_test-utils.Tpo -c -o guru_poly_test-utils.o `test -f 'misc/utils.c' || echo './'`misc/utils.c
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-memory.o -MD -MP -MF .deps/guru_poly_test-memory.Tpo -c -o guru_poly_test-memory.o `test -f 'misc/memory.c' || echo './'`misc/memory.c
+mv -f .deps/guru_poly_test-symtab.Tpo .deps/guru_poly_test-symtab.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-extend_printf.o -MD -MP -MF .deps/guru_poly_test-extend_printf.Tpo -c -o guru_poly_test-extend_printf.o `test -f 'misc/extend_printf.c' || echo './'`misc/extend_printf.c
+mv -f .deps/guru_poly_test-darray.Tpo .deps/guru_poly_test-darray.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-mpc.o -MD -MP -MF .deps/guru_poly_test-mpc.Tpo -c -o guru_poly_test-mpc.o `test -f 'ecc/mpc.c' || echo './'`ecc/mpc.c
+mv -f .deps/guru_poly_test-memory.Tpo .deps/guru_poly_test-memory.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-mnt.o -MD -MP -MF .deps/guru_poly_test-mnt.Tpo -c -o guru_poly_test-mnt.o `test -f 'ecc/mnt.c' || echo './'`ecc/mnt.c
+mv -f .deps/guru_poly_test-utils.Tpo .deps/guru_poly_test-utils.Po
+mv -f .deps/guru_poly_test-fieldquadratic.Tpo .deps/guru_poly_test-fieldquadratic.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-hilbert.o -MD -MP -MF .deps/guru_poly_test-hilbert.Tpo -c -o guru_poly_test-hilbert.o `test -f 'ecc/hilbert.c' || echo './'`ecc/hilbert.c
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-curve.o -MD -MP -MF .deps/guru_poly_test-curve.Tpo -c -o guru_poly_test-curve.o `test -f 'ecc/curve.c' || echo './'`ecc/curve.c
+ecc/curve.c:762:66: warning: argument 2 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  762 | int element_to_bytes_compressed(unsigned char *data, element_ptr e) {
+      |                                                      ~~~~~~~~~~~~^
+In file included from ecc/curve.c:9:
+include/pbc_field.h:572:64: note: previously declared as an array ‘struct element_s[1]’
+  572 | int element_to_bytes_compressed(unsigned char *data, element_t e);
+      |                                                      ~~~~~~~~~~^
+ecc/curve.c:799:47: warning: argument 1 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  799 | int element_from_bytes_compressed(element_ptr e, unsigned char *data) {
+      |                                   ~~~~~~~~~~~~^
+include/pbc_field.h:579:45: note: previously declared as an array ‘struct element_s[1]’
+  579 | int element_from_bytes_compressed(element_t e, unsigned char *data);
+      |                                   ~~~~~~~~~~^
+ecc/curve.c:815:52: warning: argument 1 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  815 | int element_length_in_bytes_compressed(element_ptr e) {
+      |                                        ~~~~~~~~~~~~^
+include/pbc_field.h:585:50: note: previously declared as an array ‘struct element_s[1]’
+  585 | int element_length_in_bytes_compressed(element_t e);
+      |                                        ~~~~~~~~~~^
+ecc/curve.c:821:62: warning: argument 2 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  821 | int element_to_bytes_x_only(unsigned char *data, element_ptr e) {
+      |                                                  ~~~~~~~~~~~~^
+include/pbc_field.h:552:60: note: previously declared as an array ‘struct element_s[1]’
+  552 | int element_to_bytes_x_only(unsigned char *data, element_t e);
+      |                                                  ~~~~~~~~~~^
+ecc/curve.c:829:43: warning: argument 1 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  829 | int element_from_bytes_x_only(element_ptr e, unsigned char *data) {
+      |                               ~~~~~~~~~~~~^
+include/pbc_field.h:560:41: note: previously declared as an array ‘struct element_s[1]’
+  560 | int element_from_bytes_x_only(element_t e, unsigned char *data);
+      |                               ~~~~~~~~~~^
+ecc/curve.c:838:48: warning: argument 1 of type ‘element_ptr’ {aka ‘struct element_s *’} declared as a pointer [-Warray-parameter=]
+  838 | int element_length_in_bytes_x_only(element_ptr e) {
+      |                                    ~~~~~~~~~~~~^
+include/pbc_field.h:565:46: note: previously declared as an array ‘struct element_s[1]’
+  565 | int element_length_in_bytes_x_only(element_t e);
+      |                                    ~~~~~~~~~~^
+ecc/curve.c:885:41: warning: argument 1 of type ‘field_ptr’ {aka ‘struct field_s *’} declared as a pointer [-Warray-parameter=]
+  885 | void field_reinit_curve_twist(field_ptr c) {
+      |                               ~~~~~~~~~~^
+In file included from ecc/curve.c:12:
+include/pbc_curve.h:44:39: note: previously declared as an array ‘struct field_s[1]’
+   44 | void field_reinit_curve_twist(field_t f);
+      |                               ~~~~~~~~^
+ecc/curve.c:912:35: warning: argument 1 of type ‘field_ptr’ {aka ‘struct field_s *’} declared as a pointer [-Warray-parameter=]
+  912 | void field_init_curve_j(field_ptr f, element_ptr j, mpz_t order, mpz_t cofac) {
+      |                         ~~~~~~~~~~^
+include/pbc_curve.h:35:33: note: previously declared as an array ‘struct field_s[1]’
+   35 | void field_init_curve_j(field_t f, element_ptr j, mpz_t order, mpz_t cofac);
+      |                         ~~~~~~~~^
+mv -f .deps/guru_poly_test-mpc.Tpo .deps/guru_poly_test-mpc.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-pairing.o -MD -MP -MF .deps/guru_poly_test-pairing.Tpo -c -o guru_poly_test-pairing.o `test -f 'ecc/pairing.c' || echo './'`ecc/pairing.c
+mv -f .deps/guru_poly_test-extend_printf.Tpo .deps/guru_poly_test-extend_printf.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-singular.o -MD -MP -MF .deps/guru_poly_test-singular.Tpo -c -o guru_poly_test-singular.o `test -f 'ecc/singular.c' || echo './'`ecc/singular.c
+ecc/pairing.c:74:39: warning: argument 1 of type ‘struct pairing_s[1]’ with mismatched bound [-Warray-parameter=]
+   74 | void pairing_init_pbc_param(pairing_t pairing, pbc_param_ptr p) {
+      |                             ~~~~~~~~~~^~~~~~~
+In file included from ecc/pairing.c:12:
+include/pbc_pairing.h:107:47: note: previously declared as ‘struct pairing_s *’
+  107 | void pairing_init_pbc_param(struct pairing_s *pairing, pbc_param_ptr p);
+      |                             ~~~~~~~~~~~~~~~~~~^~~~~~~
+mv -f .deps/libpbc_la-a_param.Tpo .deps/libpbc_la-a_param.Plo
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-eta_T_3.o -MD -MP -MF .deps/guru_poly_test-eta_T_3.Tpo -c -o guru_poly_test-eta_T_3.o `test -f 'ecc/eta_T_3.c' || echo './'`ecc/eta_T_3.c
+mv -f .deps/guru_poly_test-mnt.Tpo .deps/guru_poly_test-mnt.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-param.o -MD -MP -MF .deps/guru_poly_test-param.Tpo -c -o guru_poly_test-param.o `test -f 'ecc/param.c' || echo './'`ecc/param.c
+ecc/param.c:142:34: warning: argument 2 of type ‘struct symtab_s[1]’ with mismatched bound [-Warray-parameter=]
+  142 | int lookup_mpz(mpz_t z, symtab_t tab, const char *key) {
+      |                         ~~~~~~~~~^~~
+In file included from ecc/param.c:19:
+./ecc/param.h:19:42: note: previously declared as ‘struct symtab_s *’
+   19 | int lookup_mpz(mpz_t z, struct symtab_s *tab, const char *key);
+      |                         ~~~~~~~~~~~~~~~~~^~~
+ecc/param.c:152:33: warning: argument 2 of type ‘struct symtab_s[1]’ with mismatched bound [-Warray-parameter=]
+  152 | int lookup_int(int *n, symtab_t tab, const char *key) {
+      |                        ~~~~~~~~~^~~
+./ecc/param.h:18:41: note: previously declared as ‘struct symtab_s *’
+   18 | int lookup_int(int *n, struct symtab_s *tab, const char *key);
+      |                        ~~~~~~~~~~~~~~~~~^~~
+mv -f .deps/guru_poly_test-pairing.Tpo .deps/guru_poly_test-pairing.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-a_param.o -MD -MP -MF .deps/guru_poly_test-a_param.Tpo -c -o guru_poly_test-a_param.o `test -f 'ecc/a_param.c' || echo './'`ecc/a_param.c
+mv -f .deps/guru_poly_test-hilbert.Tpo .deps/guru_poly_test-hilbert.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-d_param.o -MD -MP -MF .deps/guru_poly_test-d_param.Tpo -c -o guru_poly_test-d_param.o `test -f 'ecc/d_param.c' || echo './'`ecc/d_param.c
+mv -f .deps/guru_poly_test-singular.Tpo .deps/guru_poly_test-singular.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-e_param.o -MD -MP -MF .deps/guru_poly_test-e_param.Tpo -c -o guru_poly_test-e_param.o `test -f 'ecc/e_param.c' || echo './'`ecc/e_param.c
+ecc/a_param.c:2294:42: warning: argument 1 of type ‘pbc_param_ptr’ {aka ‘struct pbc_param_s *’} declared as a pointer [-Warray-parameter=]
+ 2294 | void pbc_param_init_a1_gen(pbc_param_ptr par, mpz_t order) {
+      |                            ~~~~~~~~~~~~~~^~~
+In file included from ecc/a_param.c:18:
+include/pbc_a1_param.h:23:40: note: previously declared as an array ‘struct pbc_param_s[1]’
+   23 | void pbc_param_init_a1_gen(pbc_param_t param, mpz_t n);
+      |                            ~~~~~~~~~~~~^~~~~
+mv -f .deps/guru_poly_test-param.Tpo .deps/guru_poly_test-param.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-f_param.o -MD -MP -MF .deps/guru_poly_test-f_param.Tpo -c -o guru_poly_test-f_param.o `test -f 'ecc/f_param.c' || echo './'`ecc/f_param.c
+mv -f .deps/guru_poly_test-ternary_extension_field.Tpo .deps/guru_poly_test-ternary_extension_field.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-g_param.o -MD -MP -MF .deps/guru_poly_test-g_param.Tpo -c -o guru_poly_test-g_param.o `test -f 'ecc/g_param.c' || echo './'`ecc/g_param.c
+mv -f .deps/guru_poly_test-curve.Tpo .deps/guru_poly_test-curve.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_poly_test-poly_test.o -MD -MP -MF .deps/guru_poly_test-poly_test.Tpo -c -o guru_poly_test-poly_test.o `test -f 'guru/poly_test.c' || echo './'`guru/poly_test.c
+ecc/d_param.c: In function ‘d_out_str’:
+ecc/d_param.c:89:22: warning: ‘%d’ directive writing between 1 and 10 bytes into a region of size 3 [-Wformat-overflow=]
+   89 |     sprintf(s, "coeff%d", i);
+      |                      ^~
+ecc/d_param.c:89:16: note: directive argument in the range [0, 1073741822]
+   89 |     sprintf(s, "coeff%d", i);
+      |                ^~~~~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from ecc/d_param.c:4:
+In function ‘sprintf’,
+    inlined from ‘d_out_str’ at ecc/d_param.c:89:5:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:30:10: note: ‘__builtin___sprintf_chk’ output between 7 and 16 bytes into a destination of size 8
+   30 |   return __builtin___sprintf_chk (__s, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   31 |                                   __glibc_objsize (__s), __fmt,
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   32 |                                   __va_arg_pack ());
+      |                                   ~~~~~~~~~~~~~~~~~
+mv -f .deps/guru_poly_test-eta_T_3.Tpo .deps/guru_poly_test-eta_T_3.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_prodpairing_test-prodpairing_test.o -MD -MP -MF .deps/guru_prodpairing_test-prodpairing_test.Tpo -c -o guru_prodpairing_test-prodpairing_test.o `test -f 'guru/prodpairing_test.c' || echo './'`guru/prodpairing_test.c
+mv -f .deps/guru_poly_test-poly_test.Tpo .deps/guru_poly_test-poly_test.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_ternary_extension_field_test-ternary_extension_field_test.o -MD -MP -MF .deps/guru_ternary_extension_field_test-ternary_extension_field_test.Tpo -c -o guru_ternary_extension_field_test-ternary_extension_field_test.o `test -f 'guru/ternary_extension_field_test.c' || echo './'`guru/ternary_extension_field_test.c
+mv -f .deps/guru_prodpairing_test-prodpairing_test.Tpo .deps/guru_prodpairing_test-prodpairing_test.Po
+gcc -DHAVE_CONFIG_H -I.  -I include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT guru_eta_T_3_test-eta_T_3_test.o -MD -MP -MF .deps/guru_eta_T_3_test-eta_T_3_test.Tpo -c -o guru_eta_T_3_test-eta_T_3_test.o `test -f 'guru/eta_T_3_test.c' || echo './'`guru/eta_T_3_test.c
+mv -f .deps/guru_poly_test-e_param.Tpo .deps/guru_poly_test-e_param.Po
+mv -f .deps/guru_poly_test-f_param.Tpo .deps/guru_poly_test-f_param.Po
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -lgmp -lm -version-info 1:0:0    -o libpbc.la -rpath /usr/local/lib libpbc_la-field.lo libpbc_la-z.lo libpbc_la-naivefp.lo libpbc_la-fastfp.lo libpbc_la-fp.lo libpbc_la-fasterfp.lo libpbc_la-montfp.lo libpbc_la-ternary_extension_field.lo libpbc_la-multiz.lo libpbc_la-dlog.lo libpbc_la-fieldquadratic.lo libpbc_la-poly.lo libpbc_la-random.lo libpbc_la-init_random.lo libpbc_la-darray.lo libpbc_la-symtab.lo libpbc_la-get_time.lo libpbc_la-utils.lo libpbc_la-memory.lo libpbc_la-extend_printf.lo libpbc_la-mpc.lo libpbc_la-mnt.lo libpbc_la-hilbert.lo libpbc_la-curve.lo libpbc_la-pairing.lo libpbc_la-singular.lo libpbc_la-eta_T_3.lo libpbc_la-param.lo libpbc_la-a_param.lo libpbc_la-d_param.lo libpbc_la-e_param.lo libpbc_la-f_param.lo libpbc_la-g_param.lo  
+libtool: link: gcc -shared  -fPIC -DPIC  .libs/libpbc_la-field.o .libs/libpbc_la-z.o .libs/libpbc_la-naivefp.o .libs/libpbc_la-fastfp.o .libs/libpbc_la-fp.o .libs/libpbc_la-fasterfp.o .libs/libpbc_la-montfp.o .libs/libpbc_la-ternary_extension_field.o .libs/libpbc_la-multiz.o .libs/libpbc_la-dlog.o .libs/libpbc_la-fieldquadratic.o .libs/libpbc_la-poly.o .libs/libpbc_la-random.o .libs/libpbc_la-init_random.o .libs/libpbc_la-darray.o .libs/libpbc_la-symtab.o .libs/libpbc_la-get_time.o .libs/libpbc_la-utils.o .libs/libpbc_la-memory.o .libs/libpbc_la-extend_printf.o .libs/libpbc_la-mpc.o .libs/libpbc_la-mnt.o .libs/libpbc_la-hilbert.o .libs/libpbc_la-curve.o .libs/libpbc_la-pairing.o .libs/libpbc_la-singular.o .libs/libpbc_la-eta_T_3.o .libs/libpbc_la-param.o .libs/libpbc_la-a_param.o .libs/libpbc_la-d_param.o .libs/libpbc_la-e_param.o .libs/libpbc_la-f_param.o .libs/libpbc_la-g_param.o   -lgmp -lm  -O3   -Wl,-soname -Wl,libpbc.so.1 -o .libs/libpbc.so.1.0.0
+mv -f .deps/guru_eta_T_3_test-eta_T_3_test.Tpo .deps/guru_eta_T_3_test-eta_T_3_test.Po
+mv -f .deps/guru_ternary_extension_field_test-ternary_extension_field_test.Tpo .deps/guru_ternary_extension_field_test-ternary_extension_field_test.Po
+libtool: link: (cd ".libs" && rm -f "libpbc.so.1" && ln -s "libpbc.so.1.0.0" "libpbc.so.1")
+mv -f .deps/guru_poly_test-poly.Tpo .deps/guru_poly_test-poly.Po
+libtool: link: (cd ".libs" && rm -f "libpbc.so" && ln -s "libpbc.so.1.0.0" "libpbc.so")
+mv -f .deps/guru_poly_test-d_param.Tpo .deps/guru_poly_test-d_param.Po
+libtool: link: ar cru .libs/libpbc.a  libpbc_la-field.o libpbc_la-z.o libpbc_la-naivefp.o libpbc_la-fastfp.o libpbc_la-fp.o libpbc_la-fasterfp.o libpbc_la-montfp.o libpbc_la-ternary_extension_field.o libpbc_la-multiz.o libpbc_la-dlog.o libpbc_la-fieldquadratic.o libpbc_la-poly.o libpbc_la-random.o libpbc_la-init_random.o libpbc_la-darray.o libpbc_la-symtab.o libpbc_la-get_time.o libpbc_la-utils.o libpbc_la-memory.o libpbc_la-extend_printf.o libpbc_la-mpc.o libpbc_la-mnt.o libpbc_la-hilbert.o libpbc_la-curve.o libpbc_la-pairing.o libpbc_la-singular.o libpbc_la-eta_T_3.o libpbc_la-param.o libpbc_la-a_param.o libpbc_la-d_param.o libpbc_la-e_param.o libpbc_la-f_param.o libpbc_la-g_param.o
+ar: `u' modifier ignored since `D' is the default (see `U')
+libtool: link: ranlib .libs/libpbc.a
+libtool: link: ( cd ".libs" && rm -f "libpbc.la" && ln -s "../libpbc.la" "libpbc.la" )
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o pbc/pbc pbc_pbc-parser.tab.o pbc_pbc-lex.yy.o pbc_pbc-pbc.o pbc_pbc-pbc_getline.o pbc_pbc-darray.o pbc_pbc-symtab.o libpbc.la -lgmp -lm 
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o benchmark/benchmark benchmark_benchmark-benchmark.o libpbc.la -lgmp -lm 
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o benchmark/timersa benchmark_timersa-timersa.o libpbc.la -lgmp -lm 
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o benchmark/ellnet benchmark_ellnet-ellnet.o libpbc.la -lgmp -lm 
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o guru/fp_test guru_fp_test-fp_test.o libpbc.la -lgmp -lm 
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o guru/quadratic_test guru_quadratic_test-quadratic_test.o libpbc.la -lgmp -lm 
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o pbc/.libs/pbc pbc_pbc-parser.tab.o pbc_pbc-lex.yy.o pbc_pbc-pbc.o pbc_pbc-pbc_getline.o pbc_pbc-darray.o pbc_pbc-symtab.o  ./.libs/libpbc.so -lgmp -lm
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o benchmark/.libs/ellnet benchmark_ellnet-ellnet.o  ./.libs/libpbc.so -lgmp -lm
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o guru/.libs/quadratic_test guru_quadratic_test-quadratic_test.o  ./.libs/libpbc.so -lgmp -lm
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o benchmark/.libs/timersa benchmark_timersa-timersa.o  ./.libs/libpbc.so -lgmp -lm
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o benchmark/.libs/benchmark benchmark_benchmark-benchmark.o  ./.libs/libpbc.so -lgmp -lm
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o guru/.libs/fp_test guru_fp_test-fp_test.o  ./.libs/libpbc.so -lgmp -lm
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o guru/prodpairing_test guru_prodpairing_test-prodpairing_test.o libpbc.la -lgmp -lm 
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o guru/ternary_extension_field_test guru_ternary_extension_field_test-ternary_extension_field_test.o libpbc.la -lgmp -lm 
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o guru/eta_T_3_test guru_eta_T_3_test-eta_T_3_test.o libpbc.la -lgmp -lm 
+mv -f .deps/guru_poly_test-g_param.Tpo .deps/guru_poly_test-g_param.Po
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o guru/.libs/prodpairing_test guru_prodpairing_test-prodpairing_test.o  ./.libs/libpbc.so -lgmp -lm
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o guru/.libs/ternary_extension_field_test guru_ternary_extension_field_test-ternary_extension_field_test.o  ./.libs/libpbc.so -lgmp -lm
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o guru/.libs/eta_T_3_test guru_eta_T_3_test-eta_T_3_test.o  ./.libs/libpbc.so -lgmp -lm
+mv -f .deps/guru_poly_test-a_param.Tpo .deps/guru_poly_test-a_param.Po
+/bin/bash ./libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o guru/poly_test guru_poly_test-field.o guru_poly_test-z.o guru_poly_test-naivefp.o guru_poly_test-fastfp.o guru_poly_test-fp.o guru_poly_test-fasterfp.o guru_poly_test-montfp.o guru_poly_test-ternary_extension_field.o guru_poly_test-multiz.o guru_poly_test-dlog.o guru_poly_test-fieldquadratic.o guru_poly_test-poly.o guru_poly_test-random.o guru_poly_test-init_random.o guru_poly_test-darray.o guru_poly_test-symtab.o guru_poly_test-get_time.o guru_poly_test-utils.o guru_poly_test-memory.o guru_poly_test-extend_printf.o guru_poly_test-mpc.o guru_poly_test-mnt.o guru_poly_test-hilbert.o guru_poly_test-curve.o guru_poly_test-pairing.o guru_poly_test-singular.o guru_poly_test-eta_T_3.o guru_poly_test-param.o guru_poly_test-a_param.o guru_poly_test-d_param.o guru_poly_test-e_param.o guru_poly_test-f_param.o guru_poly_test-g_param.o guru_poly_test-poly_test.o libpbc.la -lgmp -lm 
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o guru/.libs/poly_test guru_poly_test-field.o guru_poly_test-z.o guru_poly_test-naivefp.o guru_poly_test-fastfp.o guru_poly_test-fp.o guru_poly_test-fasterfp.o guru_poly_test-montfp.o guru_poly_test-ternary_extension_field.o guru_poly_test-multiz.o guru_poly_test-dlog.o guru_poly_test-fieldquadratic.o guru_poly_test-poly.o guru_poly_test-random.o guru_poly_test-init_random.o guru_poly_test-darray.o guru_poly_test-symtab.o guru_poly_test-get_time.o guru_poly_test-utils.o guru_poly_test-memory.o guru_poly_test-extend_printf.o guru_poly_test-mpc.o guru_poly_test-mnt.o guru_poly_test-hilbert.o guru_poly_test-curve.o guru_poly_test-pairing.o guru_poly_test-singular.o guru_poly_test-eta_T_3.o guru_poly_test-param.o guru_poly_test-a_param.o guru_poly_test-d_param.o guru_poly_test-e_param.o guru_poly_test-f_param.o guru_poly_test-g_param.o guru_poly_test-poly_test.o  ./.libs/libpbc.so -lgmp -lm
+make[2]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14'
+Making all in example
+make[2]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/example'
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT bls.o -MD -MP -MF .deps/bls.Tpo -c -o bls.o bls.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT hess.o -MD -MP -MF .deps/hess.Tpo -c -o hess.o hess.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT joux.o -MD -MP -MF .deps/joux.Tpo -c -o joux.o joux.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT paterson.o -MD -MP -MF .deps/paterson.Tpo -c -o paterson.o paterson.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT yuanli.o -MD -MP -MF .deps/yuanli.Tpo -c -o yuanli.o yuanli.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT zhangkim.o -MD -MP -MF .deps/zhangkim.Tpo -c -o zhangkim.o zhangkim.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT zss.o -MD -MP -MF .deps/zss.Tpo -c -o zss.o zss.c
+mv -f .deps/zss.Tpo .deps/zss.Po
+mv -f .deps/joux.Tpo .deps/joux.Po
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o zss zss.o ../libpbc.la -lgmp 
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o joux joux.o ../libpbc.la -lgmp 
+mv -f .deps/paterson.Tpo .deps/paterson.Po
+mv -f .deps/bls.Tpo .deps/bls.Po
+mv -f .deps/yuanli.Tpo .deps/yuanli.Po
+mv -f .deps/hess.Tpo .deps/hess.Po
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o paterson paterson.o ../libpbc.la -lgmp 
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o bls bls.o ../libpbc.la -lgmp 
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o yuanli yuanli.o ../libpbc.la -lgmp 
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o hess hess.o ../libpbc.la -lgmp 
+mv -f .deps/zhangkim.Tpo .deps/zhangkim.Po
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o zhangkim zhangkim.o ../libpbc.la -lgmp 
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/zss zss.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/joux joux.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/paterson paterson.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/bls bls.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/yuanli yuanli.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/hess hess.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/zhangkim zhangkim.o  ../.libs/libpbc.so -lgmp
+make[2]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/example'
+Making all in gen
+make[2]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/gen'
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT gena1param.o -MD -MP -MF .deps/gena1param.Tpo -c -o gena1param.o gena1param.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT genaparam.o -MD -MP -MF .deps/genaparam.Tpo -c -o genaparam.o genaparam.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT gendparam.o -MD -MP -MF .deps/gendparam.Tpo -c -o gendparam.o gendparam.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT geneparam.o -MD -MP -MF .deps/geneparam.Tpo -c -o geneparam.o geneparam.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT genfparam.o -MD -MP -MF .deps/genfparam.Tpo -c -o genfparam.o genfparam.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT gengparam.o -MD -MP -MF .deps/gengparam.Tpo -c -o gengparam.o gengparam.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT hilbertpoly.o -MD -MP -MF .deps/hilbertpoly.Tpo -c -o hilbertpoly.o hilbertpoly.c
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT listmnt.o -MD -MP -MF .deps/listmnt.Tpo -c -o listmnt.o listmnt.c
+mv -f .deps/gena1param.Tpo .deps/gena1param.Po
+mv -f .deps/genaparam.Tpo .deps/genaparam.Po
+mv -f .deps/geneparam.Tpo .deps/geneparam.Po
+mv -f .deps/genfparam.Tpo .deps/genfparam.Po
+gcc -DHAVE_CONFIG_H -I. -I..  -I../include   -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -MT listfreeman.o -MD -MP -MF .deps/listfreeman.Tpo -c -o listfreeman.o listfreeman.c
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o gena1param gena1param.o ../libpbc.la -lgmp 
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o genaparam genaparam.o ../libpbc.la -lgmp 
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o geneparam geneparam.o ../libpbc.la -lgmp 
+mv -f .deps/gendparam.Tpo .deps/gendparam.Po
+mv -f .deps/gengparam.Tpo .deps/gengparam.Po
+mv -f .deps/listmnt.Tpo .deps/listmnt.Po
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o genfparam genfparam.o ../libpbc.la -lgmp 
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o gendparam gendparam.o ../libpbc.la -lgmp 
+mv -f .deps/hilbertpoly.Tpo .deps/hilbertpoly.Po
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o gengparam gengparam.o ../libpbc.la -lgmp 
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o listmnt listmnt.o ../libpbc.la -lgmp 
+mv -f .deps/listfreeman.Tpo .deps/listfreeman.Po
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/genaparam genaparam.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/gendparam gendparam.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/genfparam genfparam.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/geneparam geneparam.o  ../.libs/libpbc.so -lgmp
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o hilbertpoly hilbertpoly.o ../libpbc.la -lgmp 
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/gengparam gengparam.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/gena1param gena1param.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/listmnt listmnt.o  ../.libs/libpbc.so -lgmp
+/bin/bash ../libtool --tag=CC   --mode=link gcc  -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3   -o listfreeman listfreeman.o ../libpbc.la -lgmp 
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/hilbertpoly hilbertpoly.o  ../.libs/libpbc.so -lgmp
+libtool: link: gcc -Wall -W -Wfloat-equal -Wpointer-arith -Wcast-align -Wstrict-prototypes -Wredundant-decls -Wendif-labels -Wshadow -pipe -ffast-math -U__STRICT_ANSI__ -std=gnu99 -fomit-frame-pointer -O3 -o .libs/listfreeman listfreeman.o  ../.libs/libpbc.so -lgmp
+make[2]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/gen'
+make[1]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14'
+Making install in .
+make[1]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14'
+make[2]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14'
+test -z "/usr/local/lib" || /usr/bin/mkdir -p "/usr/local/lib"
+ /bin/bash ./libtool   --mode=install /usr/bin/install -c   libpbc.la '/usr/local/lib'
+libtool: install: /usr/bin/install -c .libs/libpbc.so.1.0.0 /usr/local/lib/libpbc.so.1.0.0
+libtool: install: (cd /usr/local/lib && { ln -s -f libpbc.so.1.0.0 libpbc.so.1 || { rm -f libpbc.so.1 && ln -s libpbc.so.1.0.0 libpbc.so.1; }; })
+libtool: install: (cd /usr/local/lib && { ln -s -f libpbc.so.1.0.0 libpbc.so || { rm -f libpbc.so && ln -s libpbc.so.1.0.0 libpbc.so; }; })
+libtool: install: /usr/bin/install -c .libs/libpbc.lai /usr/local/lib/libpbc.la
+libtool: install: /usr/bin/install -c .libs/libpbc.a /usr/local/lib/libpbc.a
+libtool: install: chmod 644 /usr/local/lib/libpbc.a
+libtool: install: ranlib /usr/local/lib/libpbc.a
+libtool: finish: PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin:/sbin" ldconfig -n /usr/local/lib
+----------------------------------------------------------------------
+Libraries have been installed in:
+   /usr/local/lib
+
+If you ever happen to want to link against installed libraries
+in a given directory, LIBDIR, you must either use libtool, and
+specify the full pathname of the library, or use the `-LLIBDIR'
+flag during linking and do at least one of the following:
+   - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+     during execution
+   - add LIBDIR to the `LD_RUN_PATH' environment variable
+     during linking
+   - use the `-Wl,-rpath -Wl,LIBDIR' linker flag
+   - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+
+See any operating system documentation about shared libraries for
+more information, such as the ld(1) and ld.so(8) manual pages.
+----------------------------------------------------------------------
+test -z "/usr/local/include/pbc" || /usr/bin/mkdir -p "/usr/local/include/pbc"
+ /usr/bin/install -c -m 644 include/pbc_a1_param.h include/pbc_a_param.h include/pbc_curve.h include/pbc_d_param.h include/pbc_e_param.h include/pbc_field.h include/pbc_multiz.h include/pbc_z.h include/pbc_fieldquadratic.h include/pbc_f_param.h include/pbc_g_param.h include/pbc_i_param.h include/pbc_fp.h include/pbc_ternary_extension_field.h include/pbc.h include/pbc_hilbert.h include/pbc_memory.h include/pbc_mnt.h include/pbc_pairing.h include/pbc_param.h include/pbc_poly.h include/pbc_random.h include/pbc_singular.h include/pbc_test.h include/pbc_utils.h '/usr/local/include/pbc'
+make[2]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14'
+make[1]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14'
+Making install in example
+make[1]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/example'
+make[2]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/example'
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/example'
+make[1]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/example'
+Making install in gen
+make[1]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/gen'
+make[2]: Entering directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/gen'
+make[2]: Nothing to be done for 'install-exec-am'.
+make[2]: Nothing to be done for 'install-data-am'.
+make[2]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/gen'
+make[1]: Leaving directory '/tmp/vso-pbc.nIHdt0/pbc-0.5.14/gen'
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5")  
+-- GoogleTest found. Building tests with GTest framework.
+-- Configured all 18 tests
+-- Configured benchmarks:
+--   - aic_comparison                (AIC only)
+--   - acc_intersection_comparison   (ACC Intersection only)
+--   - acc_union_comparison          (ACC Union only)
+--   - full_intersection_comparison  (Full Intersection: AIC + ACC)
+--   - full_union_comparison         (Full Union: AIC + ACC)
+--   - vsi_verify_breakdown          (VSI verifier component breakdown)
+--   - vsu_verify_breakdown          (VSU verifier component breakdown)
+--   - smoke_gate                    (G1-G3 pre-grid smoke gate)
+--   - proof_sizes_export            (production proof-size CSV export)
+-- 
+-- ═══════════════════════════════════════════════════════════
+-- ADS-Based Verifiable Set Operations - Build Configuration
+-- ═══════════════════════════════════════════════════════════
+-- Build type:        Release
+-- C++ Standard:      C++17
+-- Compiler:          GNU 13.3.0
+-- Build tests:       ON
+-- Build benchmarks:  ON
+-- OpenMP support:    TRUE
+-- ═══════════════════════════════════════════════════════════
+-- 
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/ubuntu/vso/build
+[  2%] Building CXX object CMakeFiles/vso.dir/src/core/pairing.cpp.o
+[  2%] Building CXX object CMakeFiles/vso.dir/src/core/polynomial.cpp.o
+[  5%] Building CXX object CMakeFiles/vso.dir/src/ads/merkle_tree.cpp.o
+[  5%] Building CXX object CMakeFiles/vso.dir/src/core/accumulator.cpp.o
+[  7%] Building CXX object CMakeFiles/vso.dir/src/ptt/ptt_acc_intersection.cpp.o
+[  8%] Building CXX object CMakeFiles/vso.dir/src/ptt/ptt_aic.cpp.o
+[ 10%] Building CXX object CMakeFiles/vso.dir/src/ptt/ptt_acc_union.cpp.o
+[ 11%] Building CXX object CMakeFiles/vso.dir/src/ptt/ptt_intersection.cpp.o
+/home/ubuntu/vso/src/core/pairing.cpp: In function ‘std::string ads_vso::core::{anonymous}::serializeParameterEncoding(pbc_param_s*)’:
+/home/ubuntu/vso/src/core/pairing.cpp:19:68: warning: ignoring attributes on template argument ‘int (*)(FILE*)’ [-Wignored-attributes]
+   19 |     using FileHandle = std::unique_ptr<FILE, decltype(&std::fclose)>;
+      |                                                                    ^
+[ 13%] Building CXX object CMakeFiles/vso.dir/src/ptt/ptt_union.cpp.o
+[ 14%] Building CXX object CMakeFiles/vso.dir/src/vso/vso_aic.cpp.o
+[ 15%] Building CXX object CMakeFiles/vso.dir/src/vso/vso_acc_intersection.cpp.o
+[ 17%] Building CXX object CMakeFiles/vso.dir/src/vso/vso_intersection.cpp.o
+[ 18%] Building CXX object CMakeFiles/vso.dir/src/vso/vso_acc_union.cpp.o
+[ 20%] Building CXX object CMakeFiles/vso.dir/src/vso/vso_union.cpp.o
+[ 21%] Linking CXX static library libvso.a
+[ 21%] Built target vso
+[ 33%] Building CXX object tests/CMakeFiles/test_ptt_acc_union.dir/test_ptt_acc_union.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_polynomial.dir/test_polynomial.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_accumulator.dir/test_accumulator.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_benchmark_profile.dir/test_benchmark_profile.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_ptt_aic.dir/test_ptt_aic.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_ptt_acc_intersection.dir/test_ptt_acc_intersection.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_merkle_tree.dir/test_merkle_tree.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/test_pairing.dir/test_pairing.cpp.o
+[ 36%] Linking CXX executable test_accumulator
+[ 36%] Linking CXX executable test_pairing
+[ 36%] Built target test_accumulator
+[ 36%] Built target test_pairing
+[ 39%] Building CXX object tests/CMakeFiles/test_ptt_union.dir/test_ptt_union.cpp.o
+[ 39%] Building CXX object tests/CMakeFiles/test_pairing_count_verification.dir/test_pairing_count_verification.cpp.o
+[ 40%] Linking CXX executable test_merkle_tree
+[ 42%] Linking CXX executable test_ptt_acc_union
+[ 43%] Linking CXX executable test_benchmark_profile
+[ 43%] Built target test_merkle_tree
+[ 43%] Built target test_ptt_acc_union
+[ 44%] Building CXX object tests/CMakeFiles/test_vso_aic.dir/test_vso_aic.cpp.o
+[ 46%] Building CXX object tests/CMakeFiles/test_vso_acc_intersection.dir/test_vso_acc_intersection.cpp.o
+[ 46%] Built target test_benchmark_profile
+[ 47%] Building CXX object tests/CMakeFiles/test_vso_acc_union.dir/test_vso_acc_union.cpp.o
+[ 49%] Linking CXX executable test_ptt_acc_intersection
+[ 49%] Built target test_ptt_acc_intersection
+[ 50%] Building CXX object tests/CMakeFiles/test_vso_verify_timing.dir/test_vso_verify_timing.cpp.o
+[ 52%] Linking CXX executable test_ptt_aic
+[ 52%] Built target test_ptt_aic
+[ 53%] Building CXX object tests/CMakeFiles/test_vso_randomized_intverify.dir/test_vso_randomized_intverify.cpp.o
+[ 55%] Linking CXX executable test_polynomial
+[ 55%] Built target test_polynomial
+[ 56%] Building CXX object tests/CMakeFiles/test_vso_intverify_fold.dir/test_vso_intverify_fold.cpp.o
+[ 57%] Linking CXX executable test_ptt_union
+[ 59%] Linking CXX executable test_vso_verify_timing
+[ 59%] Built target test_ptt_union
+[ 60%] Building CXX object tests/CMakeFiles/test_full_intersection.dir/test_full_intersection.cpp.o
+[ 60%] Built target test_vso_verify_timing
+[ 62%] Building CXX object tests/CMakeFiles/test_vso_union.dir/test_vso_union.cpp.o
+[ 63%] Linking CXX executable test_vso_aic
+[ 63%] Built target test_vso_aic
+[ 65%] Linking CXX executable test_pairing_count_verification
+[ 66%] Building CXX object benchmarks/CMakeFiles/aic_comparison.dir/aic_comparison.cpp.o
+[ 66%] Built target test_pairing_count_verification
+[ 68%] Building CXX object benchmarks/CMakeFiles/acc_intersection_comparison.dir/acc_intersection_comparison.cpp.o
+[ 69%] Linking CXX executable test_vso_acc_union
+[ 71%] Linking CXX executable test_vso_acc_intersection
+[ 71%] Built target test_vso_acc_union
+[ 71%] Built target test_vso_acc_intersection
+[ 73%] Building CXX object benchmarks/CMakeFiles/full_intersection_comparison.dir/full_intersection_comparison.cpp.o
+[ 73%] Building CXX object benchmarks/CMakeFiles/acc_union_comparison.dir/acc_union_comparison.cpp.o
+[ 75%] Linking CXX executable test_vso_randomized_intverify
+[ 75%] Built target test_vso_randomized_intverify
+[ 76%] Building CXX object benchmarks/CMakeFiles/full_union_comparison.dir/full_union_comparison.cpp.o
+[ 78%] Linking CXX executable test_vso_union
+[ 79%] Linking CXX executable test_full_intersection
+[ 79%] Built target test_vso_union
+[ 81%] Building CXX object benchmarks/CMakeFiles/vsi_verify_breakdown.dir/vsi_verify_breakdown.cpp.o
+[ 81%] Built target test_full_intersection
+[ 82%] Building CXX object benchmarks/CMakeFiles/vsu_verify_breakdown.dir/vsu_verify_breakdown.cpp.o
+[ 84%] Linking CXX executable test_vso_intverify_fold
+[ 84%] Built target test_vso_intverify_fold
+[ 85%] Building CXX object benchmarks/CMakeFiles/smoke_gate.dir/smoke_gate.cpp.o
+[ 86%] Linking CXX executable aic_comparison
+[ 88%] Linking CXX executable acc_intersection_comparison
+[ 88%] Built target aic_comparison
+[ 89%] Building CXX object benchmarks/CMakeFiles/proof_sizes_export.dir/proof_sizes_export.cpp.o
+[ 89%] Built target acc_intersection_comparison
+[ 91%] Linking CXX executable acc_union_comparison
+[ 91%] Built target acc_union_comparison
+[ 92%] Linking CXX executable full_intersection_comparison
+[ 92%] Built target full_intersection_comparison
+[ 94%] Linking CXX executable vsu_verify_breakdown
+[ 94%] Built target vsu_verify_breakdown
+[ 95%] Linking CXX executable vsi_verify_breakdown
+[ 95%] Built target vsi_verify_breakdown
+[ 97%] Linking CXX executable full_union_comparison
+[ 98%] Linking CXX executable smoke_gate
+[ 98%] Built target full_union_comparison
+[ 98%] Built target smoke_gate
+[100%] Linking CXX executable proof_sizes_export
+[100%] Built target proof_sizes_export
+Internal ctest changing into directory: /home/ubuntu/vso/build
+Test project /home/ubuntu/vso/build
+      Start  1: test_polynomial
+ 1/18 Test  #1: test_polynomial ...................   Passed    0.00 sec
+      Start  2: test_pairing
+ 2/18 Test  #2: test_pairing ......................   Passed    0.03 sec
+      Start  3: test_accumulator
+ 3/18 Test  #3: test_accumulator ..................   Passed    0.07 sec
+      Start  4: test_benchmark_profile
+ 4/18 Test  #4: test_benchmark_profile ............   Passed    0.01 sec
+      Start  5: test_merkle_tree
+ 5/18 Test  #5: test_merkle_tree ..................   Passed    0.03 sec
+      Start  6: test_ptt_aic
+ 6/18 Test  #6: test_ptt_aic ......................   Passed    0.39 sec
+      Start  7: test_ptt_acc_intersection
+ 7/18 Test  #7: test_ptt_acc_intersection .........   Passed    0.17 sec
+      Start  8: test_ptt_acc_union
+ 8/18 Test  #8: test_ptt_acc_union ................   Passed    0.11 sec
+      Start  9: test_pairing_count_verification
+ 9/18 Test  #9: test_pairing_count_verification ...   Passed    1.46 sec
+      Start 10: test_ptt_union
+10/18 Test #10: test_ptt_union ....................   Passed    0.19 sec
+      Start 11: test_vso_aic
+11/18 Test #11: test_vso_aic ......................   Passed    0.36 sec
+      Start 12: test_vso_acc_intersection
+12/18 Test #12: test_vso_acc_intersection .........   Passed    0.25 sec
+      Start 13: test_vso_acc_union
+13/18 Test #13: test_vso_acc_union ................   Passed    0.13 sec
+      Start 14: test_vso_verify_timing
+14/18 Test #14: test_vso_verify_timing ............   Passed    0.01 sec
+      Start 15: test_vso_randomized_intverify
+15/18 Test #15: test_vso_randomized_intverify .....   Passed    0.21 sec
+      Start 16: test_vso_intverify_fold
+16/18 Test #16: test_vso_intverify_fold ...........   Passed    0.31 sec
+      Start 17: test_full_intersection
+17/18 Test #17: test_full_intersection ............   Passed    0.27 sec
+      Start 18: test_vso_union
+18/18 Test #18: test_vso_union ....................   Passed    0.18 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Total Test time (real) =   4.20 sec
+SETUP DONE

@@ -1,0 +1,67 @@
+benchmark=smoke_gate
+parameter_profile=paper_type_a_160_512
+parameter_sha256=f0992e9eb19cb32539839346ae8296931a5b0639b360d129469709c963adce1e
+base_field_bits=512
+scalar_bytes=20
+scalar_serialized_bytes=20
+g1_serialized_bytes=128
+parameter_export_bytes=360
+g1_element_bytes=128
+g2_element_bytes=128
+gt_element_bytes=128
+scalar_order_bits=160
+parameter_export_begin
+type a
+q 9660248983643267344914505275937003851500530822107195356296492226315862209787828142536630366990516886859780974166767223556406734116450533934029320490909703
+h 13219621157983067761015811508813410171723668879745402020825125563331803344251116584079102743928820375683064
+r 730750818665452757176057050065048642452048576511
+exp2 159
+exp1 110
+sign1 1
+sign0 -1
+parameter_export_end
+counters=VSI,candidate=PTT,m=64,phase=warmup,repetition=0,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=0,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=1,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=2,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=3,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=4,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=5,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=6,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=7,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=8,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=64,phase=measured,repetition=9,pairing_terms=193,pairing_apply_calls=193,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=warmup,repetition=0,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=0,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=1,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=2,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=3,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=4,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=5,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=6,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=7,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=8,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=64,phase=measured,repetition=9,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=warmup,repetition=0,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=0,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=1,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=2,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=3,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=4,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=5,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=6,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=7,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=8,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=PTT,m=1024,phase=measured,repetition=9,pairing_terms=3073,pairing_apply_calls=3073,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=warmup,repetition=0,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=0,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=1,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=2,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=3,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=4,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=5,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=6,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=7,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=8,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSI,candidate=VSO,m=1024,phase=measured,repetition=9,pairing_terms=2,pairing_apply_calls=2,product_pairing_calls=0
+counters=VSU,candidate=VSO,m=8,phase=g3,repetition=0,pairing_terms=17,pairing_apply_calls=17,product_pairing_calls=0

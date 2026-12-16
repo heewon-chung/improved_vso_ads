@@ -19,7 +19,7 @@ namespace ptt {
  *
  * Condition #1: ∀i ∈ [1..m]: Sᵢ(x) = G(x) · Fᵢ(x)
  *   - G(x) = ∏_{y∈I}(x-y) is the intersection polynomial
- *   - Fᵢ(x) = ∏_{s∈Sᵢ\I}(x+s) is the set difference polynomial
+ *   - Fᵢ(x) = ∏_{s∈Sᵢ\I}(x-s) is the set difference polynomial
  *   - Verify: e(aᵢ, g) = e(∏_{k=0}^t (g^{α^k})^{bₖ}, ω̇ᵢ)
  *     where G(x) = Σₖ bₖx^k and ω̇ᵢ = g^{Fᵢ(α)}
  *   - Cost: 2m pairings (2 per set)
@@ -37,7 +37,7 @@ namespace ptt {
  */
 
 struct PTT_ACC_IntersectionProof {
-    // ω̇ᵢ = g^{Fᵢ(α)} where Fᵢ(x) = ∏_{s∈Sᵢ\I}(x+s)
+    // ω̇ᵢ = g^{Fᵢ(α)} where Fᵢ(x) = ∏_{s∈Sᵢ\I}(x-s)
     std::vector<core::GroupElement> omega_dot;
 
     // ω̈ᵢ = g^{Hᵢ(α)} where Σᵢ Fᵢ(x)Hᵢ(x) = 1
@@ -52,10 +52,30 @@ struct PTT_ACC_IntersectionProof {
     // Number of sets
     size_t m;
 
-    /**
-     * Get total pairing count for verification
-     * Should be 3m+1 for PTT baseline
-     */
+    /** Canonical payload bytes for the 2m carried proof G1 elements. */
+    size_t proofBytes(size_t zr_bytes) const {
+        (void)zr_bytes;
+        size_t total = 0;
+        for (const auto& element : omega_dot) {
+            total += element.sizeInBytes();
+        }
+        for (const auto& element : omega_ddot) {
+            total += element.sizeInBytes();
+        }
+        return total;
+    }
+
+    /** Canonical answer bytes: a[1..m] once, then fixed-width y values. */
+    size_t answerBytes(size_t zr_bytes) const {
+        size_t total = 0;
+        for (const auto& element : acc_values) {
+            total += element.sizeInBytes();
+        }
+        total += intersection.size() * zr_bytes;
+        return total;
+    }
+
+    /** Expected online pairing terms (formula only; not a measured counter). */
     size_t pairingCount() const {
         return 3 * m + 1;
     }
@@ -75,6 +95,14 @@ public:
         const PublicParams& params,
         const std::vector<std::vector<int>>& sets,
         const std::vector<int>& intersection
+    );
+
+    /** Reuse AIC-authenticated leaf accumulators during full proving. */
+    static PTT_ACC_IntersectionProof prove(
+        const PublicParams& params,
+        const std::vector<std::vector<int>>& sets,
+        const std::vector<int>& intersection,
+        const std::vector<core::GroupElement>& acc_values
     );
 
     /**

@@ -1,609 +1,330 @@
+#include "benchmark_common.h"
 #include "ptt/ptt_union.h"
 #include "vso/vso_union.h"
-#include "ads/merkle_tree.h"
-#include <iostream>
-#include <iomanip>
+
 #include <chrono>
-#include <ctime>
-#include <sstream>
-#include <cmath>
+#include <iostream>
+#include <string>
 #include <vector>
-#include <algorithm>
-#include <set>
-#include <map>
-#include <memory>
-#include <cassert>
 
-using namespace ads_vso::core;
-using namespace ads_vso::ptt;
-using namespace ads_vso::vso;
-using namespace ads_vso::ads;
+using namespace ads_vso;
+using ads_vso_benchmark::Dataset;
 
-/**
- * Benchmark: PTT Union vs VSO Union
- *
- * Compares FULL protocol (AIC + ACC) runtime for:
- * - PTT: O(m log m) + N+3m+2 pairings
- * - VSO: O(m) + 2m+3 pairings
- *
- * Output: CSV format for paper plots
- *
- * Optimization: Merkle trees are built once per unique (n, unique_per_set)
- * pair and reused across configurations that share the same set parameters.
- */
+namespace {
 
-struct BenchmarkResult {
-    size_t n;
-    size_t m;
-    size_t union_size;
-    size_t avg_set_size;
-
-    double ptt_prove_ms;
-    double ptt_verify_ms;
-    size_t ptt_pairings;
-    size_t ptt_witnesses;
-    size_t ptt_proof_bytes;
-
-    double vso_prove_ms;
-    double vso_verify_ms;
-    size_t vso_pairings;
-    size_t vso_witnesses;
-    size_t vso_proof_bytes;
-
-    double prove_speedup;
-    double verify_speedup;
-    double pairing_reduction;
-    double size_reduction;
+struct Measurement {
+    double prove_ms = 0;
+    double verify_ms = 0;
+    core::PairingCounters counters;
+    size_t proof_bytes = 0;
+    size_t answer_bytes = 0;
+    size_t response_bytes = 0;
+    size_t aic_digest_bytes = 0;
+    size_t aic_witness_bytes = 0;
+    size_t acc_proof_bytes = 0;
 };
 
-struct CachedTreeSetup {
-    std::vector<std::vector<int>> all_sets;
-    std::unique_ptr<MerkleTree> tree;
-};
-
-std::string formatTime(std::chrono::system_clock::time_point tp) {
-    std::time_t t = std::chrono::system_clock::to_time_t(tp);
-    std::ostringstream oss;
-    oss << std::put_time(std::localtime(&t), "%H:%M:%S");
-    return oss.str();
-}
-
-std::string formatDuration(double seconds) {
-    int h = (int)(seconds / 3600);
-    int m = (int)(std::fmod(seconds, 3600) / 60);
-    int s = (int)(std::fmod(seconds, 60));
-    std::ostringstream oss;
-    if (h > 0) oss << h << "h ";
-    if (h > 0 || m > 0) oss << m << "m ";
-    oss << s << "s";
-    return oss.str();
-}
-
-/**
- * Generate n sets with given unique_per_set parameter.
- * Each set has 3 shared elements from {1,2,3} plus unique_per_set unique elements.
- * Deterministic given (n, unique_per_set).
- */
-std::vector<std::vector<int>> generateSets(size_t n, size_t unique_per_set) {
-    std::vector<std::vector<int>> all_sets;
-    size_t shared_elements = 5;
-
-    std::vector<int> shared_pool;
-    for (size_t i = 0; i < shared_elements; ++i) {
-        shared_pool.push_back(i + 1);
-    }
-
-    size_t unique_base = 10000;
-    for (size_t i = 0; i < n; ++i) {
-        std::vector<int> set;
-
-        size_t num_shared = std::min(shared_elements, (size_t)3);
-        for (size_t j = 0; j < num_shared && j < shared_pool.size(); ++j) {
-            set.push_back(shared_pool[j]);
-        }
-
-        for (size_t j = 0; j < unique_per_set; ++j) {
-            int elem = unique_base + i * (unique_per_set + 1) + j;
-            set.push_back(elem);
-        }
-
-        all_sets.push_back(set);
-    }
-    return all_sets;
-}
-
-/**
- * Build a Merkle tree from the given sets.
- * Returns a unique_ptr to the constructed tree.
- */
-std::unique_ptr<MerkleTree> buildMerkleTree(
-    const std::vector<std::vector<int>>& all_sets,
-    PublicParams& params
-) {
-    std::vector<std::vector<mpz_class>> all_sets_mpz;
-    all_sets_mpz.reserve(all_sets.size());
-    for (const auto& set : all_sets) {
-        std::vector<mpz_class> set_mpz;
-        set_mpz.reserve(set.size());
-        for (int val : set) {
-            set_mpz.push_back(mpz_class(val));
-        }
-        all_sets_mpz.push_back(std::move(set_mpz));
-    }
-
-    auto tree = std::make_unique<MerkleTree>(params.accumulator);
-    mpz_class alpha("123456789");
-    tree->buildFromSets(all_sets_mpz, params.modulus, alpha);
-    return tree;
-}
-
-/**
- * Compute the maximum polynomial degree needed across all configurations.
- * Accounts for all polynomials that get accumulated:
- * - Leaf Sᵢ(x): degree = set_size
- * - Product A(x) = ∏Sᵢ: degree = m × set_size
- * - Union Y(x): degree = union_size
- * - Complement Ŝᵢ(x) = ∏_{j≠i}Sⱼ: degree = (m-1) × set_size
- * - Bézout T̂ᵢ(x): degree ≤ unique_per_set × m(m-1)/2
- */
-size_t computeMaxDegree(
-    const std::vector<std::tuple<size_t, size_t, size_t, size_t>>& configurations
-) {
-    size_t max_degree = 0;
-    for (const auto& [n, m, union_size, unique_per_set] : configurations) {
-        size_t set_size = unique_per_set + 3;
-        max_degree = std::max(max_degree, set_size);
-        max_degree = std::max(max_degree, m * set_size);
-        max_degree = std::max(max_degree, union_size);
-        max_degree = std::max(max_degree, (m - 1) * set_size);
-        max_degree = std::max(max_degree, unique_per_set * m * (m - 1) / 2);
-    }
-    return max_degree;
-}
-
-BenchmarkResult runBenchmark(
-    size_t n,
-    size_t m,
-    size_t union_size,
-    size_t unique_per_set,
-    PublicParams& params,
-    MerkleTree& tree,
-    const std::vector<std::vector<int>>& all_sets
-) {
-    BenchmarkResult result;
-    result.n = n;
-    result.m = m;
-    result.union_size = union_size;
-
-    // --- Compute union from queried sets ---
-    std::vector<std::vector<int>> sets(all_sets.begin(), all_sets.begin() + m);
-
-    std::set<int> union_set;
-    for (const auto& set : sets) {
-        for (int elem : set) {
-            union_set.insert(elem);
+size_t pttDigestBytes(const ptt::PTT_UnionProof& proof) {
+    size_t total = 0;
+    for (const auto& path : proof.aic_proof.paths) {
+        for (const auto& digest : path.delta) {
+            total += digest.sizeInBytes();
         }
     }
-    std::vector<int> union_result(union_set.begin(), union_set.end());
-    result.union_size = union_result.size();
-
-    size_t total_elements = 0;
-    for (const auto& set : sets) {
-        total_elements += set.size();
-    }
-    result.avg_set_size = total_elements / m;
-
-    std::vector<size_t> queried_indices;
-    for (size_t i = 0; i < m; ++i) {
-        queried_indices.push_back(i);
-    }
-
-    std::cerr << "    actual |U|=" << result.union_size
-              << ", avg_set_size=" << result.avg_set_size << std::endl;
-
-    const int NUM_ITERATIONS = 1;
-
-    // --- Phase 1: PTT Prove ---
-    std::cerr << "    [Phase 1/4] PTT Prove (warmup + " << NUM_ITERATIONS << " iterations)..." << std::endl;
-    auto phase_start = std::chrono::high_resolution_clock::now();
-
-    PTT_UnionProof ptt_proof = PTT_Union::prove(tree, queried_indices, union_result, params);
-    auto warmup_end = std::chrono::high_resolution_clock::now();
-    double warmup_sec = std::chrono::duration<double>(warmup_end - phase_start).count();
-    std::cerr << "      Warmup done (" << std::fixed << std::setprecision(1) << warmup_sec << "s)" << std::endl;
-
-    auto ptt_prove_start = std::chrono::high_resolution_clock::now();
-    for (int i = 0; i < NUM_ITERATIONS; ++i) {
-        ptt_proof = PTT_Union::prove(tree, queried_indices, union_result, params);
-        auto now = std::chrono::system_clock::now();
-        auto elapsed = std::chrono::duration<double>(std::chrono::high_resolution_clock::now() - ptt_prove_start).count();
-        double avg_per_iter = elapsed / (i + 1);
-        double remaining = avg_per_iter * (NUM_ITERATIONS - i - 1);
-        std::cerr << "      [PTT Prove] Iter " << i + 1 << "/" << NUM_ITERATIONS
-                  << " - " << formatTime(now)
-                  << " (iter: " << std::fixed << std::setprecision(1) << avg_per_iter << "s"
-                  << ", ETA phase: " << formatDuration(remaining) << ")" << std::endl;
-    }
-    auto ptt_prove_end = std::chrono::high_resolution_clock::now();
-
-    result.ptt_prove_ms = std::chrono::duration<double, std::milli>(ptt_prove_end - ptt_prove_start).count() / NUM_ITERATIONS;
-    result.ptt_pairings = ptt_proof.totalPairings();
-    result.ptt_witnesses = ptt_proof.totalWitnesses();
-    result.ptt_proof_bytes = result.ptt_witnesses * 128 + 3 * 128;
-
-    auto phase_end = std::chrono::high_resolution_clock::now();
-    double phase_sec = std::chrono::duration<double>(phase_end - phase_start).count();
-    std::cerr << "    [Phase 1/4] PTT Prove done. Avg=" << std::fixed << std::setprecision(1)
-              << result.ptt_prove_ms << "ms, " << result.ptt_pairings << " pairings"
-              << " (total: " << formatDuration(phase_sec) << ")" << std::endl;
-
-    // --- Phase 2: PTT Verify ---
-    std::cerr << "    [Phase 2/4] PTT Verify (" << NUM_ITERATIONS << " iterations)..." << std::endl;
-    phase_start = std::chrono::high_resolution_clock::now();
-
-    bool ptt_valid = false;
-    auto ptt_verify_start = std::chrono::high_resolution_clock::now();
-    for (int i = 0; i < NUM_ITERATIONS; ++i) {
-        ptt_valid = PTT_Union::verify(ptt_proof, tree, params);
-        auto now = std::chrono::system_clock::now();
-        auto elapsed = std::chrono::duration<double>(std::chrono::high_resolution_clock::now() - ptt_verify_start).count();
-        double avg_per_iter = elapsed / (i + 1);
-        double remaining = avg_per_iter * (NUM_ITERATIONS - i - 1);
-        std::cerr << "      [PTT Verify] Iter " << i + 1 << "/" << NUM_ITERATIONS
-                  << " - " << formatTime(now)
-                  << " (iter: " << std::fixed << std::setprecision(1) << avg_per_iter << "s"
-                  << ", ETA phase: " << formatDuration(remaining) << ")" << std::endl;
-    }
-    auto ptt_verify_end = std::chrono::high_resolution_clock::now();
-
-    result.ptt_verify_ms = std::chrono::duration<double, std::milli>(ptt_verify_end - ptt_verify_start).count() / NUM_ITERATIONS;
-    if (!ptt_valid) {
-        std::cerr << "    ✗ PTT verification FAILED for m=" << m << std::endl;
-    }
-    assert(ptt_valid);
-
-    phase_sec = std::chrono::duration<double>(ptt_verify_end - phase_start).count();
-    std::cerr << "    [Phase 2/4] PTT Verify done. Avg=" << std::fixed << std::setprecision(1)
-              << result.ptt_verify_ms << "ms (" << formatDuration(phase_sec) << ")" << std::endl;
-
-    // --- Phase 3: VSO Prove ---
-    std::cerr << "    [Phase 3/4] VSO Prove (warmup + " << NUM_ITERATIONS << " iterations)..." << std::endl;
-    phase_start = std::chrono::high_resolution_clock::now();
-
-    VSO_UnionProof vso_proof = VSO_Union::prove(tree, queried_indices, union_result, params);
-    warmup_end = std::chrono::high_resolution_clock::now();
-    warmup_sec = std::chrono::duration<double>(warmup_end - phase_start).count();
-    std::cerr << "      Warmup done (" << std::fixed << std::setprecision(1) << warmup_sec << "s)" << std::endl;
-
-    auto vso_prove_start = std::chrono::high_resolution_clock::now();
-    for (int i = 0; i < NUM_ITERATIONS; ++i) {
-        vso_proof = VSO_Union::prove(tree, queried_indices, union_result, params);
-        auto now = std::chrono::system_clock::now();
-        auto elapsed = std::chrono::duration<double>(std::chrono::high_resolution_clock::now() - vso_prove_start).count();
-        double avg_per_iter = elapsed / (i + 1);
-        double remaining = avg_per_iter * (NUM_ITERATIONS - i - 1);
-        std::cerr << "      [VSO Prove] Iter " << i + 1 << "/" << NUM_ITERATIONS
-                  << " - " << formatTime(now)
-                  << " (iter: " << std::fixed << std::setprecision(1) << avg_per_iter << "s"
-                  << ", ETA phase: " << formatDuration(remaining) << ")" << std::endl;
-    }
-    auto vso_prove_end = std::chrono::high_resolution_clock::now();
-
-    result.vso_prove_ms = std::chrono::duration<double, std::milli>(vso_prove_end - vso_prove_start).count() / NUM_ITERATIONS;
-    size_t depth = 0;
-    size_t temp = m;
-    while (temp > 1) {
-        temp = (temp + 1) / 2;
-        depth++;
-    }
-    result.vso_pairings = vso_proof.aic_proof.pairingCount(depth) + vso_proof.accPairings();
-    result.vso_witnesses = vso_proof.totalWitnesses();
-    result.vso_proof_bytes = vso_proof.totalProofSize();
-
-    phase_sec = std::chrono::duration<double>(vso_prove_end - phase_start).count();
-    std::cerr << "    [Phase 3/4] VSO Prove done. Avg=" << std::fixed << std::setprecision(1)
-              << result.vso_prove_ms << "ms, " << result.vso_pairings << " pairings"
-              << " (total: " << formatDuration(phase_sec) << ")" << std::endl;
-
-    // --- Phase 4: VSO Verify ---
-    std::cerr << "    [Phase 4/4] VSO Verify (" << NUM_ITERATIONS << " iterations)..." << std::endl;
-    phase_start = std::chrono::high_resolution_clock::now();
-
-    bool vso_valid = false;
-    auto vso_verify_start = std::chrono::high_resolution_clock::now();
-    for (int i = 0; i < NUM_ITERATIONS; ++i) {
-        vso_valid = VSO_Union::verify(vso_proof, tree, params);
-        auto now = std::chrono::system_clock::now();
-        auto elapsed = std::chrono::duration<double>(std::chrono::high_resolution_clock::now() - vso_verify_start).count();
-        double avg_per_iter = elapsed / (i + 1);
-        double remaining = avg_per_iter * (NUM_ITERATIONS - i - 1);
-        std::cerr << "      [VSO Verify] Iter " << i + 1 << "/" << NUM_ITERATIONS
-                  << " - " << formatTime(now)
-                  << " (iter: " << std::fixed << std::setprecision(1) << avg_per_iter << "s"
-                  << ", ETA phase: " << formatDuration(remaining) << ")" << std::endl;
-    }
-    auto vso_verify_end = std::chrono::high_resolution_clock::now();
-
-    result.vso_verify_ms = std::chrono::duration<double, std::milli>(vso_verify_end - vso_verify_start).count() / NUM_ITERATIONS;
-    if (!vso_valid) {
-        std::cerr << "    ✗ VSO verification FAILED for m=" << m << std::endl;
-    }
-    assert(vso_valid);
-
-    phase_sec = std::chrono::duration<double>(vso_verify_end - phase_start).count();
-    std::cerr << "    [Phase 4/4] VSO Verify done. Avg=" << std::fixed << std::setprecision(1)
-              << result.vso_verify_ms << "ms (" << formatDuration(phase_sec) << ")" << std::endl;
-
-    result.prove_speedup = result.ptt_prove_ms / result.vso_prove_ms;
-    result.verify_speedup = result.ptt_verify_ms / result.vso_verify_ms;
-    result.pairing_reduction = (double)result.ptt_pairings / (double)result.vso_pairings;
-    result.size_reduction = (double)result.ptt_proof_bytes / (double)result.vso_proof_bytes;
-
-    return result;
+    return total;
 }
 
-void printHeader() {
-    std::cout << "n,m,union_size,avg_set_size,"
-              << "ptt_prove_ms,ptt_verify_ms,ptt_pairings,ptt_witnesses,ptt_bytes,"
-              << "vso_prove_ms,vso_verify_ms,vso_pairings,vso_witnesses,vso_bytes,"
-              << "prove_speedup,verify_speedup,pairing_reduction,size_reduction" << std::endl;
-}
-
-void printResult(const BenchmarkResult& result) {
-    std::cout << std::fixed << std::setprecision(3);
-    std::cout << result.n << ","
-              << result.m << ","
-              << result.union_size << ","
-              << result.avg_set_size << ","
-              << result.ptt_prove_ms << ","
-              << result.ptt_verify_ms << ","
-              << result.ptt_pairings << ","
-              << result.ptt_witnesses << ","
-              << result.ptt_proof_bytes << ","
-              << result.vso_prove_ms << ","
-              << result.vso_verify_ms << ","
-              << result.vso_pairings << ","
-              << result.vso_witnesses << ","
-              << result.vso_proof_bytes << ","
-              << result.prove_speedup << ","
-              << result.verify_speedup << ","
-              << result.pairing_reduction << ","
-              << result.size_reduction << std::endl;
-}
-
-void printSummaryTable(const std::vector<BenchmarkResult>& results) {
-    std::cout << "\n=== Summary Table ===" << std::endl;
-    std::cout << std::setw(6) << "N"
-              << std::setw(6) << "m"
-              << std::setw(8) << "|U|"
-              << std::setw(10) << "PTT P"
-              << std::setw(10) << "VSO P"
-              << std::setw(9) << "P Spd"
-              << std::setw(10) << "PTT V"
-              << std::setw(10) << "VSO V"
-              << std::setw(9) << "V Spd"
-              << std::setw(10) << "PTT Pair"
-              << std::setw(10) << "VSO Pair"
-              << std::setw(10) << "PTT Wit"
-              << std::setw(10) << "VSO Wit"
-              << std::setw(10) << "PTT Byte"
-              << std::setw(10) << "VSO Byte" << std::endl;
-    std::cout << std::string(148, '-') << std::endl;
-
-    for (const auto& r : results) {
-        std::cout << std::fixed << std::setprecision(2);
-        std::cout << std::setw(6) << r.n
-                  << std::setw(6) << r.m
-                  << std::setw(8) << r.union_size
-                  << std::setw(10) << r.ptt_prove_ms
-                  << std::setw(10) << r.vso_prove_ms
-                  << std::setw(8) << r.prove_speedup << "x"
-                  << std::setw(10) << r.ptt_verify_ms
-                  << std::setw(10) << r.vso_verify_ms
-                  << std::setw(8) << r.verify_speedup << "x"
-                  << std::setw(10) << r.ptt_pairings
-                  << std::setw(10) << r.vso_pairings
-                  << std::setw(10) << r.ptt_witnesses
-                  << std::setw(10) << r.vso_witnesses
-                  << std::setw(10) << r.ptt_proof_bytes
-                  << std::setw(10) << r.vso_proof_bytes << std::endl;
-    }
-}
-
-void printKeyFormulas(size_t m, size_t N) {
-    std::cout << "\n=== Pairing Count Formulas ===" << std::endl;
-    std::cout << "  For m=" << m << ", N=" << N << ":" << std::endl;
-    std::cout << "  - PTT Union:  AIC: 2m(d+1) + ACC: N+3m+2  =  ~" << (N + 3*m + 2) << " pairings" << std::endl;
-    std::cout << "  - VSO Union:  AIC: O(m)    + ACC: 2m+3    =  " << (2*m + 3) << " pairings" << std::endl;
-    std::cout << std::endl;
-}
-
-int main() {
-    auto benchmark_start = std::chrono::high_resolution_clock::now();
-    auto wall_start = std::chrono::system_clock::now();
-
-    std::cerr << "========================================" << std::endl;
-    std::cerr << "  Full Union Protocol Comparison" << std::endl;
-    std::cerr << "  Started: " << formatTime(wall_start) << std::endl;
-    std::cerr << "========================================" << std::endl;
-
-    std::cout << "=== Union Protocol Comparison Benchmark ===" << std::endl;
-    std::cout << "Comparing: PTT Union vs VSO Union" << std::endl;
-    std::cout << std::endl;
-
-    // --- Configuration ---
-    // Tuple: (tree_n, m, target_union_size, unique_per_set)
-    // n = 3 + unique_per_set, |U| = 3 + m * unique_per_set
-    std::vector<std::tuple<size_t, size_t, size_t, size_t>> configurations;
-
-    // Scenario A: Vary m, n=50 fixed (unique=47)
-    configurations.emplace_back(128, 8, 379, 47);    // |U| = 3 + 8*47 = 379
-    configurations.emplace_back(128, 16, 755, 47);   // |U| = 3 + 16*47 = 755
-    configurations.emplace_back(128, 32, 1507, 47);  // |U| = 3 + 32*47 = 1507
-    configurations.emplace_back(128, 64, 3011, 47);  // |U| = 3 + 64*47 = 3011
-
-    // Scenario B: Vary n, m=32 fixed
-    configurations.emplace_back(128, 32, 707, 22);   // n=25, |U| = 3 + 32*22 = 707
-    configurations.emplace_back(128, 32, 1507, 47);  // n=50, |U| = 3 + 32*47 = 1507
-    configurations.emplace_back(128, 32, 2307, 72);  // n=75, |U| = 3 + 32*72 = 2307
-    configurations.emplace_back(128, 32, 3107, 97);  // n=100, |U| = 3 + 32*97 = 3107
-
-    // --- Compute max polynomial degree needed ---
-    size_t max_degree_needed = computeMaxDegree(configurations);
-    size_t setup_degree = max_degree_needed * 2;
-
-    std::cerr << "\n[Setup] Max polynomial degree needed: " << max_degree_needed << std::endl;
-    std::cerr << "[Setup] Accumulator setup degree: " << setup_degree << std::endl;
-
-    // --- Initialize crypto ---
-    std::cerr << "[Setup] Initializing pairing parameters (512-bit)..." << std::endl;
-    auto setup_start = std::chrono::high_resolution_clock::now();
-    PairingParams pairing_params(512, 512);
-    auto setup_end = std::chrono::high_resolution_clock::now();
-    double setup_sec = std::chrono::duration<double>(setup_end - setup_start).count();
-    std::cerr << "[Setup] Pairing params ready (" << std::fixed << std::setprecision(1) << setup_sec << "s)" << std::endl;
-
-    std::cerr << "[Setup] Running accumulator.setup(" << setup_degree << ")..." << std::endl;
-    setup_start = std::chrono::high_resolution_clock::now();
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(setup_degree, alpha);
-    setup_end = std::chrono::high_resolution_clock::now();
-    setup_sec = std::chrono::duration<double>(setup_end - setup_start).count();
-    std::cerr << "[Setup] Accumulator ready (" << std::fixed << std::setprecision(1) << setup_sec << "s)" << std::endl;
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    // --- Pre-build Merkle trees (one per unique unique_per_set) ---
-    std::map<size_t, CachedTreeSetup> tree_cache;
-
-    std::set<size_t> unique_ups_values;
-    for (const auto& [tree_n, m, union_size, unique_per_set] : configurations) {
-        unique_ups_values.insert(unique_per_set);
-    }
-
-    std::cerr << "\n[Tree Build] Pre-building " << unique_ups_values.size()
-              << " Merkle trees (from " << configurations.size()
-              << " configs)..." << std::endl;
-
-    size_t tree_idx = 0;
-    for (size_t ups : unique_ups_values) {
-        ++tree_idx;
-        size_t tree_n = 128;
-        for (const auto& [cn, cm, cu, cup] : configurations) {
-            if (cup == ups) {
-                tree_n = cn;
-                break;
-            }
+size_t pttWitnessBytes(const ptt::PTT_UnionProof& proof) {
+    size_t total = 0;
+    for (const auto& path : proof.aic_proof.paths) {
+        for (const auto& witness : path.omega) {
+            total += witness.sizeInBytes();
         }
+    }
+    return total;
+}
 
-        std::cerr << "  [Tree " << tree_idx << "/" << unique_ups_values.size()
-                  << "] tree_n=" << tree_n << ", unique_per_set=" << ups
-                  << " (set_size=" << (ups + 3) << ")..." << std::endl;
+size_t vsoDigestBytes(const vso::VSO_UnionProof& proof) {
+    size_t total = 0;
+    for (const auto& digest : proof.aic_proof.node_digests) {
+        total += digest.sizeInBytes();
+    }
+    return total;
+}
 
-        auto tree_start = std::chrono::high_resolution_clock::now();
+size_t vsoWitnessBytes(const vso::VSO_UnionProof& proof) {
+    size_t total = 0;
+    for (const auto& witness : proof.aic_proof.witnesses) {
+        total += witness.sizeInBytes();
+    }
+    return total;
+}
 
-        CachedTreeSetup setup;
-        setup.all_sets = generateSets(tree_n, ups);
-        setup.tree = buildMerkleTree(setup.all_sets, params);
+void requireStableSizes(const Measurement& first,
+                        size_t proof_bytes,
+                        size_t answer_bytes,
+                        size_t response_bytes,
+                        size_t digest_bytes,
+                        size_t witness_bytes,
+                        size_t acc_proof_bytes,
+                        const std::string& label) {
+    ads_vso_benchmark::require(
+        first.proof_bytes == proof_bytes && first.answer_bytes == answer_bytes &&
+            first.response_bytes == response_bytes &&
+            first.aic_digest_bytes == digest_bytes &&
+            first.aic_witness_bytes == witness_bytes &&
+            first.acc_proof_bytes == acc_proof_bytes,
+        label + " payload changed between repetitions");
+}
 
-        auto tree_end = std::chrono::high_resolution_clock::now();
-        double tree_sec = std::chrono::duration<double>(tree_end - tree_start).count();
-        std::cerr << "  [Tree " << tree_idx << "/" << unique_ups_values.size()
-                  << "] Done (" << formatDuration(tree_sec) << ")" << std::endl;
+Dataset makeCaseDataset(bool quick, const ads_vso_benchmark::UnionCase& row) {
+    return quick ? ads_vso_benchmark::makeQuickDataset()
+                 : ads_vso_benchmark::makeUnionDataset(
+                       row.m, row.expected_union, row.unique);
+}
 
-        tree_cache[ups] = std::move(setup);
+void runCase(bool quick,
+             const ads_vso_benchmark::UnionCase& row,
+             core::PairingParams& pairing,
+             const mpz_class& alpha) {
+    const Dataset dataset = makeCaseDataset(quick, row);
+    ads_vso_benchmark::require(dataset.sets.size() == row.m,
+                               "Full union row has the wrong m");
+    ads_vso_benchmark::require(dataset.N == row.expected_union,
+                               "Full union row has the wrong answer size");
+    const size_t q = std::max({size_t(2), dataset.n + 1, dataset.N});
+    ads_vso_benchmark::requireSetupPreconditions(pairing, dataset, alpha);
+
+    core::PolyAccumulator accumulator(&pairing);
+    accumulator.setup(q, alpha);
+    ads::MerkleTree tree(&accumulator);
+    tree.buildFromSets(ads_vso_benchmark::asMpz(dataset.sets),
+                       pairing.getGroupOrder(), alpha);
+    const ads::TreeTopology topology = tree.getTopology();
+    const ptt::PublicParams params(&pairing, &accumulator,
+                                   tree.getRootDigest(), tree.getNumSets());
+    const size_t zr_bytes =
+        (mpz_sizeinbase(pairing.getGroupOrder().get_mpz_t(), 2) + 7) / 8;
+
+    {
+        const ptt::PTT_UnionProof proof =
+            ptt::PTT_Union::prove(tree, dataset.union_answer, params);
+        core::resetPairingCounters();
+        const core::PairingCounters before = core::getPairingCounters();
+        const bool verified = ptt::PTT_Union::verify(proof, params);
+        const core::PairingCounters after = core::getPairingCounters();
+        ads_vso_benchmark::require(verified,
+                                   "PTT full union warmup verification failed");
+        ads_vso_benchmark::requireCounters(
+            ads_vso_benchmark::counterDelta(before, after),
+            ads_vso_benchmark::expectedPttAicPairings(row.m, topology.depth) +
+                ads_vso_benchmark::expectedPttUnionPairings(dataset.N, row.m),
+            "PTT full union warmup");
     }
 
-    std::cerr << "[Tree Build] All trees ready." << std::endl;
+    Measurement ptt;
+    for (size_t repetition = 0;
+         repetition < ads_vso_benchmark::measuredRepetitions(quick); ++repetition) {
+        const auto prove_start = std::chrono::steady_clock::now();
+        const ptt::PTT_UnionProof proof =
+            ptt::PTT_Union::prove(tree, dataset.union_answer, params);
+        const auto prove_stop = std::chrono::steady_clock::now();
+        const double prove_ms = std::chrono::duration<double, std::milli>(
+            prove_stop - prove_start).count();
+        ads_vso_benchmark::requireDuration(prove_ms, "PTT full union prove time");
 
-    // --- Run benchmarks ---
-    std::cerr << "\n[Plan] " << configurations.size() << " configurations, 10 iterations each" << std::endl;
-    std::cerr << "[Plan] Scenario A: 4 configs (vary m=8,16,32,64, n=50 fixed)" << std::endl;
-    std::cerr << "[Plan] Scenario B: 4 configs (vary n=25,50,75,100, m=32 fixed)" << std::endl;
-    std::cerr << std::endl;
+        core::resetPairingCounters();
+        const core::PairingCounters before = core::getPairingCounters();
+        const auto verify_start = std::chrono::steady_clock::now();
+        const bool verified = ptt::PTT_Union::verify(proof, params);
+        const auto verify_stop = std::chrono::steady_clock::now();
+        const core::PairingCounters after = core::getPairingCounters();
+        const double verify_ms = std::chrono::duration<double, std::milli>(
+            verify_stop - verify_start).count();
+        const core::PairingCounters delta =
+            ads_vso_benchmark::counterDelta(before, after);
+        ads_vso_benchmark::requireDuration(verify_ms, "PTT full union verify time");
+        ads_vso_benchmark::require(verified,
+                                   "PTT full union measured verification failed");
+        ads_vso_benchmark::requireCounters(
+            delta,
+            ads_vso_benchmark::expectedPttAicPairings(row.m, topology.depth) +
+                ads_vso_benchmark::expectedPttUnionPairings(dataset.N, row.m),
+            "PTT full union measured");
 
-    printHeader();
-
-    std::vector<BenchmarkResult> results;
-    double total_config_seconds = 0;
-
-    for (const auto& [tree_n, m, union_size, unique_per_set] : configurations) {
-        size_t config_idx = results.size() + 1;
-        size_t set_size = 3 + unique_per_set;
-        std::cerr << "\n╔══════════════════════════════════════════════════" << std::endl;
-        std::cerr << "║ [Config " << config_idx << "/" << configurations.size()
-                  << "] tree_n=" << tree_n << ", m=" << m << ", n=" << set_size
-                  << ", target |U|=" << union_size << std::endl;
-        if (config_idx <= 4) {
-            std::cerr << "║ Scenario A: Vary m (n=50 fixed)" << std::endl;
+        const size_t digest_bytes = pttDigestBytes(proof);
+        const size_t witness_bytes = pttWitnessBytes(proof);
+        const size_t acc_proof_bytes = proof.acc_proof.proofBytes(zr_bytes);
+        const size_t proof_bytes = proof.proofBytes(zr_bytes);
+        const size_t answer_bytes = proof.answerBytes(zr_bytes);
+        const size_t response_bytes = proof.responseBytes(zr_bytes);
+        ads_vso_benchmark::require(
+            proof_bytes == digest_bytes + witness_bytes + acc_proof_bytes,
+            "PTT full union payload decomposition mismatch");
+        if (repetition == 0) {
+            ptt.prove_ms = prove_ms;
+            ptt.verify_ms = verify_ms;
+            ptt.counters = delta;
+            ptt.proof_bytes = proof_bytes;
+            ptt.answer_bytes = answer_bytes;
+            ptt.response_bytes = response_bytes;
+            ptt.aic_digest_bytes = digest_bytes;
+            ptt.aic_witness_bytes = witness_bytes;
+            ptt.acc_proof_bytes = acc_proof_bytes;
         } else {
-            std::cerr << "║ Scenario B: Vary n (m=32 fixed)" << std::endl;
+            requireStableSizes(ptt, proof_bytes, answer_bytes, response_bytes,
+                                digest_bytes, witness_bytes, acc_proof_bytes,
+                                "PTT full union");
+            ptt.prove_ms += prove_ms;
+            ptt.verify_ms += verify_ms;
         }
-        std::cerr << "║ (reusing cached tree for unique_per_set=" << unique_per_set << ")" << std::endl;
-
-        auto config_start = std::chrono::high_resolution_clock::now();
-
-        auto& cached = tree_cache[unique_per_set];
-        BenchmarkResult result = runBenchmark(
-            tree_n, m, union_size, unique_per_set, params,
-            *cached.tree, cached.all_sets
-        );
-
-        auto config_end = std::chrono::high_resolution_clock::now();
-        double config_sec = std::chrono::duration<double>(config_end - config_start).count();
-        total_config_seconds += config_sec;
-        double avg_config_sec = total_config_seconds / config_idx;
-        size_t remaining_configs = configurations.size() - config_idx;
-        double eta_sec = avg_config_sec * remaining_configs;
-        double total_elapsed = std::chrono::duration<double>(config_end - benchmark_start).count();
-
-        std::cerr << "║ Config " << config_idx << " done in " << formatDuration(config_sec) << std::endl;
-        std::cerr << "║ Elapsed: " << formatDuration(total_elapsed)
-                  << " | Remaining: ~" << remaining_configs << " configs"
-                  << " | ETA: " << formatDuration(eta_sec) << std::endl;
-        std::cerr << "╚══════════════════════════════════════════════════" << std::endl;
-
-        results.push_back(result);
-        printResult(result);
     }
 
-    printSummaryTable(results);
+    {
+        const vso::VSO_UnionProof proof =
+            vso::VSO_Union::prove(tree, dataset.union_answer, params);
+        core::resetPairingCounters();
+        const core::PairingCounters before = core::getPairingCounters();
+        const bool verified = vso::VSO_Union::verify(proof, params);
+        const core::PairingCounters after = core::getPairingCounters();
+        ads_vso_benchmark::require(verified,
+                                   "VSO full union warmup verification failed");
+        ads_vso_benchmark::requireCounters(
+            ads_vso_benchmark::counterDelta(before, after),
+            ads_vso_benchmark::expectedVsoAicPairings(topology.num_leaves) +
+                ads_vso_benchmark::expectedVsoUnionPairings(row.m),
+            "VSO full union warmup");
+    }
 
-    auto& last = results.back();
-    printKeyFormulas(last.m, last.union_size);
+    Measurement vso_measurement;
+    for (size_t repetition = 0;
+         repetition < ads_vso_benchmark::measuredRepetitions(quick); ++repetition) {
+        const auto prove_start = std::chrono::steady_clock::now();
+        const vso::VSO_UnionProof proof =
+            vso::VSO_Union::prove(tree, dataset.union_answer, params);
+        const auto prove_stop = std::chrono::steady_clock::now();
+        const double prove_ms = std::chrono::duration<double, std::milli>(
+            prove_stop - prove_start).count();
+        ads_vso_benchmark::requireDuration(prove_ms, "VSO full union prove time");
 
-    std::cout << "=== Key Observations ===" << std::endl;
-    std::cout << "  - Scenario A (Vary m=8-64, n=50 fixed): |U| grows with m" << std::endl;
-    std::cout << "    PTT pairings: N+3m+2 (dominated by N), VSO: 2m+3" << std::endl;
-    std::cout << "  - Scenario B (Vary n=25-100, m=32 fixed): |U| grows with n" << std::endl;
-    std::cout << "    PTT pairings grow with |U|, VSO constant at " << (2*32 + 3) << std::endl;
-    std::cout << "  - Maximum pairing reduction: " << std::fixed << std::setprecision(1)
-              << results.back().pairing_reduction << "x for m=" << last.m
-              << ", |U|=" << last.union_size << std::endl;
-    std::cout << "  - Verification speedup: " << std::fixed << std::setprecision(1)
-              << results.back().verify_speedup << "x" << std::endl;
-    std::cout << std::endl;
+        core::resetPairingCounters();
+        const core::PairingCounters before = core::getPairingCounters();
+        const auto verify_start = std::chrono::steady_clock::now();
+        const bool verified = vso::VSO_Union::verify(proof, params);
+        const auto verify_stop = std::chrono::steady_clock::now();
+        const core::PairingCounters after = core::getPairingCounters();
+        const double verify_ms = std::chrono::duration<double, std::milli>(
+            verify_stop - verify_start).count();
+        const core::PairingCounters delta =
+            ads_vso_benchmark::counterDelta(before, after);
+        ads_vso_benchmark::requireDuration(verify_ms, "VSO full union verify time");
+        ads_vso_benchmark::require(verified,
+                                   "VSO full union measured verification failed");
+        ads_vso_benchmark::requireCounters(
+            delta,
+            ads_vso_benchmark::expectedVsoAicPairings(topology.num_leaves) +
+                ads_vso_benchmark::expectedVsoUnionPairings(row.m),
+            "VSO full union measured");
 
-    auto benchmark_end = std::chrono::high_resolution_clock::now();
-    double total_sec = std::chrono::duration<double>(benchmark_end - benchmark_start).count();
-    auto wall_end = std::chrono::system_clock::now();
+        const size_t digest_bytes = vsoDigestBytes(proof);
+        const size_t witness_bytes = vsoWitnessBytes(proof);
+        const size_t acc_proof_bytes = proof.acc_proof.proofBytes(zr_bytes);
+        const size_t proof_bytes = proof.proofBytes(zr_bytes);
+        const size_t answer_bytes = proof.answerBytes(zr_bytes);
+        const size_t response_bytes = proof.responseBytes(zr_bytes);
+        ads_vso_benchmark::require(
+            proof_bytes == digest_bytes + witness_bytes + acc_proof_bytes,
+            "VSO full union payload decomposition mismatch");
+        if (repetition == 0) {
+            vso_measurement.prove_ms = prove_ms;
+            vso_measurement.verify_ms = verify_ms;
+            vso_measurement.counters = delta;
+            vso_measurement.proof_bytes = proof_bytes;
+            vso_measurement.answer_bytes = answer_bytes;
+            vso_measurement.response_bytes = response_bytes;
+            vso_measurement.aic_digest_bytes = digest_bytes;
+            vso_measurement.aic_witness_bytes = witness_bytes;
+            vso_measurement.acc_proof_bytes = acc_proof_bytes;
+        } else {
+            requireStableSizes(vso_measurement, proof_bytes, answer_bytes,
+                                response_bytes, digest_bytes, witness_bytes,
+                                acc_proof_bytes, "VSO full union");
+            vso_measurement.prove_ms += prove_ms;
+            vso_measurement.verify_ms += verify_ms;
+        }
+    }
 
-    std::cout << "=== Benchmark Complete ===" << std::endl;
-    std::cout << "Output can be saved to CSV for plotting with:" << std::endl;
-    std::cout << "  ./union_comparison > results/union_comparison.csv" << std::endl;
+    const size_t repetitions = ads_vso_benchmark::measuredRepetitions(quick);
+    std::cout << "benchmark=full_union_comparison"
+              << ",candidate=PTT,m=" << row.m
+              << ",n=" << dataset.n
+              << ",M=" << topology.num_leaves
+              << ",d=" << topology.depth
+              << ",q=" << q
+              << ",N=" << dataset.N
+              << ",answer_size=" << dataset.union_answer.size()
+              << ",repetitions=" << repetitions
+              << ",warmup_repetitions=" << ads_vso_benchmark::kWarmupRepetitions
+              << ",prove_ms=" << ptt.prove_ms / repetitions
+              << ",verify_ms=" << ptt.verify_ms / repetitions
+              << ",paper_pairings="
+              << ads_vso_benchmark::expectedPttAicPairings(row.m, topology.depth) +
+                     dataset.N + 3 * row.m + 2
+              << ",expected_online_pairings="
+              << ads_vso_benchmark::expectedPttAicPairings(row.m, topology.depth) +
+                     ads_vso_benchmark::expectedPttUnionPairings(dataset.N, row.m)
+              << ",measured_pairing_terms=" << ptt.counters.pairing_terms
+              << ",pairing_apply_calls=" << ptt.counters.pairing_apply_calls
+              << ",product_pairing_calls=" << ptt.counters.product_pairing_calls
+              << ",proof_payload_bytes=" << ptt.proof_bytes
+              << ",answer_payload_bytes=" << ptt.answer_bytes
+              << ",response_payload_bytes=" << ptt.response_bytes
+              << ",aic_digest_bytes=" << ptt.aic_digest_bytes
+              << ",aic_witness_bytes=" << ptt.aic_witness_bytes
+              << ",acc_proof_payload_bytes=" << ptt.acc_proof_bytes
+              << ",zr_bytes=" << zr_bytes << '\n';
+    std::cout << "benchmark=full_union_comparison"
+              << ",candidate=VSO,m=" << row.m
+              << ",n=" << dataset.n
+              << ",M=" << topology.num_leaves
+              << ",d=" << topology.depth
+              << ",q=" << q
+              << ",N=" << dataset.N
+              << ",answer_size=" << dataset.union_answer.size()
+              << ",repetitions=" << repetitions
+              << ",warmup_repetitions=" << ads_vso_benchmark::kWarmupRepetitions
+              << ",prove_ms=" << vso_measurement.prove_ms / repetitions
+              << ",verify_ms=" << vso_measurement.verify_ms / repetitions
+              << ",paper_pairings=" << 6 * row.m - 1
+              << ",expected_online_pairings="
+              << ads_vso_benchmark::expectedVsoAicPairings(topology.num_leaves) +
+                     ads_vso_benchmark::expectedVsoUnionPairings(row.m)
+              << ",measured_pairing_terms=" << vso_measurement.counters.pairing_terms
+              << ",pairing_apply_calls=" << vso_measurement.counters.pairing_apply_calls
+              << ",product_pairing_calls=" << vso_measurement.counters.product_pairing_calls
+              << ",proof_payload_bytes=" << vso_measurement.proof_bytes
+              << ",answer_payload_bytes=" << vso_measurement.answer_bytes
+              << ",response_payload_bytes=" << vso_measurement.response_bytes
+              << ",aic_digest_bytes=" << vso_measurement.aic_digest_bytes
+              << ",aic_witness_bytes=" << vso_measurement.aic_witness_bytes
+              << ",acc_proof_payload_bytes=" << vso_measurement.acc_proof_bytes
+              << ",zr_bytes=" << zr_bytes << '\n';
+}
 
-    std::cerr << "\n========================================" << std::endl;
-    std::cerr << "  Benchmark finished!" << std::endl;
-    std::cerr << "  Start:    " << formatTime(wall_start) << std::endl;
-    std::cerr << "  End:      " << formatTime(wall_end) << std::endl;
-    std::cerr << "  Duration: " << formatDuration(total_sec) << std::endl;
-    std::cerr << "  Configs:  " << results.size() << "/" << configurations.size() << " completed" << std::endl;
-    std::cerr << "  Trees built: " << unique_ups_values.size()
-              << " (saved " << (configurations.size() - unique_ups_values.size()) << " rebuilds)" << std::endl;
-    std::cerr << "========================================" << std::endl;
+} // namespace
 
-    return 0;
+int main(int argc, char** argv) {
+    try {
+        const bool quick = ads_vso_benchmark::parseQuick(argc, argv);
+        const mpz_class alpha = ads_vso_benchmark::setupAlpha();
+        core::PairingParams pairing = ads_vso_benchmark::loadPaperTypeAProfile();
+        ads_vso_benchmark::emitParameterMetadata(pairing, "full_union_comparison");
+        for (const auto& row : ads_vso_benchmark::unionCases(quick)) {
+            runCase(quick, row, pairing, alpha);
+        }
+        return 0;
+    } catch (const std::exception& error) {
+        std::cerr << "benchmark_failed=" << error.what() << '\n';
+        return 1;
+    }
 }

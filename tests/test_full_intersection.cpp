@@ -1,275 +1,194 @@
+#include "test_support.h"
 #include "ptt/ptt_intersection.h"
 #include "vso/vso_intersection.h"
-#include <iostream>
-#include <iomanip>
-#include <chrono>
+
 #include <cassert>
+#include <functional>
+#include <iostream>
+#include <optional>
+#include <stdexcept>
 
-using namespace ads_vso::core;
-using namespace ads_vso::ptt;
-using namespace ads_vso::vso;
-using namespace ads_vso::ads;
+using namespace ads_vso;
 
-#define TEST_CASE(name) void name()
-#define ASSERT_EQ(a, b) assert((a) == (b))
-#define ASSERT_TRUE(x) assert(x)
-#define ASSERT_LT(a, b) assert((a) < (b))
+namespace {
 
-TEST_CASE(testPTTFullIntersection) {
-    std::cout << "Testing PTT Full Intersection..." << std::endl;
-
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(100, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    MerkleTree tree(&accumulator);
-    std::vector<std::vector<mpz_class>> all_sets;
-    for (size_t i = 0; i < 8; ++i) {
-        std::vector<mpz_class> set;
-        set.push_back(mpz_class(1));
-        set.push_back(mpz_class(2));
-        set.push_back(mpz_class(10 + i));
-        all_sets.push_back(set);
+void expectInvalid(const std::function<void()>& action) {
+    bool rejected = false;
+    try {
+        action();
+    } catch (const std::invalid_argument&) {
+        rejected = true;
     }
-    tree.buildFromSets(all_sets, modulus, alpha);
-
-    std::vector<size_t> queried = {0, 1, 2, 3};
-    std::vector<int> intersection = {1, 2};
-
-    PTT_IntersectionProof ptt_proof = PTT_Intersection::prove(
-        tree, queried, intersection, params
-    );
-
-    ASSERT_EQ(ptt_proof.aic_proof.queried_indices.size(), 4);
-    ASSERT_EQ(ptt_proof.acc_proof.m, 4);
-
-    ASSERT_TRUE(PTT_Intersection::verify(ptt_proof, tree, params));
-
-    std::cout << "  PTT Full Intersection:" << std::endl;
-    std::cout << "    AIC witnesses: " << ptt_proof.totalWitnesses() << std::endl;
-    std::cout << "    Total pairings: " << ptt_proof.totalPairings() << std::endl;
-    std::cout << "  ✓ PTT full intersection test passed" << std::endl;
+    assert(rejected);
 }
 
-TEST_CASE(testVSOFullIntersection) {
-    std::cout << "Testing VSO Full Intersection..." << std::endl;
-
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(100, alpha);
-
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
-
-    MerkleTree tree(&accumulator);
-    std::vector<std::vector<mpz_class>> all_sets;
-    for (size_t i = 0; i < 8; ++i) {
-        std::vector<mpz_class> set;
-        set.push_back(mpz_class(1));
-        set.push_back(mpz_class(2));
-        set.push_back(mpz_class(10 + i));
-        all_sets.push_back(set);
-    }
-    tree.buildFromSets(all_sets, modulus, alpha);
-
-    std::vector<size_t> queried = {0, 1, 2, 3};
-    std::vector<int> intersection = {1, 2};
-
-    VSO_IntersectionProof vso_proof = VSO_Intersection::prove(
-        tree, queried, intersection, params
-    );
-
-    ASSERT_EQ(vso_proof.aic_proof.queried_indices.size(), 4);
-    ASSERT_EQ(vso_proof.acc_proof.m, 4);
-
-    ASSERT_TRUE(VSO_Intersection::verify(vso_proof, tree, params));
-
-    std::cout << "  VSO Full Intersection:" << std::endl;
-    std::cout << "    AIC witnesses: " << vso_proof.totalWitnesses() << std::endl;
-    std::cout << "    ACC pairings: " << vso_proof.accPairings() << std::endl;
-    std::cout << "  ✓ VSO full intersection test passed" << std::endl;
+void assertCounters(size_t terms, size_t applies, size_t products) {
+    const core::PairingCounters counters = core::getPairingCounters();
+    assert(counters.pairing_terms == terms);
+    assert(counters.pairing_apply_calls == applies);
+    assert(counters.product_pairing_calls == products);
 }
 
-TEST_CASE(testPTTvsVSOComparison) {
-    std::cout << "Testing PTT vs VSO Full Intersection Comparison..." << std::endl;
+void testFullIntersectionAndBinding() {
+    ads_vso_test::Fixture fixture;
+    const std::vector<std::vector<int>> sets = {{1, 2}, {2, 3}, {2, 4}};
+    ads::MerkleTree tree = fixture.makeTree(sets);
+    const ptt::PublicParams params = fixture.fullParams(tree);
 
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(200, alpha);
+    const ptt::PTT_IntersectionProof ptt_proof = ptt::PTT_Intersection::prove(tree, {2}, params);
+    core::resetPairingCounters();
+    assert(ptt::PTT_Intersection::verify(ptt_proof, params));
+    assertCounters(28, 28, 0); // 18 AIC + 10 ACC
 
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
+    const vso::VSO_IntersectionProof vso_proof = vso::VSO_Intersection::prove(tree, {2}, params);
+    assert(vso_proof.aic_proof.accumulators.size() == vso_proof.acc_proof.acc_values.size());
+    for (size_t i = 0; i < vso_proof.acc_proof.acc_values.size(); ++i) {
+        assert(vso_proof.aic_proof.accumulators[i] == vso_proof.acc_proof.acc_values[i]);
+    }
+    core::resetPairingCounters();
+    assert(vso::VSO_Intersection::verify(vso_proof, params));
+    assertCounters(16, 16, 0); // 14 AIC + 2 ACC
 
-    std::cout << "\n=== PTT vs VSO Full Intersection Comparison ===" << std::endl;
-    std::cout << std::setw(6) << "n"
-              << std::setw(6) << "m"
-              << std::setw(12) << "PTT P(ms)"
-              << std::setw(12) << "VSO P(ms)"
-              << std::setw(10) << "P Spd"
-              << std::setw(12) << "PTT V(ms)"
-              << std::setw(12) << "VSO V(ms)"
-              << std::setw(10) << "V Spd"
-              << std::setw(12) << "PTT AccPair"
-              << std::setw(12) << "VSO AccPair"
-              << std::setw(10) << "PTT Wit"
-              << std::setw(10) << "VSO Wit" << std::endl;
-    std::cout << std::string(132, '-') << std::endl;
-
-    std::vector<std::pair<size_t, size_t>> configs = {
-        {8, 4},
-        {16, 8},
-        {32, 16}
+    const core::GroupElement g = fixture.pairing.getG1Generator();
+    const auto reject_ptt_zero = [&](const ptt::PTT_IntersectionProof& candidate,
+                                     const ptt::PublicParams& context) {
+        core::resetPairingCounters();
+        assert(!ptt::PTT_Intersection::verify(candidate, context));
+        assertCounters(0, 0, 0);
+    };
+    const auto reject_vso_zero = [&](const vso::VSO_IntersectionProof& candidate,
+                                     const ptt::PublicParams& context) {
+        core::resetPairingCounters();
+        assert(!vso::VSO_Intersection::verify(candidate, context));
+        assertCounters(0, 0, 0);
     };
 
-    for (auto [n, m] : configs) {
-        std::vector<std::vector<mpz_class>> all_sets;
-        for (size_t i = 0; i < n; ++i) {
-            std::vector<mpz_class> set;
-            set.push_back(mpz_class(1));
-            set.push_back(mpz_class(2));
-            set.push_back(mpz_class(10 + i));
-            all_sets.push_back(set);
-        }
-
-        MerkleTree ptt_tree(&accumulator);
-        ptt_tree.buildFromSetsPTT(all_sets, modulus, alpha);
-
-        MerkleTree vso_tree(&accumulator);
-        vso_tree.buildFromSets(all_sets, modulus, alpha);
-
-        std::vector<size_t> queried;
-        for (size_t i = 0; i < m; ++i) {
-            queried.push_back(i);
-        }
-        std::vector<int> intersection = {1, 2};
-
-        auto start = std::chrono::high_resolution_clock::now();
-        PTT_IntersectionProof ptt_proof = PTT_Intersection::prove(
-            ptt_tree, queried, intersection, params
-        );
-        auto end = std::chrono::high_resolution_clock::now();
-        double ptt_prove_ms = std::chrono::duration<double, std::milli>(end - start).count();
-
-        start = std::chrono::high_resolution_clock::now();
-        VSO_IntersectionProof vso_proof = VSO_Intersection::prove(
-            vso_tree, queried, intersection, params
-        );
-        end = std::chrono::high_resolution_clock::now();
-        double vso_prove_ms = std::chrono::duration<double, std::milli>(end - start).count();
-
-        start = std::chrono::high_resolution_clock::now();
-        bool ptt_valid = PTT_Intersection::verify(ptt_proof, ptt_tree, params);
-        end = std::chrono::high_resolution_clock::now();
-        double ptt_verify_ms = std::chrono::duration<double, std::milli>(end - start).count();
-        ASSERT_TRUE(ptt_valid);
-
-        start = std::chrono::high_resolution_clock::now();
-        bool vso_valid = VSO_Intersection::verify(vso_proof, vso_tree, params);
-        end = std::chrono::high_resolution_clock::now();
-        double vso_verify_ms = std::chrono::duration<double, std::milli>(end - start).count();
-        ASSERT_TRUE(vso_valid);
-
-        double prove_speedup = ptt_prove_ms / vso_prove_ms;
-        double verify_speedup = ptt_verify_ms / vso_verify_ms;
-
-        std::cout << std::fixed << std::setprecision(2);
-        std::cout << std::setw(6) << n
-                  << std::setw(6) << m
-                  << std::setw(12) << ptt_prove_ms
-                  << std::setw(12) << vso_prove_ms
-                  << std::setw(9) << prove_speedup << "x"
-                  << std::setw(12) << ptt_verify_ms
-                  << std::setw(12) << vso_verify_ms
-                  << std::setw(9) << verify_speedup << "x"
-                  << std::setw(12) << ptt_proof.acc_proof.pairingCount()
-                  << std::setw(12) << vso_proof.accPairings()
-                  << std::setw(10) << ptt_proof.totalWitnesses()
-                  << std::setw(10) << vso_proof.totalWitnesses() << std::endl;
-
-        ASSERT_LT(vso_proof.totalWitnesses(), ptt_proof.totalWitnesses());
-        ASSERT_LT(vso_proof.accPairings(), ptt_proof.acc_proof.pairingCount());
+    std::optional<ptt::PTT_IntersectionProof> copied_ptt_proof;
+    std::optional<ptt::PublicParams> copied_ptt_params;
+    {
+        ads::MerkleTree temporary = fixture.makeTree(sets);
+        copied_ptt_params.emplace(fixture.fullParams(temporary));
+        copied_ptt_proof.emplace(ptt::PTT_Intersection::prove(
+            temporary, {2}, *copied_ptt_params));
     }
+    core::resetPairingCounters();
+    assert(ptt::PTT_Intersection::verify(*copied_ptt_proof, *copied_ptt_params));
+    assertCounters(28, 28, 0);
 
-    std::cout << "\n  ✓ PTT vs VSO comparison test passed" << std::endl;
+    std::optional<vso::VSO_IntersectionProof> copied_vso_proof;
+    std::optional<ptt::PublicParams> copied_vso_params;
+    {
+        ads::MerkleTree temporary = fixture.makeTree(sets);
+        copied_vso_params.emplace(fixture.fullParams(temporary));
+        copied_vso_proof.emplace(vso::VSO_Intersection::prove(
+            temporary, {2}, *copied_vso_params));
+    }
+    core::resetPairingCounters();
+    assert(vso::VSO_Intersection::verify(*copied_vso_proof, *copied_vso_params));
+    assertCounters(16, 16, 0);
+
+    const ptt::PublicParams ptt_wrong_root(
+        &fixture.pairing, &fixture.accumulator, params.root_digest * g, params.num_sets);
+    core::resetPairingCounters();
+    assert(!ptt::PTT_Intersection::verify(ptt_proof, ptt_wrong_root));
+    const ptt::PublicParams vso_wrong_root(
+        &fixture.pairing, &fixture.accumulator, params.root_digest * g, params.num_sets);
+    core::resetPairingCounters();
+    assert(!vso::VSO_Intersection::verify(vso_proof, vso_wrong_root));
+
+    const ptt::PublicParams wrong_m_four(
+        &fixture.pairing, &fixture.accumulator, params.root_digest, 4);
+    reject_ptt_zero(ptt_proof, wrong_m_four);
+    reject_vso_zero(vso_proof, wrong_m_four);
+    const ptt::PublicParams wrong_m_one(
+        &fixture.pairing, &fixture.accumulator, params.root_digest, 1);
+    reject_ptt_zero(ptt_proof, wrong_m_one);
+    reject_vso_zero(vso_proof, wrong_m_one);
+    auto zero_sets = params;
+    zero_sets.num_sets = 0;
+    reject_ptt_zero(ptt_proof, zero_sets);
+    reject_vso_zero(vso_proof, zero_sets);
+
+    auto truncated_ptt_aic = ptt_proof;
+    truncated_ptt_aic.aic_proof.paths.back().delta.pop_back();
+    reject_ptt_zero(truncated_ptt_aic, params);
+    auto uninitialized_ptt_aic = ptt_proof;
+    uninitialized_ptt_aic.aic_proof.accumulators[0] = core::GroupElement{};
+    reject_ptt_zero(uninitialized_ptt_aic, params);
+
+    auto truncated_vso_aic = vso_proof;
+    truncated_vso_aic.aic_proof.node_digests.pop_back();
+    reject_vso_zero(truncated_vso_aic, params);
+    auto uninitialized_vso_aic = vso_proof;
+    uninitialized_vso_aic.aic_proof.accumulators[0] = core::GroupElement{};
+    reject_vso_zero(uninitialized_vso_aic, params);
+
+    ads::MerkleTree other_tree = fixture.makeTree({{5, 6}, {6, 7}, {6, 8}});
+    const ptt::PublicParams other_params = fixture.fullParams(other_tree);
+    const ptt::PTT_IntersectionProof other = ptt::PTT_Intersection::prove(other_tree, {6}, other_params);
+    core::resetPairingCounters();
+    assert(ptt::PTT_Intersection::verify(other, other_params));
+    assertCounters(28, 28, 0);
+    auto spliced = ptt_proof;
+    spliced.acc_proof = other.acc_proof;
+    core::resetPairingCounters();
+    assert(!ptt::PTT_Intersection::verify(spliced, params));
+    assertCounters(18, 18, 0);
+
+    const vso::VSO_IntersectionProof other_vso =
+        vso::VSO_Intersection::prove(other_tree, {6}, other_params);
+    core::resetPairingCounters();
+    assert(vso::VSO_Intersection::verify(other_vso, other_params));
+    assertCounters(16, 16, 0);
+    auto vso_spliced = vso_proof;
+    vso_spliced.acc_proof = other_vso.acc_proof;
+    core::resetPairingCounters();
+    assert(!vso::VSO_Intersection::verify(vso_spliced, params));
+    assertCounters(14, 14, 0);
+
+    const ptt::PublicParams wrong_m(&fixture.pairing, &fixture.accumulator,
+                                    tree.getRootDigest(), 1);
+    expectInvalid([&] { (void)ptt::PTT_Intersection::prove(tree, {2}, wrong_m); });
+    expectInvalid([&] { (void)vso::VSO_Intersection::prove(tree, {2}, wrong_m); });
 }
 
-TEST_CASE(testScalability) {
-    std::cout << "Testing Full Intersection Scalability..." << std::endl;
+void testValidAccSpliceRejectsAfterAic() {
+    ads_vso_test::Fixture fixture;
+    const std::vector<std::vector<int>> authenticated_sets = {{1, 2}, {2, 3}, {2, 4}};
+    ads::MerkleTree tree = fixture.makeTree(authenticated_sets);
+    const ptt::PublicParams params = fixture.fullParams(tree);
 
-    PairingParams pairing_params(512, 512);
-    PolyAccumulator accumulator(&pairing_params);
-    mpz_class alpha("123456789");
-    accumulator.setup(300, alpha);
+    const ptt::PTT_IntersectionProof ptt_full = ptt::PTT_Intersection::prove(tree, {2}, params);
+    const vso::VSO_IntersectionProof vso_full = vso::VSO_Intersection::prove(tree, {2}, params);
+    const std::vector<std::vector<int>> other_sets = {{5, 6}, {6, 7}, {6, 8}};
 
-    mpz_class modulus = pairing_params.getGroupOrder();
-    GroupElement dummy_root = pairing_params.getG1Generator();
-    PublicParams params(&pairing_params, &accumulator, modulus, dummy_root);
+    // These ACC proofs are valid under the same trusted public context, but
+    // authenticate a different collection. Full verification must first
+    // complete AIC, then reject their accumulator binding before ACC pairings.
+    const ptt::PTT_ACC_IntersectionProof valid_other_ptt =
+        ptt::PTT_ACC_Intersection::prove(params, other_sets, {6});
+    assert(ptt::PTT_ACC_Intersection::verify(params, valid_other_ptt));
+    auto ptt_spliced = ptt_full;
+    ptt_spliced.acc_proof = valid_other_ptt;
+    core::resetPairingCounters();
+    assert(!ptt::PTT_Intersection::verify(ptt_spliced, params));
+    assertCounters(18, 18, 0);
 
-    size_t n = 64;
-    size_t m = 32;
-
-    MerkleTree tree(&accumulator);
-    std::vector<std::vector<mpz_class>> all_sets;
-    for (size_t i = 0; i < n; ++i) {
-        std::vector<mpz_class> set;
-        set.push_back(mpz_class(1));
-        set.push_back(mpz_class(2));
-        set.push_back(mpz_class(3));
-        set.push_back(mpz_class(10 + i));
-        all_sets.push_back(set);
-    }
-    tree.buildFromSetsPTT(all_sets, modulus, alpha);
-
-    std::vector<size_t> queried;
-    for (size_t i = 0; i < m; ++i) {
-        queried.push_back(i * 2);
-    }
-    std::vector<int> intersection = {1, 2, 3};
-
-    PTT_IntersectionProof ptt_proof = PTT_Intersection::prove(
-        tree, queried, intersection, params
-    );
-    VSO_IntersectionProof vso_proof = VSO_Intersection::prove(
-        tree, queried, intersection, params
-    );
-
-    ASSERT_TRUE(PTT_Intersection::verify(ptt_proof, tree, params));
-    ASSERT_TRUE(VSO_Intersection::verify(vso_proof, tree, params));
-
-    std::cout << "  Scalability test (n=" << n << ", m=" << m << "):" << std::endl;
-    std::cout << "    PTT witnesses: " << ptt_proof.totalWitnesses() << std::endl;
-    std::cout << "    VSO witnesses: " << vso_proof.totalWitnesses() << std::endl;
-    std::cout << "    Witness reduction: "
-              << (float)ptt_proof.totalWitnesses() / (float)vso_proof.totalWitnesses()
-              << "x" << std::endl;
-    std::cout << "    PTT ACC pairings: " << ptt_proof.acc_proof.pairingCount() << std::endl;
-    std::cout << "    VSO ACC pairings: " << vso_proof.accPairings() << std::endl;
-    std::cout << "    ACC pairing reduction: "
-              << (float)ptt_proof.acc_proof.pairingCount() / (float)vso_proof.accPairings()
-              << "x" << std::endl;
-
-    std::cout << "  ✓ Scalability test passed" << std::endl;
+    const vso::VSO_ACC_IntersectionProof valid_other_vso =
+        vso::VSO_ACC_Intersection::prove(params, other_sets, {6});
+    assert(vso::VSO_ACC_Intersection::verify(params, valid_other_vso));
+    auto vso_spliced = vso_full;
+    vso_spliced.acc_proof = valid_other_vso;
+    core::resetPairingCounters();
+    assert(!vso::VSO_Intersection::verify(vso_spliced, params));
+    assertCounters(14, 14, 0);
 }
+
+} // namespace
 
 int main() {
-    std::cout << "=== Full Intersection Protocol Tests ===" << std::endl;
-    std::cout << std::endl;
-
-    testPTTFullIntersection();
-    testVSOFullIntersection();
-    testPTTvsVSOComparison();
-    testScalability();
-
-    std::cout << std::endl;
-    std::cout << "=== All Full Intersection Tests Passed ===" << std::endl;
+    testFullIntersectionAndBinding();
+    testValidAccSpliceRejectsAfterAic();
+    std::cout << "Full intersection Group A tests passed\n";
     return 0;
 }

@@ -1,12 +1,62 @@
 #include "core/pairing.h"
+#include <array>
+#include <cstdio>
+#include <memory>
 #include <stdexcept>
 #include <sstream>
 #include <cstring>
 #include <iomanip>
 #include <openssl/sha.h>
+#include <utility>
 
 namespace ads_vso {
 namespace core {
+
+namespace {
+thread_local PairingCounters pairing_counters;
+
+std::string serializeParameterEncoding(pbc_param_t param) {
+    using FileHandle = std::unique_ptr<FILE, decltype(&std::fclose)>;
+    FileHandle output(std::tmpfile(), &std::fclose);
+    if (!output) {
+        throw std::runtime_error("Failed to create a temporary stream for PBC parameters");
+    }
+
+    pbc_param_out_str(output.get(), param);
+    if (std::fflush(output.get()) != 0 || std::ferror(output.get()) != 0) {
+        throw std::runtime_error("Failed to write canonical PBC parameters");
+    }
+    std::rewind(output.get());
+    if (std::ferror(output.get()) != 0) {
+        throw std::runtime_error("Failed to rewind canonical PBC parameters");
+    }
+
+    std::string encoding;
+    std::array<char, 4096> chunk{};
+    while (true) {
+        const size_t count = std::fread(chunk.data(), 1, chunk.size(), output.get());
+        encoding.append(chunk.data(), count);
+        if (count != chunk.size()) {
+            if (std::ferror(output.get()) != 0) {
+                throw std::runtime_error("Failed to read canonical PBC parameters");
+            }
+            break;
+        }
+    }
+    if (encoding.empty()) {
+        throw std::runtime_error("PBC emitted an empty parameter encoding");
+    }
+    return encoding;
+}
+}
+
+void resetPairingCounters() {
+    pairing_counters = PairingCounters{};
+}
+
+PairingCounters getPairingCounters() {
+    return pairing_counters;
+}
 
 // ========== PairingParams Implementation ==========
 
@@ -15,6 +65,13 @@ PairingParams::PairingParams(int rbits, int qbits) : initialized(false) {
     // Type A: symmetric pairing, G1 = G2, efficient for testing
     pbc_param_t param;
     pbc_param_init_a_gen(param, rbits, qbits);
+
+    try {
+        parameter_encoding = serializeParameterEncoding(param);
+    } catch (...) {
+        pbc_param_clear(param);
+        throw;
+    }
 
     // Initialize pairing
     pairing_init_pbc_param(pairing, param);
@@ -36,6 +93,14 @@ PairingParams::PairingParams(const std::string& param_str) : initialized(false) 
     pbc_param_t param;
     if (pbc_param_init_set_str(param, param_str.c_str()) != 0) {
         throw std::invalid_argument("Failed to parse PBC parameter string");
+    }
+
+    try {
+        // Preserve the successfully parsed parameter bytes exactly as supplied.
+        parameter_encoding = param_str;
+    } catch (...) {
+        pbc_param_clear(param);
+        throw;
     }
 
     pairing_init_pbc_param(pairing, param);
@@ -60,7 +125,8 @@ PairingParams::~PairingParams() {
 }
 
 PairingParams::PairingParams(PairingParams&& other) noexcept
-    : initialized(other.initialized) {
+    : initialized(other.initialized),
+      parameter_encoding(std::move(other.parameter_encoding)) {
     if (initialized) {
         // Transfer ownership (shallow copy of PBC structures)
         memcpy(&pairing, &other.pairing, sizeof(pairing_t));
@@ -83,6 +149,7 @@ PairingParams& PairingParams::operator=(PairingParams&& other) noexcept {
 
         // Transfer ownership
         initialized = other.initialized;
+        parameter_encoding = std::move(other.parameter_encoding);
         if (initialized) {
             memcpy(&pairing, &other.pairing, sizeof(pairing_t));
             memcpy(&g1_gen, &other.g1_gen, sizeof(element_t));
@@ -131,8 +198,8 @@ mpz_class PairingParams::getFieldOrder() const {
         throw std::runtime_error("PairingParams not initialized");
     }
 
-    // For Type A pairings, return the field characteristic
-    mpz_class result(pairing->r);  // Group order = field order for Type A
+    // Historical API compatibility: protocol scalar arithmetic is over Z_r.
+    mpz_class result(pairing->r);
     return result;
 }
 
@@ -162,16 +229,13 @@ std::string PairingParams::exportParams() const {
         throw std::runtime_error("PairingParams not initialized");
     }
 
-    // PBC doesn't provide easy export, so we'll store the Type A parameters
-    std::ostringstream oss;
-    oss << "type a\n";
-    oss << "r " << getGroupOrder() << "\n";
-
-    // Note: Full parameter export would need more PBC internals
-    return oss.str();
+    return parameter_encoding;
 }
 
 // ========== GroupElement Implementation ==========
+
+GroupElement::GroupElement()
+    : params(nullptr), elem_initialized(false), group_type(GroupType::G1) {}
 
 GroupElement::GroupElement(PairingParams* p)
     : params(p), elem_initialized(false), group_type(GroupType::G1) {
@@ -392,6 +456,10 @@ GroupElement GroupElement::pairing(const GroupElement& g1, const GroupElement& g
     // Create GT element (FIX: use GroupType::GT)
     GroupElement result(g1.params, GroupType::GT, false);
 
+    // Count immediately before the actual PBC dispatch.
+    ++pairing_counters.pairing_terms;
+    ++pairing_counters.pairing_apply_calls;
+
     // Compute pairing
     pairing_apply(result.elem, const_cast<element_t&>(g1.elem),
                  const_cast<element_t&>(g2.elem), g1.params->getPairing());
@@ -434,6 +502,9 @@ GroupElement GroupElement::productPairing(const std::vector<GroupElement>& g1s,
     }
 
     GroupElement result(params, GroupType::GT, false);
+
+    pairing_counters.pairing_terms += n;
+    ++pairing_counters.product_pairing_calls;
 
     element_prod_pairing(result.elem,
                          reinterpret_cast<element_t*>(in1.data()),

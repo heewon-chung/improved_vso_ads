@@ -1,206 +1,280 @@
 #include "vso/vso_acc_union.h"
-#include <random>
+
+#include <chrono>
+#include <set>
 #include <stdexcept>
-#include <algorithm>
-#include <iostream>
 
 namespace ads_vso {
 namespace vso {
 
-core::Polynomial VSO_ACC_Union::computeComplement(
-    const std::vector<core::Polynomial>& S_polys,
-    size_t i,
-    const mpz_class& modulus
-) {
-    core::Polynomial result = core::Polynomial::constant(1, modulus);
-    for (size_t j = 0; j < S_polys.size(); ++j) {
-        if (j != i) {
-            result = result * S_polys[j];
-        }
+namespace {
+
+mpz_class normalize(const mpz_class& value, const mpz_class& r) {
+    mpz_class result = value % r;
+    if (result < 0) {
+        result += r;
     }
     return result;
 }
 
-std::vector<core::Polynomial> VSO_ACC_Union::computeAllComplements(
-    const std::vector<core::Polynomial>& S_polys,
-    const mpz_class& modulus
-) {
-    size_t m = S_polys.size();
-    if (m <= 1) {
-        return {core::Polynomial::constant(1, modulus)};
+bool validContext(const ptt::PublicParams& params) {
+    return params.pairing_params != nullptr && params.pairing_params->isInitialized() &&
+           params.accumulator != nullptr && params.accumulator->isSetup() &&
+           params.accumulator->getParams() == params.pairing_params &&
+           params.modulus == params.pairing_params->getGroupOrder();
+}
+
+bool validElement(const core::GroupElement& value, const ptt::PublicParams& params) {
+    return value.isInitialized() && value.getParams() == params.pairing_params;
+}
+
+std::vector<std::vector<mpz_class>> canonicalSets(
+    const std::vector<std::vector<int>>& sets,
+    const mpz_class& r) {
+    std::vector<std::vector<mpz_class>> normalized_sets;
+    normalized_sets.reserve(sets.size());
+    for (const auto& set : sets) {
+        std::set<mpz_class> seen;
+        std::vector<mpz_class> normalized;
+        normalized.reserve(set.size());
+        for (int value : set) {
+            const mpz_class canonical = normalize(mpz_class(value), r);
+            if (!seen.insert(canonical).second) {
+                throw std::invalid_argument("Input set contains duplicate scalar residues");
+            }
+            normalized.push_back(canonical);
+        }
+        normalized_sets.push_back(std::move(normalized));
+    }
+    return normalized_sets;
+}
+
+std::vector<mpz_class> canonicalClaim(const std::vector<int>& values, const mpz_class& r) {
+    std::set<mpz_class> seen;
+    std::vector<mpz_class> normalized;
+    normalized.reserve(values.size());
+    for (int value : values) {
+        const mpz_class canonical = normalize(mpz_class(value), r);
+        if (!seen.insert(canonical).second) {
+            throw std::invalid_argument("Claimed union contains duplicate scalar residues");
+        }
+        normalized.push_back(canonical);
+    }
+    return normalized;
+}
+
+VSO_ACC_UnionProof proveImpl(
+    const ptt::PublicParams& params,
+    const std::vector<std::vector<int>>& sets,
+    const std::vector<int>& union_set,
+    const std::vector<core::GroupElement>* supplied_accumulators) {
+    if (!validContext(params) || params.num_sets < 1 || sets.size() != params.num_sets) {
+        throw std::invalid_argument("VSO union input does not match trusted PublicParams");
     }
 
-    // prefix[i] = S₀ * S₁ * ... * S_{i-1}
-    std::vector<core::Polynomial> prefix(m, core::Polynomial::constant(1, modulus));
-    for (size_t i = 1; i < m; ++i) {
-        prefix[i] = prefix[i - 1] * S_polys[i - 1];
+    const mpz_class r = params.modulus;
+    const size_t q = params.accumulator->getMaxDegree();
+    const std::vector<std::vector<mpz_class>> normalized_sets = canonicalSets(sets, r);
+    const std::vector<mpz_class> normalized_union = canonicalClaim(union_set, r);
+    if (normalized_union.size() > q) {
+        throw std::invalid_argument("Claimed union exceeds accumulator capacity");
     }
 
-    // suffix[i] = S_{i+1} * S_{i+2} * ... * S_{m-1}
-    std::vector<core::Polynomial> suffix(m, core::Polynomial::constant(1, modulus));
-    for (size_t i = m - 1; i > 0; --i) {
-        suffix[i - 1] = suffix[i] * S_polys[i];
+    std::set<mpz_class> actual_union;
+    for (const auto& set : normalized_sets) {
+        actual_union.insert(set.begin(), set.end());
+    }
+    if (actual_union != std::set<mpz_class>(normalized_union.begin(), normalized_union.end())) {
+        throw std::invalid_argument("Claimed union is not the exact full-set union");
     }
 
-    // Ŝᵢ = prefix[i] * suffix[i]
-    std::vector<core::Polynomial> complements(m);
-    for (size_t i = 0; i < m; ++i) {
-        complements[i] = prefix[i] * suffix[i];
+    if (supplied_accumulators != nullptr) {
+        if (supplied_accumulators->size() != params.num_sets) {
+            throw std::invalid_argument("Preauthenticated accumulator count is incorrect");
+        }
+        for (const auto& accumulator : *supplied_accumulators) {
+            if (!validElement(accumulator, params)) {
+                throw std::invalid_argument("Preauthenticated accumulator is foreign or uninitialized");
+            }
+        }
     }
 
-    return complements;
+    std::vector<core::Polynomial> set_polynomials;
+    set_polynomials.reserve(params.num_sets);
+    for (const auto& set : normalized_sets) {
+        core::Polynomial set_polynomial = core::Polynomial::fromSet(set, r);
+        if (set_polynomial.degree() > q) {
+            throw std::invalid_argument("Input set exceeds accumulator capacity");
+        }
+        set_polynomials.push_back(std::move(set_polynomial));
+    }
+
+    const core::Polynomial y_polynomial = core::Polynomial::fromSet(normalized_union, r);
+    std::vector<core::Polynomial> quotients;
+    std::vector<core::GroupElement> q_hat_witnesses;
+    std::vector<core::GroupElement> acc_values;
+    quotients.reserve(params.num_sets);
+    q_hat_witnesses.reserve(params.num_sets);
+    acc_values.reserve(params.num_sets);
+
+    for (size_t i = 0; i < params.num_sets; ++i) {
+        core::Polynomial quotient = core::Polynomial::zero(r);
+        core::Polynomial remainder = core::Polynomial::zero(r);
+        core::Polynomial::divide(y_polynomial, set_polynomials[i], quotient, remainder);
+        if (!remainder.isZero() || quotient.isZero() || quotient.degree() > q) {
+            throw std::runtime_error("Exact Y/S_i quotient construction failed");
+        }
+        quotients.push_back(quotient);
+        q_hat_witnesses.push_back(params.accumulator->accumulate(quotient));
+        if (supplied_accumulators == nullptr) {
+            acc_values.push_back(params.accumulator->accumulate(set_polynomials[i]));
+        } else {
+            acc_values.push_back((*supplied_accumulators)[i]);
+        }
+    }
+
+    core::Polynomial gcd = core::Polynomial::zero(r);
+    std::vector<core::Polynomial> bezout_coefficients;
+    core::Polynomial::multiBezoutBoundedToOne(quotients, gcd, bezout_coefficients);
+
+    std::vector<core::GroupElement> t_hat_witnesses;
+    t_hat_witnesses.reserve(params.num_sets);
+    for (const core::Polynomial& coefficient : bezout_coefficients) {
+        if (coefficient.degree() > q) {
+            throw std::runtime_error("Bounded Bézout coefficient exceeds accumulator capacity");
+        }
+        t_hat_witnesses.push_back(params.accumulator->accumulate(coefficient));
+    }
+
+    return VSO_ACC_UnionProof{std::move(q_hat_witnesses), std::move(t_hat_witnesses),
+                              std::move(acc_values), normalized_union, params.num_sets};
+}
+
+} // namespace
+
+bool VSO_ACC_Union::preflight(
+    const ptt::PublicParams& params,
+    const VSO_ACC_UnionProof& proof) {
+    if (!validContext(params) || params.num_sets < 1 || proof.m != params.num_sets ||
+        proof.Q_hat_witnesses.size() != params.num_sets ||
+        proof.T_hat_witnesses.size() != params.num_sets ||
+        proof.acc_values.size() != params.num_sets ||
+        proof.union_set.size() > params.accumulator->getMaxDegree() ||
+        !validElement(params.e_gg, params)) {
+        return false;
+    }
+
+    const mpz_class r = params.modulus;
+    std::set<mpz_class> seen;
+    for (const mpz_class& value : proof.union_set) {
+        if (!seen.insert(normalize(value, r)).second) {
+            return false;
+        }
+    }
+    for (const auto& witness : proof.Q_hat_witnesses) {
+        if (!validElement(witness, params)) {
+            return false;
+        }
+    }
+    for (const auto& witness : proof.T_hat_witnesses) {
+        if (!validElement(witness, params)) {
+            return false;
+        }
+    }
+    for (const auto& accumulator : proof.acc_values) {
+        if (!validElement(accumulator, params)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 VSO_ACC_UnionProof VSO_ACC_Union::prove(
     const ptt::PublicParams& params,
     const std::vector<std::vector<int>>& sets,
-    const std::vector<int>& union_set
-) {
-    size_t m = sets.size();
-    mpz_class field_order = params.pairing_params->getFieldOrder();
+    const std::vector<int>& union_set) {
+    return proveImpl(params, sets, union_set, nullptr);
+}
 
-    // Step 1: Convert sets to polynomials Sᵢ(x)
-    std::vector<core::Polynomial> S_polys;
-    std::vector<core::GroupElement> S_acc;
-
-    for (const auto& set : sets) {
-        // Convert int set to mpz_class
-        std::vector<mpz_class> set_mpz;
-        for (int val : set) {
-            set_mpz.push_back(mpz_class(val));
-        }
-
-        core::Polynomial S_poly = core::Polynomial::fromSet(set_mpz, field_order);
-        S_polys.push_back(S_poly);
-        S_acc.push_back(params.accumulator->accumulate(S_poly));
-    }
-
-    // Step 2: Compute A(x) = ∏ᵢ Sᵢ(x)
-    core::Polynomial A_poly = core::Polynomial::constant(1, field_order);
-    for (const auto& S_poly : S_polys) {
-        A_poly = A_poly * S_poly;
-    }
-    core::GroupElement A_acc = params.accumulator->accumulate(A_poly);
-
-    std::vector<core::Polynomial> S_hat_polys = computeAllComplements(S_polys, field_order);
-    std::vector<core::GroupElement> S_hat_witnesses;
-    S_hat_witnesses.reserve(m);
-
-    // Accumulate witnesses (Serial)
-    for (size_t i = 0; i < m; ++i) {
-        S_hat_witnesses.push_back(params.accumulator->accumulate(S_hat_polys[i]));
-    }
-
-    // Step 4: Compute B(x) = gcd(Ŝ₁,...,Ŝₘ)
-    core::Polynomial B_poly = core::Polynomial::multiGcd(S_hat_polys);
-    core::GroupElement B_acc = params.accumulator->accumulate(B_poly);
-
-    // Step 5: Compute Bézout coefficients T̂ᵢ(x) such that Σᵢ T̂ᵢ(x)Ŝᵢ(x) = B(x)
-    core::Polynomial computed_gcd;  // Will be set to B(x)
-    std::vector<core::Polynomial> T_hat_polys;
-    // multiBezout is recursive and hard to parallelize at top level, but internal operations might benefit if granular enough
-    core::Polynomial::multiBezout(S_hat_polys, computed_gcd, T_hat_polys);
-
-    std::vector<core::GroupElement> T_hat_witnesses;
-    T_hat_witnesses.reserve(m);
-    
-    for (const auto& T_hat : T_hat_polys) {
-        T_hat_witnesses.push_back(params.accumulator->accumulate(T_hat));
-    }
-
-    // Step 6: Compute Y(x) from union
-    std::vector<mpz_class> union_mpz;
-    for (int val : union_set) {
-        union_mpz.push_back(mpz_class(val));
-    }
-    core::Polynomial Y_poly = core::Polynomial::fromSet(union_mpz, field_order);
-    core::GroupElement Y_acc = params.accumulator->accumulate(Y_poly);
-
-    // Construct proof using designated initializers to avoid default constructor issue
-    return VSO_ACC_UnionProof{
-        std::move(S_hat_witnesses),
-        std::move(T_hat_witnesses),
-        std::move(A_acc),
-        std::move(B_acc),
-        std::move(Y_acc),
-        std::move(S_acc),
-        std::move(union_mpz),
-        m
-    };
+VSO_ACC_UnionProof VSO_ACC_Union::prove(
+    const ptt::PublicParams& params,
+    const std::vector<std::vector<int>>& sets,
+    const std::vector<int>& union_set,
+    const std::vector<core::GroupElement>& acc_values) {
+    return proveImpl(params, sets, union_set, &acc_values);
 }
 
 bool VSO_ACC_Union::verify(
     const ptt::PublicParams& params,
-    const VSO_ACC_UnionProof& proof
-) {
-    size_t m = proof.m;
-    mpz_class field_order = params.pairing_params->getFieldOrder();
+    const VSO_ACC_UnionProof& proof) {
+    return verify(params, proof, nullptr);
+}
 
-    // Get generator g
-    core::GroupElement g = params.pairing_params->getG1Generator();
+bool VSO_ACC_Union::verify(
+    const ptt::PublicParams& params,
+    const VSO_ACC_UnionProof& proof,
+    VerifyTimings* timings) {
+    using Clock = std::chrono::steady_clock;
+    using Milliseconds = std::chrono::duration<double, std::milli>;
 
-    // ==================== STEP ①: Product Verification (OPTIMIZED) ====================
-    // Verify ∀i: A(x) = Ŝᵢ(x)·Sᵢ(x)
-    // Check: e(g^{A(α)}, g) = e(g^{Ŝᵢ(α)}, g^{Sᵢ(α)}) for each i
-    //
-    // OPTIMIZATION: Cache e(g^{A(α)}, g) to avoid recomputing m times
-    // - Before: 2m pairings (m LHS + m RHS)
-    // - After: m+1 pairings (1 cached LHS + m RHS)
-
-    // Cache LHS (same for all i)
-    core::GroupElement lhs_cached = core::GroupElement::pairing(proof.A_acc, g);
-
-    for (size_t i = 0; i < m; ++i) {
-        // RHS: e(g^{Ŝᵢ(α)}, g^{Sᵢ(α)})
-        core::GroupElement rhs = core::GroupElement::pairing(
-            proof.S_hat_witnesses[i],
-            proof.S_acc[i]
-        );
-
-    if (!(lhs_cached == rhs)) {
-        std::cerr << "Step 1 failed for set " << i << std::endl;
-        return false;  // Step ① failed for set i
+    Clock::time_point start;
+    Clock::time_point mark;
+    if (timings != nullptr) {
+        *timings = VerifyTimings{};
+        start = Clock::now();
+        mark = start;
     }
 
+    const auto lap = [&](double VerifyTimings::*field) {
+        if (timings != nullptr) {
+            const Clock::time_point now = Clock::now();
+            timings->*field = Milliseconds(now - mark).count();
+            mark = now;
+        }
+    };
+    const auto reject = [&]() {
+        if (timings != nullptr) {
+            timings->total_ms = Milliseconds(Clock::now() - start).count();
+        }
+        return false;
+    };
+
+    if (!preflight(params, proof)) {
+        return reject();
     }
+    lap(&VerifyTimings::sanity_ms);
 
-    // Step ① complete: m+1 pairings total
+    const mpz_class r = params.modulus;
+    const core::Polynomial y_polynomial = core::Polynomial::fromSet(proof.union_set, r);
+    lap(&VerifyTimings::y_expansion_ms);
 
-    // ==================== STEP ②: Bézout Identity Verification ====================
-    // Verify B(x) = Σᵢ T̂ᵢ(x)Ŝᵢ(x)
-    // Check: e(g^{B(α)}, g) = ∏ᵢ e(g^{Ŝᵢ(α)}, g^{T̂ᵢ(α)})
+    const core::GroupElement y_acc = params.accumulator->accumulate(y_polynomial);
+    lap(&VerifyTimings::y_commitment_ms);
 
-    // LHS: e(g^{B(α)}, g)
-    core::GroupElement lhs_step2 = core::GroupElement::pairing(proof.B_acc, g);
-
-    // RHS: ∏ᵢ e(g^{Ŝᵢ(α)}, g^{T̂ᵢ(α)}) — batched via PBC's element_prod_pairing
-    core::GroupElement rhs_step2 = core::GroupElement::productPairing(
-        proof.S_hat_witnesses,
-        proof.T_hat_witnesses
-    );
-
-    if (!(lhs_step2 == rhs_step2)) {
-        std::cerr << "Step 2 failed" << std::endl;
-        return false;  // Step ② failed
+    const core::GroupElement g = params.pairing_params->getG1Generator();
+    const core::GroupElement target = core::GroupElement::pairing(y_acc, g);
+    for (size_t i = 0; i < proof.m; ++i) {
+        if (core::GroupElement::pairing(proof.Q_hat_witnesses[i], proof.acc_values[i]) !=
+            target) {
+            lap(&VerifyTimings::divisibility_ms);
+            return reject();
+        }
     }
+    lap(&VerifyTimings::divisibility_ms);
 
-     // ==================== STEP ③: Product-GCD Relation ====================
-     // Verify A(x) = Y(x)·B(x)
-     // Check: e(g^{A(α)}, g) = e(g^{Y(α)}, g^{B(α)})
- 
-     // LHS: reuse e(g^{A(α)}, g) from Step ①
-     core::GroupElement lhs_step3 = lhs_cached;
-
-    // RHS: e(g^{Y(α)}, g^{B(α)})
-    core::GroupElement rhs_step3 = core::GroupElement::pairing(proof.Y_acc, proof.B_acc);
-
-    if (!(lhs_step3 == rhs_step3)) {
-        std::cerr << "Step 3 failed" << std::endl;
-        return false;  // Step ③ failed
+    core::GroupElement bezout_product = core::GroupElement::pairing(
+        proof.Q_hat_witnesses[0], proof.T_hat_witnesses[0]);
+    for (size_t i = 1; i < proof.m; ++i) {
+        bezout_product *= core::GroupElement::pairing(
+            proof.Q_hat_witnesses[i], proof.T_hat_witnesses[i]);
     }
+    const bool valid = (bezout_product == params.e_gg);
+    lap(&VerifyTimings::bezout_ms);
 
-    // All three steps passed!
-    return true;
+    if (timings != nullptr) {
+        timings->total_ms = Milliseconds(Clock::now() - start).count();
+    }
+    return valid;
 }
 
 } // namespace vso

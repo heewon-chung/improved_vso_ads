@@ -1,285 +1,193 @@
 #include "vso/vso_aic.h"
+
+#include <functional>
 #include <stdexcept>
-#include <cmath>
 
 namespace ads_vso {
 namespace vso {
 
-// ========== Prove ==========
+namespace {
 
-VSO_AICProof VSO_AIC::prove(
-    const ads::MerkleTree& tree,
-    const std::vector<size_t>& queried_indices
-) {
-    if (!tree.isBuilt()) {
-        throw std::runtime_error("Merkle tree not built");
-    }
-
-    if (queried_indices.empty()) {
-        throw std::invalid_argument("No indices queried");
-    }
-
-    // Validate indices
-    for (size_t idx : queried_indices) {
-        if (idx >= tree.getLeaves().size()) {
-            throw std::out_of_range("Queried index out of range");
-        }
-    }
-
-    // KEY OPTIMIZATION: Use Algorithm 5.1 (FindMpc)
-    // This generates O(m) witnesses instead of O(m log m)
-    ads::MinimalPathCover cover = tree.getBatchCover(queried_indices);
-
-    // Get parameters for witness computation
-    mpz_class alpha = tree.getAlpha();
-    mpz_class group_order = tree.getRootDigest().getParams()->getGroupOrder();
-    core::GroupElement g = tree.getRootDigest().getParams()->getG1Generator();
-
-    // Compute witnesses for all nodes in the cover: ω = g^{α+H(node)}
-    // These are the siblings needed for pairing-based verification
-    // NOTE: We need witnesses for ALL potential siblings, including internal nodes
-    std::map<size_t, core::GroupElement> witnesses;
-    const auto& cover_nodes = cover.getCoverNodes();  // Unmarked siblings
-    const auto& path_nodes = cover.getPathNodes();    // Nodes on paths
-
-    // Compute witnesses for cover_nodes (these are definitely siblings)
-    for (const auto& node : cover_nodes) {
-        mpz_class h_node = core::hashToField(node->digest, group_order);
-        mpz_class alpha_h = (alpha + h_node) % group_order;
-        core::GroupElement omega = g.pow(alpha_h);
-        witnesses.emplace(node->id, std::move(omega));
-    }
-
-    // IMPORTANT: For path_nodes, we also need to compute witnesses for their siblings
-    // that might not be in cover_nodes (e.g., internal node siblings)
-    for (const auto& node : path_nodes) {
-        auto siblings = node->getSiblings();
-        for (const auto& sib : siblings) {
-            // Only compute if not already in witnesses map
-            if (witnesses.find(sib->id) == witnesses.end()) {
-                mpz_class h_sib = core::hashToField(sib->digest, group_order);
-                mpz_class alpha_h = (alpha + h_sib) % group_order;
-                core::GroupElement omega = g.pow(alpha_h);
-                witnesses.emplace(sib->id, std::move(omega));
-            }
-        }
-    }
-
-    // Collect accumulator values for leaf verification (Protocol 5.3)
-    std::vector<core::GroupElement> accumulators;
-    accumulators.reserve(queried_indices.size());
-    for (size_t idx : queried_indices) {
-        auto leaf = tree.getLeaf(idx);
-        accumulators.push_back(leaf->accumulator);  // g^{Si(α)}
-    }
-
-    // Create proof with minimal cover and witnesses
-    return VSO_AICProof{
-        std::move(cover),           // cover
-        std::move(witnesses),       // witnesses (O(m) deduplicated)
-        tree.getRootDigest(),       // root_digest
-        queried_indices,            // queried_indices
-        std::move(accumulators)     // accumulators
-    };
+bool isOwnedBy(const core::GroupElement& element, const core::PairingParams* params) {
+    return element.isInitialized() && element.getParams() == params;
 }
 
-// ========== Verify ==========
+core::GroupElement publicFactor(const core::GroupElement& g_alpha,
+                                const core::GroupElement& g,
+                                const mpz_class& scalar) {
+    return g_alpha * g.pow(scalar);
+}
 
-bool VSO_AIC::verify(
-    const VSO_AICProof& proof,
-    const ads::MerkleTree& tree,
-    const ptt::PublicParams& params
-) {
-    // VSO requires hash-based tree construction (Protocol 5.3)
-    if (!tree.isHashBased()) {
-        throw std::runtime_error("VSO AIC requires hash-based tree construction (Protocol 5.3)");
+} // namespace
+
+VSO_AICProof VSO_AIC::prove(const ads::MerkleTree& tree,
+                             const ptt::PublicParams& params) {
+    if (!tree.isBuilt()) {
+        throw std::invalid_argument("Cannot prove AIC from an unbuilt tree");
+    }
+    if (params.num_sets < 2 || tree.getNumSets() != params.num_sets ||
+        tree.getModulus() != params.modulus ||
+        tree.getRootDigest() != params.root_digest ||
+        tree.getRootDigest().getParams() != params.pairing_params) {
+        throw std::invalid_argument("Tree and trusted PublicParams do not describe the same full collection");
     }
 
-    if (proof.queried_indices.empty()) {
+    const ads::TreeTopology topology = tree.getTopology();
+    const auto& powers = params.accumulator->getPublicParams();
+    if (powers.size() < 2) {
+        throw std::invalid_argument("AIC requires public powers g and g_alpha");
+    }
+    const core::GroupElement& g = powers[0];
+    const core::GroupElement& g_alpha = powers[1];
+
+    VSO_AICProof proof;
+    proof.node_digests.reserve(topology.total_nodes - 1);
+    proof.witnesses.reserve(topology.total_nodes - 1);
+    proof.accumulators.reserve(params.num_sets);
+
+    for (size_t node_id = 1; node_id < topology.total_nodes; ++node_id) {
+        proof.node_digests.push_back(tree.getNode(node_id)->digest);
+    }
+    for (size_t child_id = 1; child_id < topology.total_nodes; ++child_id) {
+        const size_t sibling_id = child_id % 2 == 0 ? child_id - 1 : child_id + 1;
+        const mpz_class sibling_hash = core::hashToField(
+            tree.getNode(sibling_id)->digest, params.modulus);
+        proof.witnesses.push_back(publicFactor(g_alpha, g, sibling_hash));
+    }
+    for (size_t k = 0; k < params.num_sets; ++k) {
+        proof.accumulators.push_back(tree.getLeaf(k)->accumulator);
+    }
+    return proof;
+}
+
+bool VSO_AIC::verify(const VSO_AICProof& proof,
+                     const ptt::PublicParams& params) {
+    if (params.pairing_params == nullptr || !params.pairing_params->isInitialized() ||
+        params.accumulator == nullptr || !params.accumulator->isSetup() ||
+        params.accumulator->getParams() != params.pairing_params ||
+        params.num_sets < 2 || !isOwnedBy(params.root_digest, params.pairing_params)) {
         return false;
     }
 
-    if (proof.accumulators.size() != proof.queried_indices.size()) {
+    ads::TreeTopology topology;
+    try {
+        topology = ads::TreeTopology::fromNumSets(params.num_sets);
+    } catch (const std::invalid_argument&) {
         return false;
     }
+    const size_t non_root_nodes = topology.total_nodes - 1;
+    if (proof.node_digests.size() != non_root_nodes ||
+        proof.witnesses.size() != non_root_nodes ||
+        proof.accumulators.size() != params.num_sets) {
+        return false;
+    }
+    for (const auto& digest : proof.node_digests) {
+        if (!isOwnedBy(digest, params.pairing_params)) {
+            return false;
+        }
+    }
+    for (const auto& witness : proof.witnesses) {
+        if (!isOwnedBy(witness, params.pairing_params)) {
+            return false;
+        }
+    }
+    for (const auto& accumulator : proof.accumulators) {
+        if (!isOwnedBy(accumulator, params.pairing_params)) {
+            return false;
+        }
+    }
 
-    // Get parameters for verification
-    mpz_class alpha = tree.getAlpha();
-    mpz_class group_order = params.pairing_params->getGroupOrder();
-    core::GroupElement g = params.pairing_params->getG1Generator();
+    const auto& powers = params.accumulator->getPublicParams();
+    if (powers.size() < 2 || !isOwnedBy(powers[0], params.pairing_params) ||
+        !isOwnedBy(powers[1], params.pairing_params)) {
+        return false;
+    }
+    const core::GroupElement& g = powers[0];
+    const core::GroupElement& g_alpha = powers[1];
 
-    // Track verified nodes to avoid redundant checks (O(m) optimization)
-    // Once a node is verified (linked to its parent), we don't need to check it again
-    std::set<size_t> verified_nodes;
+    const auto digestAt = [&](size_t node_id) -> const core::GroupElement& {
+        return proof.node_digests[node_id - 1];
+    };
+    const auto witnessAt = [&](size_t child_id) -> const core::GroupElement& {
+        return proof.witnesses[child_id - 1];
+    };
+    const auto accumulatorAt = [&](size_t leaf_index) -> const core::GroupElement& {
+        return leaf_index < params.num_sets ? proof.accumulators[leaf_index] : g;
+    };
 
-    // Verify each queried path using pairing equations (Protocol 5.3)
-    // Same verification approach as PTT, but using deduplicated witnesses
-    for (size_t q = 0; q < proof.queried_indices.size(); ++q) {
-        size_t leaf_idx = proof.queried_indices[q];
-        auto leaf = tree.getLeaf(leaf_idx);
+    std::function<bool(size_t, const core::GroupElement&)> verifySubtree;
+    verifySubtree = [&](size_t subtree_root,
+                         const core::GroupElement& trusted_digest) -> bool {
+        size_t leaf_id = subtree_root;
+        while (leaf_id < topology.num_leaves - 1) {
+            leaf_id = 2 * leaf_id + 1;
+        }
+        const size_t leaf_index = leaf_id - (topology.num_leaves - 1);
+        const mpz_class position = mpz_class(static_cast<unsigned long>(leaf_index + 1));
+        const core::GroupElement leaf_factor = publicFactor(g_alpha, g, position);
 
-        // ========== Leaf Verification ==========
-        // e(δi,0, g) ?= e(ai, g^{α+i})
-        // where δi,0 = leaf->digest, ai = proof.accumulators[q]
-
-        mpz_class alpha_plus_i = (alpha + mpz_class(leaf_idx)) % group_order;
-        core::GroupElement g_alpha_plus_i = g.pow(alpha_plus_i);
+        if (leaf_id == subtree_root) {
+            return core::GroupElement::checkPairingEquality(
+                trusted_digest, g, accumulatorAt(leaf_index), leaf_factor);
+        }
 
         if (!core::GroupElement::checkPairingEquality(
-                leaf->digest, g,                    // LHS: e(δi,0, g)
-                proof.accumulators[q], g_alpha_plus_i  // RHS: e(ai, g^{α+i})
-            )) {
-            return false;  // Leaf verification failed
+                digestAt(leaf_id), g, accumulatorAt(leaf_index), leaf_factor)) {
+            return false;
         }
 
-        // ========== Internal Node Verification ==========
-        // Traverse from leaf to root, verifying each level using witnesses
-        // e(δi,j, g) ?= e(ωi,j-1, g^{α+H(δi,j-1)})
-        //
-        // This is the SAME equation as PTT, but VSO uses O(m) deduplicated witnesses
-        // AND we stop if we hit a node that's already verified (O(m) complexity)
-
-        std::shared_ptr<ads::TreeNode> current = leaf;
-
-        while (current && !current->isRoot()) {
-            // OPTIMIZATION: If this node is already verified (linked to parent), stop.
-            // This ensures we only verify each edge in the minimal subtree once.
-            if (verified_nodes.count(current->id)) {
-                break;
-            }
-
-            auto parent = current->parent.lock();
-            if (!parent) {
-                break;  // Reached a node without parent (shouldn't happen)
-            }
-
-            // Get sibling nodes (for binary tree: single sibling)
-            auto siblings = current->getSiblings();
-            if (siblings.empty()) {
-                // No sibling means current is root (shouldn't happen in this loop)
-                break;
-            }
-
-            if (siblings.size() == 1) {
-                // Binary tree case
-                auto sibling = siblings[0];
-
-                // Look up witness for this sibling
-                auto wit_it = proof.witnesses.find(sibling->id);
-                if (wit_it == proof.witnesses.end()) {
-                    return false;  // Missing witness in proof
-                }
-                core::GroupElement omega = wit_it->second;  // ω = g^{α+H(sibling)}
-
-                // Compute g^{α+H(current)}
-                mpz_class h_current = core::hashToField(current->digest, group_order);
-                mpz_class alpha_h_current = (alpha + h_current) % group_order;
-                core::GroupElement g_alpha_h_current = g.pow(alpha_h_current);
-
-                // Verify: e(parent, g) = e(ω, g^{α+H(current)})
-                if (!core::GroupElement::checkPairingEquality(
-                        parent->digest, g,            // LHS: e(δi,j, g)
-                        omega, g_alpha_h_current      // RHS: e(ωi,j-1, g^{α+H(δi,j-1)})
-                    )) {
-                    return false;  // Internal node verification failed
-                }
-
-                // Mark current node as verified (linked to parent)
-                verified_nodes.insert(current->id);
-
-            } else {
-                // N-ary tree: would need product of multiple witnesses
-                throw std::runtime_error("VSO AIC verification currently only supports binary trees");
-            }
-
-            current = parent;
+        std::vector<size_t> path;
+        for (size_t child = leaf_id; child != subtree_root; child = (child - 1) / 2) {
+            path.push_back(child);
+        }
+        const std::vector<size_t> cover = ads::findMpc(topology, subtree_root, leaf_id);
+        if (cover.size() != path.size()) {
+            return false;
         }
 
-        // If we reached the root (or stopped at a verified node that leads to root),
-        // we implicitly verified the path.
-        // For the *first* path, we must verify the root matches the proof.
-        if (q == 0) {
-             // Traverse up to find root
-             std::shared_ptr<ads::TreeNode> root_finder = current;
-             while(root_finder && !root_finder->isRoot()) {
-                 auto p = root_finder->parent.lock();
-                 if(!p) break;
-                 root_finder = p;
-             }
-             if (!root_finder || !(root_finder->digest == proof.root_digest)) {
-                 return false;
-             }
-        }
-    }
-
-    return true;  // All verifications passed
-}
-
-bool VSO_AIC::verifySinglePathWithCover(
-    const ads::MerkleTree& tree,
-    size_t leaf_index,
-    const ads::MinimalPathCover& cover,
-    const core::GroupElement& expected_root,
-    const ptt::PublicParams& params
-) {
-    if (!tree.isBuilt()) {
-        return false;
-    }
-
-    if (leaf_index >= tree.getLeaves().size()) {
-        return false;
-    }
-
-    // Get leaf node
-    auto leaf = tree.getLeaf(leaf_index);
-
-    // Verify path from leaf to root using cover
-    // In a full implementation, we would:
-    // 1. Traverse from leaf to root
-    // 2. At each level, find siblings from cover
-    // 3. Verify pairing equation: e(parent, g) = e(child1, g) * e(child2, g) * ...
-    //
-    // For now, basic check
-    if (cover.getCoverSize() == 0) {
-        return false;
-    }
-
-    // Check that root in cover matches expected
-    const auto& path_nodes = cover.getPathNodes();
-    for (const auto& node : path_nodes) {
-        if (node->isRoot()) {
-            if (!(node->digest == expected_root)) {
+        for (size_t child : path) {
+            const size_t parent = (child - 1) / 2;
+            const core::GroupElement& parent_digest =
+                parent == subtree_root ? trusted_digest : digestAt(parent);
+            const core::GroupElement child_factor = publicFactor(
+                g_alpha, g, core::hashToField(digestAt(child), params.modulus));
+            if (!core::GroupElement::checkPairingEquality(
+                    parent_digest, g, witnessAt(child), child_factor)) {
                 return false;
             }
-            return true;
         }
-    }
 
-    return false;
+        for (size_t index = 0; index < path.size(); ++index) {
+            const size_t child = path[index];
+            const size_t sibling = cover[index];
+            const core::GroupElement expected_witness = publicFactor(
+                g_alpha, g, core::hashToField(digestAt(sibling), params.modulus));
+            if (witnessAt(child) != expected_witness ||
+                !verifySubtree(sibling, digestAt(sibling))) {
+                return false;
+            }
+        }
+        return true;
+    };
+
+    return verifySubtree(0, params.root_digest);
 }
 
-// ========== Utility ==========
-
-size_t VSO_AIC::expectedWitnessCount(
-    size_t num_sets,
-    const std::vector<size_t>& queried_indices
-) {
-    if (num_sets == 0 || queried_indices.empty()) {
-        return 0;
+bool VSO_AIC::matchesAccumulators(
+    const std::vector<core::GroupElement>& authenticated,
+    const std::vector<core::GroupElement>& claimed,
+    size_t expected_m) {
+    if (authenticated.size() != expected_m || claimed.size() != expected_m) {
+        return false;
     }
-
-    size_t m = queried_indices.size();
-
-    // VSO: O(m) witnesses using Algorithm 5.1
-    // Exact count depends on tree structure and which indices are queried
-    // Rough estimate: 2m witnesses (each queried set contributes ~2 unique nodes)
-    //
-    // For binary tree:
-    // - If all m sets are consecutive, minimal cover ≈ 2m
-    // - If m sets are scattered, minimal cover ≈ 2m + log(n/m)
-    //
-    // Conservative estimate: 2m
-    return 2 * m;
+    for (size_t i = 0; i < expected_m; ++i) {
+        if (!authenticated[i].isInitialized() || !claimed[i].isInitialized() ||
+            authenticated[i].getParams() != claimed[i].getParams() ||
+            authenticated[i] != claimed[i]) {
+            return false;
+        }
+    }
+    return true;
 }
 
 } // namespace vso
